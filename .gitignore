@@ -1,0 +1,77 @@
+# Rider project files
+.idea/
+.idea/*
+# Editor-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build Folders
+bin/
+obj/
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# NUGET
+*.nupkg
+# The packages folder can be ignored because of NuGet restore
+**/packages/*
+# except build/, which is used as an MSBuild target.
+!**/packages/build/
+# Uncomment if necessary however generally it will be regenerated when needed
+#!**/packages/repositories.config
+
+# NuGet v3's project.json files produces more ignorable files
+*.nuget.props
+*.nuget.targets
+
+# Dotnet project files
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+Thumbs.db
+
+# Logs
+*.log
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+
+# User-specific files
+*.swp
+*.bak
+*.tmp
+*.tmp.*
+
+# Rider/JetBrains specific
+.idea/
+.idea/*
+
+# Node.js dependency folder
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# python virtual environment
+venv/
+.env/
+.env.*

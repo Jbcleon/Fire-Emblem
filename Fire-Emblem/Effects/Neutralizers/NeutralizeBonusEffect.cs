@@ -1,0 +1,20 @@
+using Fire_Emblem.CombatManagement;
+using Fire_Emblem.Enums;
+
+namespace Fire_Emblem.Effects.Neutralizers;
+
+public class NeutralizeBonusEffect : NeutralizeEffect
+{
+    public NeutralizeBonusEffect(Unit unitToApply, List<StatType> stats) : base(unitToApply, stats)
+    {
+    }
+
+    public override void Apply()
+    {
+        AppliedEffectInfo appliedEffectInfo = UnitToApply.AppliedEffectInfo;
+        foreach (StatType stat in StatstoNeutralize)
+        {
+            EffectInfoManager.SetNeutralizeBonus(appliedEffectInfo, stat);
+        }
+    }
+}

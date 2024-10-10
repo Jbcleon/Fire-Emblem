@@ -1,0 +1,24 @@
+using Fire_Emblem.Enums;
+
+namespace Fire_Emblem.Conditions;
+
+public class HpAbovePercentCondition : ICondition
+{
+    private readonly Unit _unit;
+    private readonly int _percent;
+
+    public HpAbovePercentCondition(Unit unit, int percent)
+    {
+        _unit = unit;
+        _percent = percent;
+    }
+
+    public bool Evaluate()
+    {
+        int currentHp = _unit.CombatStats[StatType.HP];
+        int maxHp = _unit.BaseStats[StatType.HP];
+        double hpPercent = (double)currentHp / maxHp * 100;
+
+        return hpPercent >= _percent;
+    }
+}

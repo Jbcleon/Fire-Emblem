@@ -1,0 +1,44 @@
+using Fire_Emblem.Views;
+
+namespace Fire_Emblem.CombatManagement.RoundManagement;
+
+public class RoundInitializer
+{
+    private readonly Unit _startingUnit;
+    private readonly Unit _counteringUnit;
+    private readonly int _roundNumber;
+
+    public RoundInitializer(Unit firstUnit, Unit secondUnit, int roundNumber)
+    {
+        _startingUnit = firstUnit;
+        _counteringUnit = secondUnit;
+        _roundNumber = roundNumber;
+    }
+
+    public void Initialize()
+    {
+        InitializeAppliedEffectInfo();
+        AssignRivals();
+        SetStartingUnit();
+        RoundInfoView.ShowStartOfRound(_roundNumber, _startingUnit);
+        AdvantageReporter.ReportAdvantage(_startingUnit, _counteringUnit);
+    }
+
+    private void InitializeAppliedEffectInfo()
+    {
+        _startingUnit.AppliedEffectInfo = new AppliedEffectInfo();
+        _counteringUnit.AppliedEffectInfo = new AppliedEffectInfo();
+    }
+
+    private void AssignRivals()
+    {
+        _startingUnit.ActualRival = _counteringUnit;
+        _counteringUnit.ActualRival = _startingUnit;
+    }
+
+    private void SetStartingUnit()
+    {
+        _startingUnit.IsStarterUnit = true;
+        _counteringUnit.IsStarterUnit = false;
+    }
+}
