@@ -4,6 +4,7 @@ using Fire_Emblem.CombatManagement.RoundManagement;
 using Fire_Emblem.Exceptions;
 using Fire_Emblem.GameData;
 using Fire_Emblem.TeamManagement;
+using Fire_Emblem.TeamManagement.TeamValidation;
 using Fire_Emblem.Views;
 
 
@@ -28,19 +29,21 @@ public class Game
         Teams teams = _teamInitializer.InitializeTeams(selectedFile);
         try
         {
-            TeamValidator.ValidateTeams(teams);
-            const int indexFirstTeam = 0;
-            const int indexSecondTeam = 1;
-
-            Team firstTeam = teams.GetTeamByIndex(indexFirstTeam);
-            Team secondTeam = teams.GetTeamByIndex(indexSecondTeam);
-
-            _combatController.StartCombat(firstTeam, secondTeam);
+            TeamValidator teamValidator = new TeamValidator(teams);
+            teamValidator.ValidateTeams();
         }
         catch (GameException error)
         {
             TeamSelectionView.ShowMessage(error.Message);
+            return;
         }
+        const int indexFirstTeam = 0;
+        const int indexSecondTeam = 1;
+
+        Team firstTeam = teams.GetTeamByIndex(indexFirstTeam);
+        Team secondTeam = teams.GetTeamByIndex(indexSecondTeam);
+
+        _combatController.StartCombat(firstTeam, secondTeam);
 
     }
 }
