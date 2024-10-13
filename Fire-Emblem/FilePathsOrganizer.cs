@@ -1,10 +1,19 @@
 namespace Fire_Emblem;
 
-public static class FilePathsOrganizer
+public class FilePathsOrganizer
 {
-    public static string[] GetSortedTeamsFilesPaths(string teamsFolder)
+
+    private string _teamsFolder;
+
+    public FilePathsOrganizer(string teamsFolder)
     {
-        string[] teamsFiles = Directory.GetFiles(teamsFolder);
+        _teamsFolder = teamsFolder;
+    }
+
+
+    public string[] GetSortedTeamsFilesPaths()
+    {
+        string[] teamsFiles = Directory.GetFiles(_teamsFolder);
         return teamsFiles.OrderBy(fileName => fileName).ToArray();
     }
 }

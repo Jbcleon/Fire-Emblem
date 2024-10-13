@@ -6,7 +6,8 @@ public class TeamInitializer
 
     public TeamInitializer(string teamsFolder)
     {
-        _teamsPaths = FilePathsOrganizer.GetSortedTeamsFilesPaths(teamsFolder);
+        FilePathsOrganizer filePathsOrganizer = new FilePathsOrganizer(teamsFolder);
+        _teamsPaths = filePathsOrganizer.GetSortedTeamsFilesPaths();
     }
 
     public Teams InitializeTeams(int selectedFile)
