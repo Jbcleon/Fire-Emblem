@@ -1,3 +1,4 @@
+using Fire_Emblem.CombatManagement.EffectInfo;
 using Fire_Emblem.Enums;
 
 namespace Fire_Emblem.CombatManagement.Processors;
@@ -16,10 +17,10 @@ public class FollowUpEffectProcessor : IEffectProcessor
         foreach (Unit unit in _units)
         {
             AppliedEffectInfo effectInfo = unit.AppliedEffectInfo;
-            foreach (StatType stat in effectInfo.FollowUpBonus.Keys)
+            foreach (StatType stat in effectInfo.FollowUpBonus.GetKeys())
             {
-                unit.CombatStats[stat] += effectInfo.FollowUpBonus[stat];
-                unit.CombatStats[stat] -= effectInfo.FollowUpPenalty[stat];
+                unit.CombatStats[stat] += effectInfo.FollowUpBonus.GetValue(stat);
+                unit.CombatStats[stat] -= effectInfo.FollowUpPenalty.GetValue(stat);
             }
         }
     }
@@ -29,10 +30,10 @@ public class FollowUpEffectProcessor : IEffectProcessor
         foreach (Unit unit in _units)
         {
             AppliedEffectInfo effectInfo = unit.AppliedEffectInfo;
-            foreach (StatType stat in effectInfo.FirstAttackBonus.Keys)
+            foreach (StatType stat in effectInfo.FirstAttackBonus.GetKeys())
             {
-                unit.CombatStats[stat] -= effectInfo.FollowUpBonus[stat];
-                unit.CombatStats[stat] += effectInfo.FollowUpPenalty[stat];
+                unit.CombatStats[stat] -= effectInfo.FollowUpBonus.GetValue(stat);
+                unit.CombatStats[stat] += effectInfo.FollowUpPenalty.GetValue(stat);
             }
         }
     }

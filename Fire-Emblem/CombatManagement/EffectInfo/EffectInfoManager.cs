@@ -1,7 +1,7 @@
+using Fire_Emblem.Effects.Alters;
 using Fire_Emblem.Enums;
-using Fire_Emblem.Views;
 
-namespace Fire_Emblem.CombatManagement;
+namespace Fire_Emblem.CombatManagement.EffectInfo;
 
 public static class EffectInfoManager
 {
@@ -17,18 +17,18 @@ public static class EffectInfoManager
 
     public static void SetNeutralizeBonus(AppliedEffectInfo appliedEffectInfo, StatType stat)
     {
-        appliedEffectInfo.NeutralizedBonus[stat] = true;
+        appliedEffectInfo.NeutralizedBonus.SetNeutralizedStat(stat);
     }
 
     public static void SetNeutralizePenalty(AppliedEffectInfo appliedEffectInfo, StatType stat)
     {
-        appliedEffectInfo.NeutralizedPenalty[stat] = true;
+        appliedEffectInfo.NeutralizedPenalty.SetNeutralizedStat(stat);
     }
 
     public static void AddAttackEffect(AppliedEffectInfo appliedEffectInfo, StatType stat, int value,
         AttackType attackType, bool isBonus)
     {
-        Dictionary<StatType, int> effectDictionary = isBonus
+        AlterEffectInfo effectDictionary = isBonus
             ? (attackType == AttackType.FirstAttack
                 ? appliedEffectInfo.FirstAttackBonus
                 : appliedEffectInfo.FollowUpBonus)
@@ -39,8 +39,8 @@ public static class EffectInfoManager
         AddBonusOrPenalty(effectDictionary, stat, value);
     }
 
-    private static void AddBonusOrPenalty(Dictionary<StatType, int> effectDictionary, StatType stat, int value)
+    private static void AddBonusOrPenalty(AlterEffectInfo effectDictionary, StatType stat, int value)
     {
-        effectDictionary[stat] += value;
+        effectDictionary.AddValue(stat, value);
     }
 }

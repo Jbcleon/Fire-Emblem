@@ -1,3 +1,4 @@
+using Fire_Emblem.CombatManagement.EffectInfo;
 using Fire_Emblem.Enums;
 
 namespace Fire_Emblem.CombatManagement.Processors;
@@ -17,10 +18,10 @@ public class GeneralEffectProcessor : IEffectProcessor
         foreach (Unit unit in _units)
         {
             AppliedEffectInfo effectInfo = unit.AppliedEffectInfo;
-            foreach (StatType stat in effectInfo.Bonus.Keys)
+            foreach (StatType stat in effectInfo.Bonus.GetKeys())
             {
-                unit.CombatStats[stat] += effectInfo.Bonus[stat];
-                unit.CombatStats[stat] -= effectInfo.Penalty[stat];
+                unit.CombatStats[stat] += effectInfo.Bonus.GetValue(stat);
+                unit.CombatStats[stat] -= effectInfo.Penalty.GetValue(stat);
             }
         }
     }
@@ -30,10 +31,10 @@ public class GeneralEffectProcessor : IEffectProcessor
         foreach (Unit unit in _units)
         {
             AppliedEffectInfo effectInfo = unit.AppliedEffectInfo;
-            foreach (StatType stat in effectInfo.Bonus.Keys)
+            foreach (StatType stat in effectInfo.Bonus.GetKeys())
             {
-                unit.CombatStats[stat] -= effectInfo.Bonus[stat];
-                unit.CombatStats[stat] += effectInfo.Penalty[stat];
+                unit.CombatStats[stat] -= effectInfo.Bonus.GetValue(stat);
+                unit.CombatStats[stat] += effectInfo.Penalty.GetValue(stat);
             }
         }
     }

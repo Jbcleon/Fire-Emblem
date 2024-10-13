@@ -1,5 +1,5 @@
 using Fire_Emblem_View;
-using Fire_Emblem.CombatManagement;
+using Fire_Emblem.CombatManagement.EffectInfo;
 using Fire_Emblem.Enums;
 
 namespace Fire_Emblem.Views;
@@ -15,53 +15,25 @@ public static class SkillsManagerView
 
     public static void ShowBonusAndPenalty(AppliedEffectInfo effectInfo, string unitName)
     {
-        foreach (KeyValuePair<StatType, int> bonus in effectInfo.Bonus)
-        {
-            if (bonus.Value != 0)
-            {
-                _view.WriteLine($"{unitName} obtiene {bonus.Key}+{bonus.Value}");
-            }
-        }
+        ShowEffect(effectInfo.Bonus, unitName, EffectType.Bonus, "");
+        ShowEffect(effectInfo.FirstAttackBonus, unitName, EffectType.Bonus, " en su primer ataque");
+        ShowEffect(effectInfo.FollowUpBonus, unitName, EffectType.Bonus, " en su Follow-Up");
 
-        foreach (KeyValuePair<StatType, int> firstAttackBonus in effectInfo.FirstAttackBonus)
-        {
-            if (firstAttackBonus.Value != 0)
-            {
-                _view.WriteLine(
-                    $"{unitName} obtiene {firstAttackBonus.Key}+{firstAttackBonus.Value} en su primer ataque");
-            }
-        }
+        ShowEffect(effectInfo.Penalty, unitName, EffectType.Penalty, "");
+        ShowEffect(effectInfo.FirstAttackPenalty, unitName, EffectType.Penalty, " en su primer ataque");
+        ShowEffect(effectInfo.FollowUpPenalty, unitName, EffectType.Penalty, " en su Follow-Up");
+    }
 
-        foreach (KeyValuePair<StatType, int> followUpBonus in effectInfo.FollowUpBonus)
-        {
-            if (followUpBonus.Value != 0)
-            {
-                _view.WriteLine($"{unitName} obtiene {followUpBonus.Key}+{followUpBonus.Value} en su Follow-Up");
-            }
-        }
+    private static void ShowEffect(AlterEffectInfo effect, string unitName, EffectType effectType, string context)
+    {
+        string sign = effectType == EffectType.Bonus ? "+" : "-";
 
-        foreach (KeyValuePair<StatType, int> penalty in effectInfo.Penalty)
+        foreach (StatType statType in effect.GetKeys())
         {
-            if (penalty.Value != 0)
+            int value = effect.GetValue(statType);
+            if (value != 0)
             {
-                _view.WriteLine($"{unitName} obtiene {penalty.Key}-{penalty.Value}");
-            }
-        }
-
-        foreach (KeyValuePair<StatType, int> firstAttackPenalty in effectInfo.FirstAttackPenalty)
-        {
-            if (firstAttackPenalty.Value != 0)
-            {
-                _view.WriteLine(
-                    $"{unitName} obtiene {firstAttackPenalty.Key}-{firstAttackPenalty.Value} en su primer ataque");
-            }
-        }
-
-        foreach (KeyValuePair<StatType, int> followUpPenalty in effectInfo.FollowUpPenalty)
-        {
-            if (followUpPenalty.Value != 0)
-            {
-                _view.WriteLine($"{unitName} obtiene {followUpPenalty.Key}-{followUpPenalty.Value} en su Follow-Up");
+                _view.WriteLine($"{unitName} obtiene {statType}{sign}{value}{context}");
             }
         }
     }
@@ -69,8 +41,11 @@ public static class SkillsManagerView
     public static void ShowNeutralizedEffects(Unit unit)
     {
         AppliedEffectInfo effectInfo = unit.AppliedEffectInfo;
-        foreach (string message in effectInfo.NeutralizedBonusEffectsMessages.Concat(effectInfo
-                     .NeutralizedPenaltyEffectsMessages))
+
+        IEnumerable<string> messages = effectInfo.NeutralizedBonusEffectsMessages.GetMessages()
+            .Concat(effectInfo.NeutralizedPenaltyEffectsMessages.GetMessages());
+
+        foreach (string message in messages)
         {
             _view.WriteLine($"{message}");
         }

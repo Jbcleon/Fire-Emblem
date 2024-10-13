@@ -1,3 +1,4 @@
+using Fire_Emblem.CombatManagement.EffectInfo;
 using Fire_Emblem.Enums;
 
 namespace Fire_Emblem.CombatManagement.Processors;
@@ -8,23 +9,23 @@ public static class NeutralizerEffectProcessor
     {
         AppliedEffectInfo effectInfo = unit.AppliedEffectInfo;
         string unitName = unit.UnitInfo[UnitStringAtribute.Name];
-        foreach (StatType stat in effectInfo.Bonus.Keys)
+        foreach (StatType stat in effectInfo.Bonus.GetKeys())
         {
-            if (effectInfo.NeutralizedBonus[stat])
+            if (effectInfo.NeutralizedBonus.GetValue(stat))
             {
-                effectInfo.Bonus[stat] = 0;
-                effectInfo.FirstAttackBonus[stat] = 0;
-                effectInfo.FollowUpBonus[stat] = 0;
-                effectInfo.NeutralizedBonusEffectsMessages.Add(
+                effectInfo.Bonus.SetValueToZero(stat);
+                effectInfo.FirstAttackBonus.SetValueToZero(stat);
+                effectInfo.FollowUpBonus.SetValueToZero(stat);
+                effectInfo.NeutralizedBonusEffectsMessages.AddMessage(
                     $"Los bonus de {stat} de {unitName} fueron neutralizados");
             }
 
-            if (effectInfo.NeutralizedPenalty[stat])
+            if (effectInfo.NeutralizedPenalty.GetValue(stat))
             {
-                effectInfo.Penalty[stat] = 0;
-                effectInfo.FirstAttackPenalty[stat] = 0;
-                effectInfo.FollowUpPenalty[stat] = 0;
-                effectInfo.NeutralizedPenaltyEffectsMessages.Add(
+                effectInfo.Penalty.SetValueToZero(stat);
+                effectInfo.FirstAttackPenalty.SetValueToZero(stat);
+                effectInfo.FollowUpPenalty.SetValueToZero(stat);
+                effectInfo.NeutralizedPenaltyEffectsMessages.AddMessage(
                     $"Los penalty de {stat} de {unitName} fueron neutralizados");
             }
         }
