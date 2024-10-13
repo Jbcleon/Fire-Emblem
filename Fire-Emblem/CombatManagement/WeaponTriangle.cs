@@ -4,7 +4,7 @@ namespace Fire_Emblem.CombatManagement;
 
 public class WeaponTriangle
 {
-    private readonly Dictionary<(string, string), double> WeaponTriangleDict =
+    private readonly Dictionary<(string, string), double> _weaponTriangleDict =
         new Dictionary<(string, string), double>
         {
             { ("Sword", "Axe"), 1.2 },
@@ -29,7 +29,7 @@ public class WeaponTriangle
     {
         ValueTuple<string, string> keyForGetWtb = (_firstUnit.UnitInfo[UnitStringAtribute.Weapon],
             _secondUnit.UnitInfo[UnitStringAtribute.Weapon]);
-        double wtb = WeaponTriangleDict.GetValueOrDefault(keyForGetWtb, 1.0);
+        double wtb = _weaponTriangleDict.GetValueOrDefault(keyForGetWtb, 1.0);
         return wtb;
     }
 }
