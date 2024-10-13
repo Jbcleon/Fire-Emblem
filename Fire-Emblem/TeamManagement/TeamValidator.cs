@@ -43,7 +43,7 @@ public static class TeamValidator
         foreach (Unit unit in unitsList)
         {
             int maxAmountOfSkills = 2;
-            if (unit.SkillsNames.Count > maxAmountOfSkills || HasDuplicateSkills(unit.SkillsNames))
+            if (unit.SkillsNames.GetCount() > maxAmountOfSkills || HasDuplicateSkills(unit.SkillsNames))
             {
                 return false;
             }
@@ -52,9 +52,9 @@ public static class TeamValidator
         return true;
     }
 
-    private static bool HasDuplicateSkills(List<string> skillsOfUnit)
+    private static bool HasDuplicateSkills(Skills skillsOfUnit)
     {
-        HashSet<string> skillsSet = new HashSet<string>(skillsOfUnit);
-        return skillsSet.Count != skillsOfUnit.Count;
+        HashSet<string> skillsSet =skillsOfUnit.GetHashSet();
+        return skillsSet.Count != skillsOfUnit.GetCount();
     }
 }

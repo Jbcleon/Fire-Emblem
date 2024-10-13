@@ -11,7 +11,7 @@ public static class TeamBuilder
         foreach (UnitSkillBundle unitNameAndSkills in infoTeam)
         {
             string unitName = unitNameAndSkills.Name;
-            List<string> skills = unitNameAndSkills.Skills;
+            Skills skills = unitNameAndSkills.Skills;
             CharacterDataDto unitInfo = characters[unitName];
             Unit unit = UnitBuilder.CreateUnit(unitInfo, skills, teamId);
             unitsList.Add(unit);

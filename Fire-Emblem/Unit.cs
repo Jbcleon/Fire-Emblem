@@ -10,13 +10,13 @@ public class Unit
     public readonly Dictionary<UnitStringAtribute, string> UnitInfo;
 
     public readonly int TeamId;
-    public readonly List<string> SkillsNames;
+    public readonly Skills SkillsNames;
     public bool IsStarterUnit;
     public Unit ActualRival;
     public Unit LastRival = null!;
     public AppliedEffectInfo AppliedEffectInfo;
 
-    public Unit(List<string> skillsNames, int teamId, Dictionary<StatType, int> baseStats,
+    public Unit(Skills skillsNames, int teamId, Dictionary<StatType, int> baseStats,
         Dictionary<UnitStringAtribute, string> unitInfo)
     {
         UnitInfo = unitInfo;

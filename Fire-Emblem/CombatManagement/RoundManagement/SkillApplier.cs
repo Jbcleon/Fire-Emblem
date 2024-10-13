@@ -13,7 +13,7 @@ public class SkillApplier
     {
         foreach (Unit unit in _units)
         {
-            foreach (string skillName in unit.SkillsNames)
+            foreach (string skillName in unit.SkillsNames.GetHashSet())
             {
                 Skill? skill = SkillBuilder.CreateSkill(skillName, unit);
                 if (skill != null)

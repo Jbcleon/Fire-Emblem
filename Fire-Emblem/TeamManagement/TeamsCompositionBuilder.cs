@@ -24,14 +24,33 @@ public Dictionary<int, List<UnitSkillBundle>> GetCompositionTeamFrom()
             {
                 string[] infoUnit = line.Split(new[] { '(', ')' }, StringSplitOptions.RemoveEmptyEntries);
                 string nameUnit = infoUnit[0].Trim();
-                List<string> skills = infoUnit.Length > 1
-                    ? infoUnit[1].Split(',').Select(skill => skill.Trim()).ToList()
-                    : new List<string>();
+
+                Skills skills = GetSkills(infoUnit);
+
                 UnitSkillBundle unitSkillBundle = new UnitSkillBundle(nameUnit, skills);
+
                 teamsComposition[numberOfPlayer].Add(unitSkillBundle);
             }
         }
 
         return teamsComposition;
+    }
+
+    private Skills GetSkills(string[] infoUnit)
+    {
+        Skills skills = new Skills();
+        if (infoUnit.Length > 1)
+        {
+            List<string> skillNames = infoUnit[1]
+                .Split(',')
+                .Select(skill => skill.Trim())
+                .ToList();
+
+            foreach (string skillName in skillNames)
+            {
+                skills.AddSkill(skillName);
+            }
+        }
+        return skills;
     }
 }

@@ -11,7 +11,7 @@ public static class BaseStatSkillApplier
             if (skillName == BaseStatModifyingSkills.HpPlus15)
             {
                 skill = SkillBuilder.CreateSkill(BaseStatModifyingSkills.HpPlus15, unit);
-                unit.SkillsNames.Remove(BaseStatModifyingSkills.HpPlus15);
+                unit.SkillsNames.RemoveSkill(BaseStatModifyingSkills.HpPlus15);
             }
 
             skill?.Apply();
@@ -19,11 +19,11 @@ public static class BaseStatSkillApplier
     }
 
 
-    private static List<string> GetBaseStatModifyingSkills(List<string> skillsNames)
+    private static List<string> GetBaseStatModifyingSkills(Skills skillsNames)
     {
         List<string> baseStatModifyingSkills = new List<string>();
 
-        if (skillsNames.Contains(BaseStatModifyingSkills.HpPlus15))
+        if (skillsNames.ContainsSkill(BaseStatModifyingSkills.HpPlus15))
         {
             baseStatModifyingSkills.Add(BaseStatModifyingSkills.HpPlus15);
         }

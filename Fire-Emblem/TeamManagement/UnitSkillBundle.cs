@@ -3,9 +3,9 @@ namespace Fire_Emblem.TeamManagement;
 public class UnitSkillBundle
 {
     public readonly string Name;
-    public readonly List<string> Skills;
+    public readonly Skills Skills;
 
-    public UnitSkillBundle(string name, List<string> skills)
+    public UnitSkillBundle(string name, Skills skills)
     {
         Name = name;
         Skills = skills;

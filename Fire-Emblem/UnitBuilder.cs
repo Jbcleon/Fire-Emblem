@@ -5,7 +5,7 @@ namespace Fire_Emblem;
 
 public static class UnitBuilder
 {
-    public static Unit CreateUnit(CharacterDataDto unitInfo, List<string> skillsNames, int teamId)
+    public static Unit CreateUnit(CharacterDataDto unitInfo, Skills skillsNames, int teamId)
     {
         Dictionary<StatType, int> stats = CreateStatsDictionary(unitInfo);
         Dictionary<UnitStringAtribute, string> unitAttributes = CreateAttributesDictionary(unitInfo);
