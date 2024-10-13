@@ -3,11 +3,14 @@ namespace Fire_Emblem.TeamManagement;
 public class TeamInitializer
 {
     private readonly string[] _teamsPaths;
+    private readonly TeamInfoReader _teamInfoReader;
 
     public TeamInitializer(string teamsFolder)
     {
         FilePathsOrganizer filePathsOrganizer = new FilePathsOrganizer(teamsFolder);
         _teamsPaths = filePathsOrganizer.GetSortedTeamsFilesPaths();
+        _teamInfoReader = new TeamInfoReader(_teamsPaths);
+
     }
 
     public Teams InitializeTeams(int selectedFile)
@@ -15,7 +18,7 @@ public class TeamInitializer
         const int firstTeamId = 1;
         const int secondTeamId = 2;
 
-        string[] teamsInfo = TeamInfoReader.GetTeamsInfo(_teamsPaths, selectedFile);
+        string[] teamsInfo = _teamInfoReader.GetTeamsInfo(selectedFile);
         TeamsCompositionBuilder teamsCompositionBuilder = new TeamsCompositionBuilder(teamsInfo);
 
         TeamsComposition compositionOfTeams = teamsCompositionBuilder.GetCompositionTeamFrom();

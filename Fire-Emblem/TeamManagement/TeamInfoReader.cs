@@ -1,10 +1,19 @@
 namespace Fire_Emblem.TeamManagement;
 
-public static class TeamInfoReader
+public class TeamInfoReader
 {
-    public static string[] GetTeamsInfo(string[] teamsPaths, int numFile)
+
+    private readonly string[] _teamsPaths;
+
+    public TeamInfoReader(string[] teamsPaths)
     {
-        string[] infoTeams = File.ReadAllLines(teamsPaths[numFile]);
+        _teamsPaths = teamsPaths;
+    }
+
+
+    public string[] GetTeamsInfo(int numFile)
+    {
+        string[] infoTeams = File.ReadAllLines(_teamsPaths[numFile]);
         return infoTeams;
     }
 }
