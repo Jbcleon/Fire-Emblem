@@ -16,9 +16,9 @@ public static class TeamCombatView
     public static int GetSelectedUnitForRound(Team team)
     {
         _view.WriteLine($"Player {team.PlayerId} selecciona una opción");
-        for (int i = 0; i < team.UnitsList.Count; i++)
+        for (int i = 0; i < team.Units.GetCount(); i++)
         {
-            Unit unit = team.UnitsList[i];
+            Unit unit = team.Units.GetUnit(i);
             if (unit.CombatStats[StatType.HP] > 0)
             {
                 _view.WriteLine($"{i}: {unit.UnitInfo[UnitStringAtribute.Name]}");

@@ -14,6 +14,6 @@ public class WinnerDeterminer
 
     private bool AreAliveTeam(Team team)
     {
-        return team.UnitsList.Any(unit => unit.CombatStats[StatType.HP] > 0);
+        return team.Units.AnyUnitAlive();
     }
 }

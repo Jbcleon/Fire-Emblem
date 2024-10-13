@@ -27,10 +27,18 @@ public class Combat
 
     public void ExecuteCombat()
     {
-        List<Unit> units = _firstTeam.UnitsList.Concat(_secondTeam.UnitsList).ToList();
-        _combatInitializer.ApplyBaseStatSkills(units);
-        _combatInitializer.InitializeCombatStats(units);
+        CombatUnits combatUnits = GetCombatUnits();
+        _combatInitializer.ApplyBaseStatSkills(combatUnits);
+        _combatInitializer.InitializeCombatStats(combatUnits);
         _roundHandler.ExecuteRounds(_firstTeam, _secondTeam);
         _winnerDeterminer.DeclareWinner(_firstTeam, _secondTeam);
+    }
+
+    private CombatUnits GetCombatUnits()
+    {
+        CombatUnits combatUnits = new CombatUnits();
+        combatUnits.AddUnits(_firstTeam.Units.GetUnits());
+        combatUnits.AddUnits(_secondTeam.Units.GetUnits());
+        return combatUnits;
     }
 }

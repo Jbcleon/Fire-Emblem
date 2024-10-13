@@ -9,8 +9,8 @@ public class TeamUnitSkillRoster
         _teamUnitSKillRoster.Add(unitSkillBundle);
     }
 
-    public HashSet<UnitSkillBundle> GetHashSet()
+    public IReadOnlyList<UnitSkillBundle> GetUnitSkillBundles()
     {
-        return _teamUnitSKillRoster.ToHashSet();
+        return _teamUnitSKillRoster.AsReadOnly();
     }
 }

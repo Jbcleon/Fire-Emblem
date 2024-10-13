@@ -16,8 +16,8 @@ public class Teams
         return _teams[teamIndex];
     }
 
-    public HashSet<Team> GetHashSet()
+    public IReadOnlyList<Team> GetTeams()
     {
-        return _teams.ToHashSet();
+        return _teams.AsReadOnly();
     }
 }

@@ -2,12 +2,12 @@ namespace Fire_Emblem.TeamManagement;
 
 public class Team
 {
-    public readonly List<Unit> UnitsList;
+    public readonly Units Units;
     public readonly int PlayerId;
 
-    public Team(List<Unit> unitsList, int playerId)
+    public Team(Units units, int playerId)
     {
-        UnitsList = unitsList;
+        Units = units;
         PlayerId = playerId;
     }
 }

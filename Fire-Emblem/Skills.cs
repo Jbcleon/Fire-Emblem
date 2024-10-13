@@ -14,9 +14,9 @@ public class Skills
         return _skills.Count;
     }
 
-    public HashSet<string> GetHashSet()
+    public IReadOnlyList<string> GetSkills()
     {
-        return new HashSet<string>(_skills);
+        return _skills.AsReadOnly();
     }
 
     public void RemoveSkill(string skillName)

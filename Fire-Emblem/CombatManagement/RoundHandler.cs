@@ -46,18 +46,18 @@ public class RoundHandler
 
     private bool AreAliveTeam(Team team)
     {
-        return team.UnitsList.Any(unit => unit.CombatStats[StatType.HP] > 0);
+        return team.Units.AnyUnitAlive();
     }
 
     private void RemoveDeadUnitsFromTeams(Team firstTeam, Team secondTeam)
     {
-        firstTeam.UnitsList.RemoveAll(unit => unit.CombatStats[StatType.HP] == 0);
-        secondTeam.UnitsList.RemoveAll(unit => unit.CombatStats[StatType.HP] == 0);
+        firstTeam.Units.RemoveUnitsWithZeroHp();
+        secondTeam.Units.RemoveUnitsWithZeroHp();
     }
 
     private Unit GetSelectedUnit(Team team)
     {
         int chosenUnitIndex = TeamCombatView.GetSelectedUnitForRound(team);
-        return team.UnitsList[chosenUnitIndex];
+        return team.Units.GetUnit(chosenUnitIndex);
     }
 }
