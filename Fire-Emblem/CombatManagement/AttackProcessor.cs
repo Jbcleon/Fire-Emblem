@@ -17,8 +17,8 @@ public  class AttackProcessor
     public  void ExecuteAttack(Unit attackingUnit, Unit defensiveUnit)
     {
         _effectProcessor.Apply();
-
-        int damage = DamageCalculator.GetDamageOfUnit(attackingUnit, defensiveUnit);
+        DamageCalculator damageCalculator = new DamageCalculator(attackingUnit, defensiveUnit);
+        int damage = damageCalculator.GetDamageOfUnit();
         RoundInfoView.ShowAttackDamage(damage, attackingUnit, defensiveUnit);
 
         UnitCombatStatsManager.HandleDamage(defensiveUnit, damage);

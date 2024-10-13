@@ -2,22 +2,32 @@ using Fire_Emblem.Enums;
 
 namespace Fire_Emblem.CombatManagement;
 
-public static class DamageCalculator
+public class DamageCalculator
 {
-    public static int GetDamageOfUnit(Unit attackingUnit, Unit defensiveUnit)
-    {
-        int defensiveStat = GetDefensiveStat(attackingUnit, defensiveUnit);
 
-        int damage = (int)Math.Floor(attackingUnit.CombatStats[StatType.Atk] *
-                                     WeaponTriangle.GetWtbFromWeaponTriangle(attackingUnit, defensiveUnit)) -
+    private readonly Unit _attackingUnit;
+    private readonly Unit _defensiveUnit;
+
+    public DamageCalculator(Unit attackingUnit, Unit defensiveUnit)
+    {
+        _attackingUnit = attackingUnit;
+        _defensiveUnit = defensiveUnit;
+    }
+
+    public int GetDamageOfUnit()
+    {
+        int defensiveStat = GetDefensiveStat();
+        WeaponTriangle weaponTriangle = new WeaponTriangle(_attackingUnit, _defensiveUnit);
+        int damage = (int)Math.Floor(_attackingUnit.CombatStats[StatType.Atk] *
+                                     weaponTriangle.GetWtbFromWeaponTriangle()) -
                      defensiveStat;
         return Math.Max(damage, 0);
     }
 
-    private static int GetDefensiveStat(Unit attackingUnit, Unit defensiveUnit)
+    private int GetDefensiveStat()
     {
-        return attackingUnit.UnitInfo[UnitStringAtribute.Weapon] == "Magic"
-            ? defensiveUnit.CombatStats[StatType.Res]
-            : defensiveUnit.CombatStats[StatType.Def];
+        return _attackingUnit.UnitInfo[UnitStringAtribute.Weapon] == "Magic"
+            ? _defensiveUnit.CombatStats[StatType.Res]
+            : _defensiveUnit.CombatStats[StatType.Def];
     }
 }

@@ -2,9 +2,9 @@ using Fire_Emblem.Enums;
 
 namespace Fire_Emblem.CombatManagement;
 
-public static class WeaponTriangle
+public class WeaponTriangle
 {
-    private static readonly Dictionary<(string, string), double> WeaponTriangleDict =
+    private readonly Dictionary<(string, string), double> WeaponTriangleDict =
         new Dictionary<(string, string), double>
         {
             { ("Sword", "Axe"), 1.2 },
@@ -15,10 +15,20 @@ public static class WeaponTriangle
             { ("Axe", "Sword"), 0.8 }
         };
 
-    public static double GetWtbFromWeaponTriangle(Unit firstUnit, Unit secondUnit)
+
+    private readonly Unit _firstUnit;
+    private readonly Unit _secondUnit;
+
+    public WeaponTriangle(Unit firstUnit, Unit secondUnit)
     {
-        ValueTuple<string, string> keyForGetWtb = (firstUnit.UnitInfo[UnitStringAtribute.Weapon],
-            secondUnit.UnitInfo[UnitStringAtribute.Weapon]);
+        _firstUnit = firstUnit;
+        _secondUnit = secondUnit;
+    }
+
+    public double GetWtbFromWeaponTriangle()
+    {
+        ValueTuple<string, string> keyForGetWtb = (_firstUnit.UnitInfo[UnitStringAtribute.Weapon],
+            _secondUnit.UnitInfo[UnitStringAtribute.Weapon]);
         double wtb = WeaponTriangleDict.GetValueOrDefault(keyForGetWtb, 1.0);
         return wtb;
     }

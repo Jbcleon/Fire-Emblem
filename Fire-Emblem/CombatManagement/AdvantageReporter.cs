@@ -7,16 +7,19 @@ public class AdvantageReporter
 {
     private readonly Unit _firstUnit;
     private readonly Unit _secondUnit;
+    private readonly WeaponTriangle _weaponTriangle;
 
     public AdvantageReporter(Unit firstUnit, Unit secondtUnit)
     {
         _firstUnit = firstUnit;
         _secondUnit = secondtUnit;
+        _weaponTriangle = new WeaponTriangle(_firstUnit, _secondUnit);
     }
 
     public void ReportAdvantage()
     {
-        double wtb = WeaponTriangle.GetWtbFromWeaponTriangle(_firstUnit, _secondUnit);
+
+        double wtb = _weaponTriangle.GetWtbFromWeaponTriangle();
         string advantageMessage = GetAdvantageMessage(wtb);
         RoundInfoView.ShowAdvantageMessage(advantageMessage);
     }
