@@ -1,5 +1,4 @@
-using Fire_Emblem.CombatManagement;
-using Fire_Emblem.CombatManagement.EffectInfo;
+
 using Fire_Emblem.Enums;
 
 namespace Fire_Emblem.Effects.Alters
@@ -16,9 +15,13 @@ namespace Fire_Emblem.Effects.Alters
             int resPenalty = UnitToApply.BaseStats[StatType.Res] / 2;
 
 
-            EffectInfoManager.AddAttackEffect(StatType.Def, defPenalty, AttackType.FirstAttack,
+            StatModification firstStatModification = new StatModification(StatType.Def, defPenalty);
+            EffectInfoManager.AddAttackEffect( firstStatModification, AttackType.FirstAttack,
                 EffectType.Penalty);
-            EffectInfoManager.AddAttackEffect(StatType.Res, resPenalty, AttackType.FirstAttack,
+
+
+            StatModification secondStatModification = new StatModification(StatType.Res, resPenalty);
+            EffectInfoManager.AddAttackEffect(secondStatModification, AttackType.FirstAttack,
                EffectType.Penalty);
         }
     }

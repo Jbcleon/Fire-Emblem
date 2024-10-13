@@ -20,7 +20,8 @@ public class WrathEffect : Effect
     {
         foreach (StatType stat in _statsToModify)
         {
-            EffectInfoManager.AddBonus(stat, _change);
+            StatModification statModification = new StatModification(stat, _change);
+            EffectInfoManager.AddBonus(statModification);
         }
     }
 }

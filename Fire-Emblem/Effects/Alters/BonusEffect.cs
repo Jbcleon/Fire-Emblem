@@ -14,7 +14,8 @@ public class BonusEffect : AlterEffect
     {
         foreach (StatType stat in Stats)
         {
-            EffectInfoManager.AddBonus(stat, Change);
+            StatModification statModification = new StatModification(stat, Change);
+            EffectInfoManager.AddBonus(statModification);
         }
     }
 }

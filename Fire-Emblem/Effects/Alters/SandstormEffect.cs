@@ -19,15 +19,16 @@ public class SandstormEffect : Effect
 
         int atkChange = followUpDamage - atkBase;
 
+        StatModification statModification = new StatModification(StatType.Atk, atkChange);
+
         if (atkChange > 0)
         {
-            EffectInfoManager.AddAttackEffect(StatType.Atk, atkChange,
-                AttackType.FollowUp, EffectType.Bonus);
+            EffectInfoManager.AddAttackEffect(statModification, AttackType.FollowUp, EffectType.Bonus);
         }
         else if (atkChange < 0)
         {
-            EffectInfoManager.AddAttackEffect(StatType.Atk, -atkChange,
-                AttackType.FollowUp, EffectType.Penalty);
+            statModification.SetValue(-atkChange);
+            EffectInfoManager.AddAttackEffect(statModification, AttackType.FollowUp, EffectType.Penalty);
         }
     }
 }

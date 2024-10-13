@@ -26,13 +26,16 @@ public class SoulbladeEffect : Effect
 
     private void ApplyStatChange(StatType stat, int change)
     {
+        StatModification statModification = new StatModification(stat, change);
+
         if (change > 0)
         {
-            EffectInfoManager.AddBonus(stat, change);
+            EffectInfoManager.AddBonus(statModification);
         }
         else if (change < 0)
         {
-            EffectInfoManager.AddPenalty(stat, -change);
+            statModification.SetValue(-change);
+            EffectInfoManager.AddPenalty(statModification);
         }
     }
 }

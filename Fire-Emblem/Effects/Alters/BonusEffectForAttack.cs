@@ -18,7 +18,8 @@ public class BonusEffectForAttack : BonusEffect
     {
         foreach (StatType stat in Stats)
         {
-            EffectInfoManager.AddAttackEffect(stat, Change, _attackType, EffectType.Bonus);
+            StatModification statModification = new StatModification(stat, Change);
+            EffectInfoManager.AddAttackEffect(statModification, _attackType, EffectType.Bonus);
         }
     }
 }

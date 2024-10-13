@@ -15,7 +15,8 @@ public class PenaltyEffect : AlterEffect
 
         foreach (StatType stat in Stats)
         {
-            EffectInfoManager.AddPenalty(stat, Change);
+            StatModification statModification = new StatModification(stat, Change);
+            EffectInfoManager.AddPenalty(statModification);
         }
     }
 }

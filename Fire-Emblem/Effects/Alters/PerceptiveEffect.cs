@@ -15,6 +15,7 @@ public class PerceptiveEffect : BonusEffect
         base.Apply();
         int spdBase = UnitToApply.BaseStats[StatType.Spd];
         int aditionalBonus = spdBase / 4;
-        EffectInfoManager.AddBonus(Stats[0], aditionalBonus);
+        StatModification statModification = new StatModification(Stats[0], aditionalBonus);
+        EffectInfoManager.AddBonus(statModification);
     }
 }
