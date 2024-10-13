@@ -18,11 +18,9 @@ public class WrathEffect : Effect
 
     public override void Apply()
     {
-        AppliedEffectInfo appliedEffectInfo = UnitToApply.AppliedEffectInfo;
-
         foreach (StatType stat in _statsToModify)
         {
-            EffectInfoManager.AddBonus(appliedEffectInfo, stat, _change);
+            EffectInfoManager.AddBonus(stat, _change);
         }
     }
 }

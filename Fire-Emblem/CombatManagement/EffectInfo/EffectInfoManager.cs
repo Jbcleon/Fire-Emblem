@@ -3,43 +3,52 @@ using Fire_Emblem.Enums;
 
 namespace Fire_Emblem.CombatManagement.EffectInfo;
 
-public static class EffectInfoManager
+public class EffectInfoManager
 {
-    public static void AddBonus(AppliedEffectInfo appliedEffectInfo, StatType stat, int value)
+
+    private AppliedEffectInfo _appliedEffectInfo;
+
+    public EffectInfoManager(AppliedEffectInfo appliedEffectInfo)
     {
-        AddBonusOrPenalty(appliedEffectInfo.Bonus, stat, value);
+        _appliedEffectInfo = appliedEffectInfo;
     }
 
-    public static void AddPenalty(AppliedEffectInfo appliedEffectInfo, StatType stat, int value)
+
+    public void AddBonus(StatType stat, int value)
     {
-        AddBonusOrPenalty(appliedEffectInfo.Penalty, stat, value);
+        AddBonusOrPenalty(_appliedEffectInfo.Bonus, stat, value);
     }
 
-    public static void SetNeutralizeBonus(AppliedEffectInfo appliedEffectInfo, StatType stat)
+    public void AddPenalty(StatType stat, int value)
     {
-        appliedEffectInfo.NeutralizedBonus.SetNeutralizedStat(stat);
+        AddBonusOrPenalty(_appliedEffectInfo.Penalty, stat, value);
     }
 
-    public static void SetNeutralizePenalty(AppliedEffectInfo appliedEffectInfo, StatType stat)
+    public void SetNeutralizeBonus(StatType stat)
     {
-        appliedEffectInfo.NeutralizedPenalty.SetNeutralizedStat(stat);
+        _appliedEffectInfo.NeutralizedBonus.SetNeutralizedStat(stat);
     }
 
-    public static void AddAttackEffect(AppliedEffectInfo appliedEffectInfo, StatType stat, int value,
+    public void SetNeutralizePenalty(StatType stat)
+    {
+        _appliedEffectInfo.NeutralizedPenalty.SetNeutralizedStat(stat);
+    }
+
+    public void AddAttackEffect(StatType stat, int value,
         AttackType attackType, EffectType effectType)
     {
         AlterEffectInfo effectDictionary = effectType == EffectType.Bonus
             ? (attackType == AttackType.FirstAttack
-                ? appliedEffectInfo.FirstAttackBonus
-                : appliedEffectInfo.FollowUpBonus)
+                ? _appliedEffectInfo.FirstAttackBonus
+                : _appliedEffectInfo.FollowUpBonus)
             : (attackType == AttackType.FirstAttack
-                ? appliedEffectInfo.FirstAttackPenalty
-                : appliedEffectInfo.FollowUpPenalty);
+                ? _appliedEffectInfo.FirstAttackPenalty
+                : _appliedEffectInfo.FollowUpPenalty);
 
         AddBonusOrPenalty(effectDictionary, stat, value);
     }
 
-    private static void AddBonusOrPenalty(AlterEffectInfo effectDictionary, StatType stat, int value)
+    private void AddBonusOrPenalty(AlterEffectInfo effectDictionary, StatType stat, int value)
     {
         effectDictionary.AddValue(stat, value);
     }

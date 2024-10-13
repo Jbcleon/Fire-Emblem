@@ -16,10 +16,9 @@ public class PenaltyEffectForAttack : PenaltyEffect
 
     public override void Apply()
     {
-        AppliedEffectInfo appliedEffectInfo = UnitToApply.AppliedEffectInfo;
         foreach (StatType stat in Stats)
         {
-            EffectInfoManager.AddAttackEffect(appliedEffectInfo, stat, Change, _attackType, EffectType.Penalty);
+          EffectInfoManager.AddAttackEffect(stat, Change, _attackType, EffectType.Penalty);
         }
     }
 }

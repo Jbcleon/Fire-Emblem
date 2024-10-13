@@ -12,10 +12,9 @@ public class NeutralizeBonusEffect : NeutralizeEffect
 
     public override void Apply()
     {
-        AppliedEffectInfo appliedEffectInfo = UnitToApply.AppliedEffectInfo;
         foreach (StatType stat in StatstoNeutralize)
         {
-            EffectInfoManager.SetNeutralizeBonus(appliedEffectInfo, stat);
+            EffectInfoManager.SetNeutralizeBonus(stat);
         }
     }
 }

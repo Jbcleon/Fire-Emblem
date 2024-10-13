@@ -12,11 +12,10 @@ public class PenaltyEffect : AlterEffect
 
     public override void Apply()
     {
-        AppliedEffectInfo appliedEffectInfo = UnitToApply.AppliedEffectInfo;
 
         foreach (StatType stat in Stats)
         {
-            EffectInfoManager.AddPenalty(appliedEffectInfo, stat, Change);
+            EffectInfoManager.AddPenalty(stat, Change);
         }
     }
 }

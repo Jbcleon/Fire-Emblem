@@ -12,15 +12,13 @@ namespace Fire_Emblem.Effects.Alters
 
         public override void Apply()
         {
-            AppliedEffectInfo appliedEffectInfo = UnitToApply.AppliedEffectInfo;
-
             int defPenalty = UnitToApply.BaseStats[StatType.Def] / 2;
             int resPenalty = UnitToApply.BaseStats[StatType.Res] / 2;
 
 
-            EffectInfoManager.AddAttackEffect(appliedEffectInfo, StatType.Def, defPenalty, AttackType.FirstAttack,
+            EffectInfoManager.AddAttackEffect(StatType.Def, defPenalty, AttackType.FirstAttack,
                 EffectType.Penalty);
-            EffectInfoManager.AddAttackEffect(appliedEffectInfo, StatType.Res, resPenalty, AttackType.FirstAttack,
+            EffectInfoManager.AddAttackEffect(StatType.Res, resPenalty, AttackType.FirstAttack,
                EffectType.Penalty);
         }
     }

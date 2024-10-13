@@ -21,12 +21,12 @@ public class SandstormEffect : Effect
 
         if (atkChange > 0)
         {
-            EffectInfoManager.AddAttackEffect(UnitToApply.AppliedEffectInfo, StatType.Atk, atkChange,
+            EffectInfoManager.AddAttackEffect(StatType.Atk, atkChange,
                 AttackType.FollowUp, EffectType.Bonus);
         }
         else if (atkChange < 0)
         {
-            EffectInfoManager.AddAttackEffect(UnitToApply.AppliedEffectInfo, StatType.Atk, -atkChange,
+            EffectInfoManager.AddAttackEffect(StatType.Atk, -atkChange,
                 AttackType.FollowUp, EffectType.Penalty);
         }
     }

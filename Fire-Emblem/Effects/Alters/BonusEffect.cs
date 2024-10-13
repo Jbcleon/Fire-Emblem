@@ -12,11 +12,9 @@ public class BonusEffect : AlterEffect
 
     public override void Apply()
     {
-        AppliedEffectInfo appliedEffectInfo = UnitToApply.AppliedEffectInfo;
-
         foreach (StatType stat in Stats)
         {
-            EffectInfoManager.AddBonus(appliedEffectInfo, stat, Change);
+            EffectInfoManager.AddBonus(stat, Change);
         }
     }
 }

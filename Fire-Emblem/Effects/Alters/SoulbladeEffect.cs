@@ -28,11 +28,11 @@ public class SoulbladeEffect : Effect
     {
         if (change > 0)
         {
-            EffectInfoManager.AddBonus(UnitToApply.AppliedEffectInfo, stat, change);
+            EffectInfoManager.AddBonus(stat, change);
         }
         else if (change < 0)
         {
-            EffectInfoManager.AddPenalty(UnitToApply.AppliedEffectInfo, stat, -change);
+            EffectInfoManager.AddPenalty(stat, -change);
         }
     }
 }
