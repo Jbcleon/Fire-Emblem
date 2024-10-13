@@ -9,16 +9,16 @@ public class TeamsCompositionBuilder
         _infoTeams = infoTeams;
     }
 
-public Dictionary<int, List<UnitSkillBundle>> GetCompositionTeamFrom()
+public TeamsComposition GetCompositionTeamFrom()
     {
-        Dictionary<int, List<UnitSkillBundle>> teamsComposition = new Dictionary<int, List<UnitSkillBundle>>();
+        TeamsComposition teamsComposition = new TeamsComposition();
         int numberOfPlayer = 0;
         foreach (string line in _infoTeams)
         {
             if (line.StartsWith("Player"))
             {
                 numberOfPlayer++;
-                teamsComposition[numberOfPlayer] = new List<UnitSkillBundle>();
+                teamsComposition.AddTeamUnitSkillRoster(numberOfPlayer, new TeamUnitSkillRoster());
             }
             else
             {
@@ -29,7 +29,7 @@ public Dictionary<int, List<UnitSkillBundle>> GetCompositionTeamFrom()
 
                 UnitSkillBundle unitSkillBundle = new UnitSkillBundle(nameUnit, skills);
 
-                teamsComposition[numberOfPlayer].Add(unitSkillBundle);
+                teamsComposition.AddUnitSkillBundle(numberOfPlayer, unitSkillBundle);
             }
         }
 

@@ -17,10 +17,10 @@ public class TeamInitializer
         string[] teamsInfo = TeamInfoReader.GetTeamsInfo(_teamsPaths, selectedFile);
         TeamsCompositionBuilder teamsCompositionBuilder = new TeamsCompositionBuilder(teamsInfo);
 
-        var compositionOfTeams = teamsCompositionBuilder.GetCompositionTeamFrom();
+        TeamsComposition compositionOfTeams = teamsCompositionBuilder.GetCompositionTeamFrom();
 
-        Team firstTeam = TeamBuilder.CreateTeamFrom(compositionOfTeams[firstTeamId], firstTeamId);
-        Team secondTeam = TeamBuilder.CreateTeamFrom(compositionOfTeams[secondTeamId], secondTeamId);
+        Team firstTeam = TeamBuilder.CreateTeamFrom(compositionOfTeams.GetTeamUnitSkillRoster(firstTeamId), firstTeamId);
+        Team secondTeam = TeamBuilder.CreateTeamFrom(compositionOfTeams.GetTeamUnitSkillRoster(secondTeamId), secondTeamId);
 
         return new List<Team> { firstTeam, secondTeam };
     }
