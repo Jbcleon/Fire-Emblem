@@ -9,16 +9,16 @@ public class TeamsCompositionBuilder
         _infoTeams = infoTeams;
     }
 
-public Dictionary<int, List<UnitNameAndSkills>> GetCompositionTeamFrom()
+public Dictionary<int, List<UnitSkillBundle>> GetCompositionTeamFrom()
     {
-        Dictionary<int, List<UnitNameAndSkills>> teamsComposition = new Dictionary<int, List<UnitNameAndSkills>>();
+        Dictionary<int, List<UnitSkillBundle>> teamsComposition = new Dictionary<int, List<UnitSkillBundle>>();
         int numberOfPlayer = 0;
         foreach (string line in _infoTeams)
         {
             if (line.StartsWith("Player"))
             {
                 numberOfPlayer++;
-                teamsComposition[numberOfPlayer] = new List<UnitNameAndSkills>();
+                teamsComposition[numberOfPlayer] = new List<UnitSkillBundle>();
             }
             else
             {
@@ -27,8 +27,8 @@ public Dictionary<int, List<UnitNameAndSkills>> GetCompositionTeamFrom()
                 List<string> skills = infoUnit.Length > 1
                     ? infoUnit[1].Split(',').Select(skill => skill.Trim()).ToList()
                     : new List<string>();
-                UnitNameAndSkills unitNameAndSkills = new UnitNameAndSkills(nameUnit, skills);
-                teamsComposition[numberOfPlayer].Add(unitNameAndSkills);
+                UnitSkillBundle unitSkillBundle = new UnitSkillBundle(nameUnit, skills);
+                teamsComposition[numberOfPlayer].Add(unitSkillBundle);
             }
         }
 
