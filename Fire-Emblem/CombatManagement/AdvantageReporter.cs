@@ -3,27 +3,36 @@ using Fire_Emblem.Views;
 
 namespace Fire_Emblem.CombatManagement;
 
-public static class AdvantageReporter
+public class AdvantageReporter
 {
-    public static void ReportAdvantage(Unit firstUnit, Unit secondUnit)
+    private readonly Unit _firstUnit;
+    private readonly Unit _secondUnit;
+
+    public AdvantageReporter(Unit firstUnit, Unit secondtUnit)
     {
-        double wtb = WeaponTriangle.GetWtbFromWeaponTriangle(firstUnit, secondUnit);
-        string advantageMessage = GetAdvantageMessage(firstUnit, secondUnit, wtb);
+        _firstUnit = firstUnit;
+        _secondUnit = secondtUnit;
+    }
+
+    public void ReportAdvantage()
+    {
+        double wtb = WeaponTriangle.GetWtbFromWeaponTriangle(_firstUnit, _secondUnit);
+        string advantageMessage = GetAdvantageMessage(wtb);
         RoundInfoView.ShowAdvantageMessage(advantageMessage);
     }
 
-    private static string GetAdvantageMessage(Unit firstUnit, Unit secondUnit, double wtb)
+    private string GetAdvantageMessage(double wtb)
     {
         Dictionary<double, string> advantageMessage = new Dictionary<double, string>()
         {
             { 1.0, "Ninguna unidad tiene ventaja con respecto a la otra" },
             {
                 1.2,
-                $"{firstUnit.UnitInfo[UnitStringAtribute.Name]} ({firstUnit.UnitInfo[UnitStringAtribute.Weapon]}) tiene ventaja con respecto a {secondUnit.UnitInfo[UnitStringAtribute.Name]} ({secondUnit.UnitInfo[UnitStringAtribute.Weapon]})"
+                $"{_firstUnit.UnitInfo[UnitStringAtribute.Name]} ({_firstUnit.UnitInfo[UnitStringAtribute.Weapon]}) tiene ventaja con respecto a {_secondUnit.UnitInfo[UnitStringAtribute.Name]} ({_secondUnit.UnitInfo[UnitStringAtribute.Weapon]})"
             },
             {
                 0.8,
-                $"{secondUnit.UnitInfo[UnitStringAtribute.Name]} ({secondUnit.UnitInfo[UnitStringAtribute.Weapon]}) tiene ventaja con respecto a {firstUnit.UnitInfo[UnitStringAtribute.Name]} ({firstUnit.UnitInfo[UnitStringAtribute.Weapon]})"
+                $"{_secondUnit.UnitInfo[UnitStringAtribute.Name]} ({_secondUnit.UnitInfo[UnitStringAtribute.Weapon]}) tiene ventaja con respecto a {_firstUnit.UnitInfo[UnitStringAtribute.Name]} ({_firstUnit.UnitInfo[UnitStringAtribute.Weapon]})"
             }
         };
         return advantageMessage[wtb];

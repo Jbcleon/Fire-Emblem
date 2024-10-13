@@ -8,12 +8,14 @@ public class RoundInitializer
     private readonly Unit _startingUnit;
     private readonly Unit _counteringUnit;
     private readonly int _roundNumber;
+    private readonly AdvantageReporter _advantageReporter;
 
-    public RoundInitializer(Unit firstUnit, Unit secondUnit, int roundNumber)
+    public RoundInitializer(Unit firstUnit, Unit secondUnit, int roundNumber, AdvantageReporter advantageReporter)
     {
         _startingUnit = firstUnit;
         _counteringUnit = secondUnit;
         _roundNumber = roundNumber;
+        _advantageReporter = advantageReporter;
     }
 
     public void Initialize()
@@ -22,7 +24,7 @@ public class RoundInitializer
         AssignRivals();
         SetStartingUnit();
         RoundInfoView.ShowStartOfRound(_roundNumber, _startingUnit);
-        AdvantageReporter.ReportAdvantage(_startingUnit, _counteringUnit);
+        _advantageReporter.ReportAdvantage();
     }
 
     private void InitializeAppliedEffectInfo()
