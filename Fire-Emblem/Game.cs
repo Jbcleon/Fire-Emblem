@@ -1,6 +1,7 @@
 ﻿using Fire_Emblem_View;
 using Fire_Emblem.CombatManagement;
 using Fire_Emblem.CombatManagement.RoundManagement;
+using Fire_Emblem.Exceptions;
 using Fire_Emblem.GameData;
 using Fire_Emblem.TeamManagement;
 using Fire_Emblem.Views;
@@ -25,9 +26,9 @@ public class Game
     {
         int selectedFile = TeamSelectionView.GetSelectedFile(_teamInitializer.GetTeamPaths());
         Teams teams = _teamInitializer.InitializeTeams(selectedFile);
-
-        if (TeamValidator.ValidateTeams(teams))
+        try
         {
+            TeamValidator.ValidateTeams(teams);
             const int indexFirstTeam = 0;
             const int indexSecondTeam = 1;
 
@@ -36,9 +37,10 @@ public class Game
 
             _combatController.StartCombat(firstTeam, secondTeam);
         }
-        else
+        catch (GameException error)
         {
-            TeamSelectionView.ShowInvalidTeamsMessage();
+            TeamSelectionView.ShowMessage(error.Message);
         }
+
     }
 }

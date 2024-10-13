@@ -24,8 +24,8 @@ public static class TeamSelectionView
         return selectedFile;
     }
 
-    public static void ShowInvalidTeamsMessage()
+    public static void ShowMessage(string message)
     {
-        _view.WriteLine("Archivo de equipos no válido");
+        _view.WriteLine(message);
     }
 }

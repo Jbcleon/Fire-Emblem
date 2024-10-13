@@ -1,20 +1,19 @@
 using Fire_Emblem.Enums;
+using Fire_Emblem.Exceptions;
 
 namespace Fire_Emblem.TeamManagement;
 
 public static class TeamValidator
 {
-    public static bool ValidateTeams(Teams teams)
+    public static void ValidateTeams(Teams teams)
     {
         foreach (Team team in teams.GetTeams())
         {
             if (InvalidTeamSize(team) || HasDuplicateUnits(team) || !ValidateSkills(team))
             {
-                return false;
+                throw new InvalidTeamException();
             }
         }
-
-        return true;
     }
 
 
