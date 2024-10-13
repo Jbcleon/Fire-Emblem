@@ -4,9 +4,9 @@ namespace Fire_Emblem.TeamManagement;
 
 public static class TeamValidator
 {
-    public static bool ValidateTeams(List<Team> teams)
+    public static bool ValidateTeams(Teams teams)
     {
-        foreach (Team team in teams)
+        foreach (Team team in teams.GetHashSet())
         {
             if (InvalidTeamSize(team) || HasDuplicateUnits(team) || !ValidateSkills(team))
             {

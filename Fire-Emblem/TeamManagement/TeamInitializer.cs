@@ -9,7 +9,7 @@ public class TeamInitializer
         _teamsPaths = FilePathsOrganizer.GetSortedTeamsFilesPaths(teamsFolder);
     }
 
-    public List<Team> InitializeTeams(int selectedFile)
+    public Teams InitializeTeams(int selectedFile)
     {
         const int firstTeamId = 1;
         const int secondTeamId = 2;
@@ -22,7 +22,11 @@ public class TeamInitializer
         Team firstTeam = TeamBuilder.CreateTeamFrom(compositionOfTeams.GetTeamUnitSkillRoster(firstTeamId), firstTeamId);
         Team secondTeam = TeamBuilder.CreateTeamFrom(compositionOfTeams.GetTeamUnitSkillRoster(secondTeamId), secondTeamId);
 
-        return new List<Team> { firstTeam, secondTeam };
+        Teams teams = new Teams();
+        teams.AddTeam(firstTeam);
+        teams.AddTeam(secondTeam);
+
+        return teams;
     }
 
     public string[] GetTeamPaths() => _teamsPaths;
