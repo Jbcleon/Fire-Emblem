@@ -19,7 +19,7 @@ public class BonusEffectForAttack : BonusEffect
         AppliedEffectInfo appliedEffectInfo = UnitToApply.AppliedEffectInfo;
         foreach (StatType stat in Stats)
         {
-            EffectInfoManager.AddAttackEffect(appliedEffectInfo, stat, Change, _attackType, isBonus: true);
+            EffectInfoManager.AddAttackEffect(appliedEffectInfo, stat, Change, _attackType, EffectType.Bonus);
         }
     }
 }

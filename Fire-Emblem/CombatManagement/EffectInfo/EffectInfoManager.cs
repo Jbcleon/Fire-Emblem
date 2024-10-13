@@ -26,9 +26,9 @@ public static class EffectInfoManager
     }
 
     public static void AddAttackEffect(AppliedEffectInfo appliedEffectInfo, StatType stat, int value,
-        AttackType attackType, bool isBonus)
+        AttackType attackType, EffectType effectType)
     {
-        AlterEffectInfo effectDictionary = isBonus
+        AlterEffectInfo effectDictionary = effectType == EffectType.Bonus
             ? (attackType == AttackType.FirstAttack
                 ? appliedEffectInfo.FirstAttackBonus
                 : appliedEffectInfo.FollowUpBonus)

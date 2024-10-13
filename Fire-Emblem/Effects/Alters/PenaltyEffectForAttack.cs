@@ -19,7 +19,7 @@ public class PenaltyEffectForAttack : PenaltyEffect
         AppliedEffectInfo appliedEffectInfo = UnitToApply.AppliedEffectInfo;
         foreach (StatType stat in Stats)
         {
-            EffectInfoManager.AddAttackEffect(appliedEffectInfo, stat, Change, _attackType, isBonus: false);
+            EffectInfoManager.AddAttackEffect(appliedEffectInfo, stat, Change, _attackType, EffectType.Penalty);
         }
     }
 }

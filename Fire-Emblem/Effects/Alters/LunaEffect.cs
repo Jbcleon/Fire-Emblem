@@ -19,9 +19,9 @@ namespace Fire_Emblem.Effects.Alters
 
 
             EffectInfoManager.AddAttackEffect(appliedEffectInfo, StatType.Def, defPenalty, AttackType.FirstAttack,
-                isBonus: false);
+                EffectType.Penalty);
             EffectInfoManager.AddAttackEffect(appliedEffectInfo, StatType.Res, resPenalty, AttackType.FirstAttack,
-                isBonus: false);
+               EffectType.Penalty);
         }
     }
 }

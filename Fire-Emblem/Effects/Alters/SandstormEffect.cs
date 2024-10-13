@@ -22,12 +22,12 @@ public class SandstormEffect : Effect
         if (atkChange > 0)
         {
             EffectInfoManager.AddAttackEffect(UnitToApply.AppliedEffectInfo, StatType.Atk, atkChange,
-                AttackType.FollowUp, isBonus: true);
+                AttackType.FollowUp, EffectType.Bonus);
         }
         else if (atkChange < 0)
         {
             EffectInfoManager.AddAttackEffect(UnitToApply.AppliedEffectInfo, StatType.Atk, -atkChange,
-                AttackType.FollowUp, isBonus: false);
+                AttackType.FollowUp, EffectType.Penalty);
         }
     }
 }
