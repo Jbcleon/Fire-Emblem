@@ -4,10 +4,11 @@ public class RoundBuilder
 {
     public Round Create(int roundNumber, Unit startingUnit, Unit counteringUnit)
     {
-        var skillApplier = new SkillApplier(startingUnit, counteringUnit);
-        var roundInitializer = new RoundInitializer(startingUnit, counteringUnit, roundNumber);
-        var roundExecutor = new RoundExecutor(startingUnit, counteringUnit);
-        var roundEffectManager = new RoundEffectManager(startingUnit, counteringUnit);
+        SkillApplier skillApplier = new SkillApplier(startingUnit, counteringUnit);
+        RoundInitializer roundInitializer = new RoundInitializer(startingUnit, counteringUnit, roundNumber);
+        FollowUpProcessor followUpProcessor = new FollowUpProcessor(startingUnit, counteringUnit);
+        RoundExecutor roundExecutor = new RoundExecutor(startingUnit, counteringUnit, followUpProcessor);
+        RoundEffectManager roundEffectManager = new RoundEffectManager(startingUnit, counteringUnit);
 
         return new Round(startingUnit, counteringUnit, skillApplier, roundInitializer, roundExecutor, roundEffectManager);
     }

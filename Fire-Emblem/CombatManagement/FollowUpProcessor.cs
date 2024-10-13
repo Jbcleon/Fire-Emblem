@@ -4,18 +4,31 @@ using Fire_Emblem.Views;
 
 namespace Fire_Emblem.CombatManagement;
 
-public static class FollowUpProcessor
+public class FollowUpProcessor
 {
-    public static void ExecuteFollowUp(Unit startingUnit, Unit counteringUnit)
+
+    private readonly Unit _startingUnit;
+    private readonly Unit _counteringUnit;
+
+
+    public FollowUpProcessor(Unit startingUnit, Unit counteringUnit)
     {
-        IEffectProcessor followUp = new FollowUpEffectProcessor(startingUnit, counteringUnit);
-        if (startingUnit.CombatStats[StatType.Spd] >= counteringUnit.CombatStats[StatType.Spd] + 5)
+        _startingUnit = startingUnit;
+        _counteringUnit = counteringUnit;
+    }
+
+    public void ExecuteFollowUp()
+    {
+        IEffectProcessor followUp = new FollowUpEffectProcessor(_startingUnit, _counteringUnit);
+        AttackProcessor attackProcessor = new AttackProcessor(followUp);
+
+        if (_startingUnit.CombatStats[StatType.Spd] >= _counteringUnit.CombatStats[StatType.Spd] + 5)
         {
-            AttackProcessor.ExecuteAttack(startingUnit, counteringUnit, followUp);
+            attackProcessor.ExecuteAttack(_startingUnit, _counteringUnit);
         }
-        else if (counteringUnit.CombatStats[StatType.Spd] >= startingUnit.CombatStats[StatType.Spd] + 5)
+        else if (_counteringUnit.CombatStats[StatType.Spd] >= _startingUnit.CombatStats[StatType.Spd] + 5)
         {
-            AttackProcessor.ExecuteAttack(counteringUnit, startingUnit, followUp);
+            attackProcessor.ExecuteAttack(_counteringUnit, _startingUnit);
         }
         else
         {
