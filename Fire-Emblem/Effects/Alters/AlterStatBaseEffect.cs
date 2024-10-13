@@ -12,7 +12,7 @@ public class AlterStatBaseEffect : AlterEffect
     {
         foreach (StatType stat in Stats)
         {
-            UnitToApply.BaseStats[stat] += Change;
+            UnitToApply.BaseStats.AddAmountToValue(stat, Change);
         }
     }
 }

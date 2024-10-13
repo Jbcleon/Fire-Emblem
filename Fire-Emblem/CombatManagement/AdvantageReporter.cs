@@ -31,11 +31,11 @@ public class AdvantageReporter
             { 1.0, "Ninguna unidad tiene ventaja con respecto a la otra" },
             {
                 1.2,
-                $"{_firstUnit.UnitInfo[UnitStringAtribute.Name]} ({_firstUnit.UnitInfo[UnitStringAtribute.Weapon]}) tiene ventaja con respecto a {_secondUnit.UnitInfo[UnitStringAtribute.Name]} ({_secondUnit.UnitInfo[UnitStringAtribute.Weapon]})"
+                $"{_firstUnit.UnitInfo.GetAttribute(UnitStringAtribute.Name)} ({_firstUnit.UnitInfo.GetAttribute(UnitStringAtribute.Weapon)}) tiene ventaja con respecto a {_secondUnit.UnitInfo.GetAttribute(UnitStringAtribute.Name)} ({_secondUnit.UnitInfo.GetAttribute(UnitStringAtribute.Weapon)})"
             },
             {
                 0.8,
-                $"{_secondUnit.UnitInfo[UnitStringAtribute.Name]} ({_secondUnit.UnitInfo[UnitStringAtribute.Weapon]}) tiene ventaja con respecto a {_firstUnit.UnitInfo[UnitStringAtribute.Name]} ({_firstUnit.UnitInfo[UnitStringAtribute.Weapon]})"
+                $"{_secondUnit.UnitInfo.GetAttribute(UnitStringAtribute.Name)} ({_secondUnit.UnitInfo.GetAttribute(UnitStringAtribute.Weapon)}) tiene ventaja con respecto a {_firstUnit.UnitInfo.GetAttribute(UnitStringAtribute.Name)} ({_firstUnit.UnitInfo.GetAttribute(UnitStringAtribute.Weapon)})"
             }
         };
         return advantageMessage[wtb];

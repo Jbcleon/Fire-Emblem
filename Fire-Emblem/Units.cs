@@ -28,11 +28,11 @@ public class Units
 
     public void RemoveUnitsWithZeroHp()
     {
-        _units.RemoveAll(unit => unit.CombatStats[StatType.HP] == 0);
+        _units.RemoveAll(unit => unit.CombatStats.GetValue(StatType.HP) == 0);
     }
 
     public bool AnyUnitAlive()
     {
-        return _units.Any(unit => unit.CombatStats[StatType.HP] > 0);
+        return _units.Any(unit => unit.CombatStats.GetValue(StatType.HP) > 0);
     }
 }

@@ -15,7 +15,7 @@ public class UnitWeaponCondition : ICondition
 
     public bool Evaluate()
     {
-        WeaponType unitWeapon = (WeaponType)Enum.Parse(typeof(WeaponType), _unit.UnitInfo[UnitStringAtribute.Weapon]);
+        WeaponType unitWeapon = (WeaponType)Enum.Parse(typeof(WeaponType), _unit.UnitInfo.GetAttribute(UnitStringAtribute.Weapon));
         return unitWeapon == _weapon;
     }
 }

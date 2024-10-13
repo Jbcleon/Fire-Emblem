@@ -19,8 +19,8 @@ public class FollowUpEffectProcessor : IEffectProcessor
             AppliedEffectInfo effectInfo = unit.AppliedEffectInfo;
             foreach (StatType stat in effectInfo.FollowUpBonus.GetKeys())
             {
-                unit.CombatStats[stat] += effectInfo.FollowUpBonus.GetValue(stat);
-                unit.CombatStats[stat] -= effectInfo.FollowUpPenalty.GetValue(stat);
+                unit.CombatStats.AddAmountToValue(stat, effectInfo.FollowUpBonus.GetValue(stat));
+                unit.CombatStats.SubtractAmountToValue(stat, effectInfo.FollowUpPenalty.GetValue(stat));
             }
         }
     }
@@ -32,8 +32,8 @@ public class FollowUpEffectProcessor : IEffectProcessor
             AppliedEffectInfo effectInfo = unit.AppliedEffectInfo;
             foreach (StatType stat in effectInfo.FirstAttackBonus.GetKeys())
             {
-                unit.CombatStats[stat] -= effectInfo.FollowUpBonus.GetValue(stat);
-                unit.CombatStats[stat] += effectInfo.FollowUpPenalty.GetValue(stat);
+                unit.CombatStats.SubtractAmountToValue(stat, effectInfo.FollowUpBonus.GetValue(stat));
+                unit.CombatStats.AddAmountToValue(stat, effectInfo.FollowUpPenalty.GetValue(stat));
             }
         }
     }

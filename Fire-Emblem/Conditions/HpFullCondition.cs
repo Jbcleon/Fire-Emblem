@@ -13,6 +13,6 @@ public class HpFullCondition : ICondition
 
     public bool Evaluate()
     {
-        return _unit.CombatStats[StatType.HP] == _unit.BaseStats[StatType.HP];
+        return _unit.CombatStats.GetValue(StatType.HP) == _unit.BaseStats.GetValue(StatType.HP);
     }
 }

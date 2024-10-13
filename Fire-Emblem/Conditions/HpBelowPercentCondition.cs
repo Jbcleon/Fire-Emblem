@@ -16,6 +16,6 @@ public class HpBelowPercentCondition : ICondition
 
     public bool Evaluate()
     {
-        return _unit.CombatStats[StatType.HP] <= _unit.BaseStats[StatType.HP] * (_percent / 100.0);
+        return _unit.CombatStats.GetValue(StatType.HP) <= _unit.BaseStats.GetValue(StatType.HP) * (_percent / 100.0);
     }
 }

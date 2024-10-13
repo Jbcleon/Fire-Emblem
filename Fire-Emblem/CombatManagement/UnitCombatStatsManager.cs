@@ -6,15 +6,15 @@ public static class UnitCombatStatsManager
 {
     public static void InitializeCombatStats(Unit unit)
     {
-        unit.CombatStats = new Dictionary<StatType, int>(unit.BaseStats);
+        unit.CombatStats = unit.BaseStats.Clone();
     }
 
     public static void HandleDamage(Unit defensiveUnit, int damage)
     {
-        defensiveUnit.CombatStats[StatType.HP] -= damage;
-        if (defensiveUnit.CombatStats[StatType.HP] < 0)
+        defensiveUnit.CombatStats.SubtractAmountToValue(StatType.HP, damage);
+        if (defensiveUnit.CombatStats.GetValue(StatType.HP) < 0)
         {
-            defensiveUnit.CombatStats[StatType.HP] = 0;
+            defensiveUnit.CombatStats.SetValue(StatType.HP, 0);
         }
     }
 }

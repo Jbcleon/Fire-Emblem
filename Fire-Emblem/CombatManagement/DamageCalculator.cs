@@ -18,7 +18,7 @@ public class DamageCalculator
     {
         int defensiveStat = GetDefensiveStat();
         WeaponTriangle weaponTriangle = new WeaponTriangle(_attackingUnit, _defensiveUnit);
-        int damage = (int)Math.Floor(_attackingUnit.CombatStats[StatType.Atk] *
+        int damage = (int)Math.Floor(_attackingUnit.CombatStats.GetValue(StatType.Atk) *
                                      weaponTriangle.GetWtbFromWeaponTriangle()) -
                      defensiveStat;
         return Math.Max(damage, 0);
@@ -26,8 +26,8 @@ public class DamageCalculator
 
     private int GetDefensiveStat()
     {
-        return _attackingUnit.UnitInfo[UnitStringAtribute.Weapon] == "Magic"
-            ? _defensiveUnit.CombatStats[StatType.Res]
-            : _defensiveUnit.CombatStats[StatType.Def];
+        return _attackingUnit.UnitInfo.GetAttribute(UnitStringAtribute.Weapon) == "Magic"
+            ? _defensiveUnit.CombatStats.GetValue(StatType.Res)
+            : _defensiveUnit.CombatStats.GetValue(StatType.Def);
     }
 }

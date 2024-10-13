@@ -16,7 +16,7 @@ public class NeutralizerEffectProcessor
     public void ProcessNeutralizedEffects()
     {
         AppliedEffectInfo effectInfo = _unit.AppliedEffectInfo;
-        string unitName = _unit.UnitInfo[UnitStringAtribute.Name];
+        string unitName = _unit.UnitInfo.GetAttribute(UnitStringAtribute.Name);
         foreach (StatType stat in effectInfo.Bonus.GetKeys())
         {
             if (effectInfo.NeutralizedBonus.GetValue(stat))

@@ -17,6 +17,6 @@ public class HpAdvantageCondition : ICondition
 
     public bool Evaluate()
     {
-        return _unit.CombatStats[StatType.HP] >= (_rival.CombatStats[StatType.HP] + _advantage);
+        return _unit.CombatStats.GetValue(StatType.HP) >= (_rival.CombatStats.GetValue(StatType.HP) + _advantage);
     }
 }

@@ -22,11 +22,11 @@ public class FollowUpProcessor
         IEffectProcessor followUp = new FollowUpEffectProcessor(_startingUnit, _counteringUnit);
         AttackProcessor attackProcessor = new AttackProcessor(followUp);
 
-        if (_startingUnit.CombatStats[StatType.Spd] >= _counteringUnit.CombatStats[StatType.Spd] + 5)
+        if (_startingUnit.CombatStats.GetValue(StatType.Spd) >= _counteringUnit.CombatStats.GetValue(StatType.Spd) + 5)
         {
             attackProcessor.ExecuteAttack(_startingUnit, _counteringUnit);
         }
-        else if (_counteringUnit.CombatStats[StatType.Spd] >= _startingUnit.CombatStats[StatType.Spd] + 5)
+        else if (_counteringUnit.CombatStats.GetValue(StatType.Spd) >= _startingUnit.CombatStats.GetValue(StatType.Spd) + 5)
         {
             attackProcessor.ExecuteAttack(_counteringUnit, _startingUnit);
         }

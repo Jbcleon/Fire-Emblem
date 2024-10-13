@@ -27,8 +27,8 @@ public class WeaponTriangle
 
     public double GetWtbFromWeaponTriangle()
     {
-        ValueTuple<string, string> keyForGetWtb = (_firstUnit.UnitInfo[UnitStringAtribute.Weapon],
-            _secondUnit.UnitInfo[UnitStringAtribute.Weapon]);
+        ValueTuple<string, string> keyForGetWtb = (_firstUnit.UnitInfo.GetAttribute(UnitStringAtribute.Weapon),
+            _secondUnit.UnitInfo.GetAttribute(UnitStringAtribute.Weapon));
         double wtb = _weaponTriangleDict.GetValueOrDefault(keyForGetWtb, 1.0);
         return wtb;
     }

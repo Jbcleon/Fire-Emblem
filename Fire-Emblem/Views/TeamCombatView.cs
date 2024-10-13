@@ -19,9 +19,9 @@ public static class TeamCombatView
         for (int i = 0; i < team.Units.GetCount(); i++)
         {
             Unit unit = team.Units.GetUnit(i);
-            if (unit.CombatStats[StatType.HP] > 0)
+            if (unit.CombatStats.GetValue(StatType.HP) > 0)
             {
-                _view.WriteLine($"{i}: {unit.UnitInfo[UnitStringAtribute.Name]}");
+                _view.WriteLine($"{i}: {unit.UnitInfo.GetAttribute(UnitStringAtribute.Name)}");
             }
         }
 

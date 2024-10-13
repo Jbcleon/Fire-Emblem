@@ -43,7 +43,7 @@ public static class SkillBuilder
         }
         else if (skillName == "Ignis")
         {
-            int change = (int)Math.Floor(unit.BaseStats[StatType.Atk] * 0.5);
+            int change = (int)Math.Floor(unit.BaseStats.GetValue(StatType.Atk) * 0.5);
             conditions.AddCondition(new TrueCondition());
             effects.AddEffect(new BonusEffectForAttack(unit, change, new List<StatType> { StatType.Atk },
                 AttackType.FirstAttack));

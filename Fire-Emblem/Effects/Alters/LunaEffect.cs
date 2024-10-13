@@ -11,8 +11,8 @@ namespace Fire_Emblem.Effects.Alters
 
         public override void Apply()
         {
-            int defPenalty = UnitToApply.BaseStats[StatType.Def] / 2;
-            int resPenalty = UnitToApply.BaseStats[StatType.Res] / 2;
+            int defPenalty = UnitToApply.BaseStats.GetValue(StatType.Def)/ 2;
+            int resPenalty = UnitToApply.BaseStats.GetValue(StatType.Res)/ 2;
 
 
             StatModification firstStatModification = new StatModification(StatType.Def, defPenalty);

@@ -51,7 +51,7 @@ public class ChaosStyleCondition : ICondition
 
     private WeaponType GetWeaponType(Unit unit)
     {
-        string weaponString = unit.UnitInfo[UnitStringAtribute.Weapon];
+        string weaponString = unit.UnitInfo.GetAttribute(UnitStringAtribute.Weapon);
         return Enum.Parse<WeaponType>(weaponString);
     }
 }

@@ -35,6 +35,6 @@ public class RoundExecutor
 
     private bool IsUnitDefeated(Unit unit)
     {
-        return unit.CombatStats[StatType.HP] == 0;
+        return unit.CombatStats.GetValue(StatType.HP) == 0;
     }
 }

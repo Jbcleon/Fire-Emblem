@@ -12,8 +12,8 @@ public class SandstormEffect : Effect
 
     public override void Apply()
     {
-        int defBase = UnitToApply.BaseStats[StatType.Def];
-        int atkBase = UnitToApply.BaseStats[StatType.Atk];
+        int defBase = UnitToApply.BaseStats.GetValue(StatType.Def);
+        int atkBase = UnitToApply.BaseStats.GetValue(StatType.Atk);
 
         int followUpDamage = (int)Math.Floor(1.5 * defBase);
 

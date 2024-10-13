@@ -20,8 +20,8 @@ public class GeneralEffectProcessor : IEffectProcessor
             AppliedEffectInfo effectInfo = unit.AppliedEffectInfo;
             foreach (StatType stat in effectInfo.Bonus.GetKeys())
             {
-                unit.CombatStats[stat] += effectInfo.Bonus.GetValue(stat);
-                unit.CombatStats[stat] -= effectInfo.Penalty.GetValue(stat);
+                unit.CombatStats.AddAmountToValue(stat, effectInfo.Bonus.GetValue(stat));
+                unit.CombatStats.SubtractAmountToValue(stat, effectInfo.Penalty.GetValue(stat));
             }
         }
     }
@@ -33,8 +33,8 @@ public class GeneralEffectProcessor : IEffectProcessor
             AppliedEffectInfo effectInfo = unit.AppliedEffectInfo;
             foreach (StatType stat in effectInfo.Bonus.GetKeys())
             {
-                unit.CombatStats[stat] -= effectInfo.Bonus.GetValue(stat);
-                unit.CombatStats[stat] += effectInfo.Penalty.GetValue(stat);
+                unit.CombatStats.SubtractAmountToValue(stat, effectInfo.Bonus.GetValue(stat));
+                unit.CombatStats.AddAmountToValue(stat, effectInfo.Penalty.GetValue(stat));
             }
         }
     }

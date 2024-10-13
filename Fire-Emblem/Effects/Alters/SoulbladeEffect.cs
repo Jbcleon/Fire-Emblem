@@ -12,8 +12,8 @@ public class SoulbladeEffect : Effect
 
     public override void Apply()
     {
-        int defBase = UnitToApply.BaseStats[StatType.Def];
-        int resBase = UnitToApply.BaseStats[StatType.Res];
+        int defBase = UnitToApply.BaseStats.GetValue(StatType.Def);
+        int resBase = UnitToApply.BaseStats.GetValue(StatType.Res);
 
         int average = (defBase + resBase) / 2;
 

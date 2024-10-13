@@ -18,8 +18,8 @@ public class FirstAttackEffectProcessor : IEffectProcessor
             AppliedEffectInfo effectInfo = unit.AppliedEffectInfo;
             foreach (StatType stat in effectInfo.FirstAttackBonus.GetKeys())
             {
-                unit.CombatStats[stat] += effectInfo.FirstAttackBonus.GetValue(stat);
-                unit.CombatStats[stat] -= effectInfo.FirstAttackPenalty.GetValue(stat);
+                unit.CombatStats.AddAmountToValue(stat, effectInfo.FirstAttackBonus.GetValue(stat));
+                unit.CombatStats.SubtractAmountToValue(stat, effectInfo.FirstAttackPenalty.GetValue(stat));
             }
         }
     }
@@ -31,8 +31,8 @@ public class FirstAttackEffectProcessor : IEffectProcessor
             AppliedEffectInfo effectInfo = unit.AppliedEffectInfo;
             foreach (StatType stat in effectInfo.FirstAttackBonus.GetKeys())
             {
-                unit.CombatStats[stat] -= effectInfo.FirstAttackBonus.GetValue(stat);
-                unit.CombatStats[stat] += effectInfo.FirstAttackPenalty.GetValue(stat);
+                unit.CombatStats.SubtractAmountToValue(stat, effectInfo.FirstAttackBonus.GetValue(stat));
+                unit.CombatStats.AddAmountToValue(stat, effectInfo.FirstAttackPenalty.GetValue(stat));
             }
         }
     }

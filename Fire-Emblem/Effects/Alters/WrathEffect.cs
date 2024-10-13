@@ -12,7 +12,7 @@ public class WrathEffect : Effect
 
     public WrathEffect(Unit unit) : base(unit)
     {
-        int hpLost = UnitToApply.BaseStats[StatType.HP] - UnitToApply.CombatStats[StatType.HP];
+        int hpLost = UnitToApply.BaseStats.GetValue(StatType.HP) - UnitToApply.CombatStats.GetValue(StatType.HP);
         _change = Math.Min(hpLost, MaxBonus);
     }
 

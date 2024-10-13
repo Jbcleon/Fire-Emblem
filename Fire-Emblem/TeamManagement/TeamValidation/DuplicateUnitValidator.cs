@@ -11,7 +11,7 @@ public class DuplicateUnitValidator : ITeamValidationRule
         Units unitsList = team.Units;
         foreach (Unit unit in unitsList.GetUnits())
         {
-            unitsNameSet.Add(unit.UnitInfo[UnitStringAtribute.Name]);
+            unitsNameSet.Add(unit.UnitInfo.GetAttribute(UnitStringAtribute.Name));
         }
 
         if (unitsList.GetCount() != unitsNameSet.Count)

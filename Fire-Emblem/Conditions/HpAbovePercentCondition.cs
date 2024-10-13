@@ -15,8 +15,8 @@ public class HpAbovePercentCondition : ICondition
 
     public bool Evaluate()
     {
-        int currentHp = _unit.CombatStats[StatType.HP];
-        int maxHp = _unit.BaseStats[StatType.HP];
+        int currentHp = _unit.CombatStats.GetValue(StatType.HP);
+        int maxHp = _unit.BaseStats.GetValue(StatType.HP);
         double hpPercent = (double)currentHp / maxHp * 100;
 
         return hpPercent >= _percent;
