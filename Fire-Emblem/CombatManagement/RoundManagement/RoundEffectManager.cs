@@ -6,21 +6,24 @@ namespace Fire_Emblem.CombatManagement.RoundManagement;
 
 public class RoundEffectManager
 {
-    private readonly List<Unit> _units;
+    private readonly Units _units;
     private readonly IEffectProcessor _generalEffectProcessor;
 
     public RoundEffectManager(Unit firstUnit, Unit secondUnit)
     {
-        _units = new List<Unit> { firstUnit, secondUnit };
+        _units = new Units();
+        _units.AddUnit(firstUnit);
+        _units.AddUnit(secondUnit);
         _generalEffectProcessor = new GeneralEffectProcessor(firstUnit, secondUnit);
     }
 
     public void DisplayEffects()
     {
-        foreach (Unit unit in _units)
+        foreach (Unit unit in _units.GetUnits())
         {
             SkillsManagerView.ShowBonusAndPenalty(unit.AppliedEffectInfo, unit.UnitInfo[UnitStringAtribute.Name]);
-            NeutralizerEffectProcessor.ProcessNeutralizedEffects(unit);
+            NeutralizerEffectProcessor neutralizerEffectProcessor = new NeutralizerEffectProcessor(unit);
+            neutralizerEffectProcessor.ProcessNeutralizedEffects();
             SkillsManagerView.ShowNeutralizedEffects(unit);
         }
     }

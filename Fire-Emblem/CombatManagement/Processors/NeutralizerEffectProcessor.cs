@@ -3,12 +3,20 @@ using Fire_Emblem.Enums;
 
 namespace Fire_Emblem.CombatManagement.Processors;
 
-public static class NeutralizerEffectProcessor
+public class NeutralizerEffectProcessor
 {
-    public static void ProcessNeutralizedEffects(Unit unit)
+
+    private readonly Unit _unit;
+
+    public NeutralizerEffectProcessor(Unit unit)
     {
-        AppliedEffectInfo effectInfo = unit.AppliedEffectInfo;
-        string unitName = unit.UnitInfo[UnitStringAtribute.Name];
+        _unit = unit;
+    }
+
+    public void ProcessNeutralizedEffects()
+    {
+        AppliedEffectInfo effectInfo = _unit.AppliedEffectInfo;
+        string unitName = _unit.UnitInfo[UnitStringAtribute.Name];
         foreach (StatType stat in effectInfo.Bonus.GetKeys())
         {
             if (effectInfo.NeutralizedBonus.GetValue(stat))
