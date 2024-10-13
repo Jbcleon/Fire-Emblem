@@ -1,12 +1,19 @@
 namespace Fire_Emblem.TeamManagement;
 
-public static class TeamCompositionBuilder
+public class TeamsCompositionBuilder
 {
-    public static Dictionary<int, List<UnitNameAndSkills>> GetCompositionTeamFrom(string[] infoTeams)
+    private readonly string[] _infoTeams;
+
+    public TeamsCompositionBuilder(string[] infoTeams)
+    {
+        _infoTeams = infoTeams;
+    }
+
+public Dictionary<int, List<UnitNameAndSkills>> GetCompositionTeamFrom()
     {
         Dictionary<int, List<UnitNameAndSkills>> teamsComposition = new Dictionary<int, List<UnitNameAndSkills>>();
         int numberOfPlayer = 0;
-        foreach (string line in infoTeams)
+        foreach (string line in _infoTeams)
         {
             if (line.StartsWith("Player"))
             {

@@ -15,7 +15,9 @@ public class TeamInitializer
         const int secondTeamId = 2;
 
         string[] teamsInfo = TeamInfoReader.GetTeamsInfo(_teamsPaths, selectedFile);
-        var compositionOfTeams = TeamCompositionBuilder.GetCompositionTeamFrom(teamsInfo);
+        TeamsCompositionBuilder teamsCompositionBuilder = new TeamsCompositionBuilder(teamsInfo);
+
+        var compositionOfTeams = teamsCompositionBuilder.GetCompositionTeamFrom();
 
         Team firstTeam = TeamBuilder.CreateTeamFrom(compositionOfTeams[firstTeamId], firstTeamId);
         Team secondTeam = TeamBuilder.CreateTeamFrom(compositionOfTeams[secondTeamId], secondTeamId);
