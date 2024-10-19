@@ -5,37 +5,58 @@ namespace Fire_Emblem.CombatManagement.Processors;
 
 public class NeutralizerEffectProcessor
 {
-
     private readonly Unit _unit;
+    private readonly string _unitName;
+    private readonly AppliedEffectInfo _effectInfo;
 
     public NeutralizerEffectProcessor(Unit unit)
     {
         _unit = unit;
+        _unitName = _unit.UnitInfo.GetAttribute(UnitStringAtribute.Name);
+        _effectInfo = _unit.AppliedEffectInfo;
     }
 
     public void ProcessNeutralizedEffects()
     {
-        AppliedEffectInfo effectInfo = _unit.AppliedEffectInfo;
-        string unitName = _unit.UnitInfo.GetAttribute(UnitStringAtribute.Name);
-        foreach (StatType stat in effectInfo.Bonus.GetKeys())
-        {
-            if (effectInfo.NeutralizedBonus.GetValue(stat))
-            {
-                effectInfo.Bonus.SetValueToZero(stat);
-                effectInfo.FirstAttackBonus.SetValueToZero(stat);
-                effectInfo.FollowUpBonus.SetValueToZero(stat);
-                effectInfo.NeutralizedBonusEffectsMessages.AddMessage(
-                    $"Los bonus de {stat} de {unitName} fueron neutralizados");
-            }
+        ProcessNeutralizedBonus();
+        ProcessNeutralizedPenalty();
+    }
 
-            if (effectInfo.NeutralizedPenalty.GetValue(stat))
+    private void ProcessNeutralizedBonus()
+    {
+        foreach (StatType stat in _effectInfo.Bonus.GetKeys())
+        {
+            if (_effectInfo.NeutralizedBonus.GetValue(stat))
             {
-                effectInfo.Penalty.SetValueToZero(stat);
-                effectInfo.FirstAttackPenalty.SetValueToZero(stat);
-                effectInfo.FollowUpPenalty.SetValueToZero(stat);
-                effectInfo.NeutralizedPenaltyEffectsMessages.AddMessage(
-                    $"Los penalty de {stat} de {unitName} fueron neutralizados");
+                NeutralizeStatBonus(stat);
+                _effectInfo.NeutralizedBonusEffectsMessages.AddMessage($"Los bonus de {stat} de {_unitName} fueron neutralizados");
             }
         }
+    }
+
+    private void ProcessNeutralizedPenalty()
+    {
+        foreach (StatType stat in _effectInfo.Penalty.GetKeys())
+        {
+            if (_effectInfo.NeutralizedPenalty.GetValue(stat))
+            {
+                NeutralizeStatPenalty(stat);
+                _effectInfo.NeutralizedPenaltyEffectsMessages.AddMessage($"Los penalty de {stat} de {_unitName} fueron neutralizados");
+            }
+        }
+    }
+
+    private void NeutralizeStatBonus(StatType stat)
+    {
+        _effectInfo.Bonus.SetValueToZero(stat);
+        _effectInfo.FirstAttackBonus.SetValueToZero(stat);
+        _effectInfo.FollowUpBonus.SetValueToZero(stat);
+    }
+
+    private void NeutralizeStatPenalty(StatType stat)
+    {
+        _effectInfo.Penalty.SetValueToZero(stat);
+        _effectInfo.FirstAttackPenalty.SetValueToZero(stat);
+        _effectInfo.FollowUpPenalty.SetValueToZero(stat);
     }
 }

@@ -32,5 +32,4 @@ public class Combat
         _roundHandler.ExecuteRounds(_firstTeam, _secondTeam);
         _winnerDeterminer.DeclareWinner(_firstTeam, _secondTeam);
     }
-
 }
