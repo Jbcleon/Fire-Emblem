@@ -1,4 +1,5 @@
 using Fire_Emblem.TeamManagement;
+using Fire_Emblem.TeamManagement.TeamValidation;
 
 namespace Fire_Emblem;
 
@@ -16,8 +17,11 @@ public class Teams
         return _teams[teamIndex];
     }
 
-    public IReadOnlyList<Team> GetTeams()
+    public void ValidateTeamsWithRules(ValidationRules rules)
     {
-        return _teams.AsReadOnly();
+        foreach (Team team in _teams)
+        {
+            rules.ValidateRules(team);
+        }
     }
 }
