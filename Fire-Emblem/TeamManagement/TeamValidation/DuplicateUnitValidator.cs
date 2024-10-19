@@ -7,14 +7,9 @@ public class DuplicateUnitValidator : ITeamValidationRule
 {
     public void Validate(Team team)
     {
-        HashSet<string> unitsNameSet = new HashSet<string>();
-        Units unitsList = team.Units;
-        foreach (Unit unit in unitsList.GetUnits())
-        {
-            unitsNameSet.Add(unit.UnitInfo.GetAttribute(UnitStringAtribute.Name));
-        }
+        HashSet<string> unitsNameSet = team.Units.GetUnitsNameSet();
 
-        if (unitsList.GetCount() != unitsNameSet.Count)
+        if (team.Units.GetCount() != unitsNameSet.Count)
         {
             throw new InvalidTeamException();
         }

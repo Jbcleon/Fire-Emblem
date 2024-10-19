@@ -1,9 +1,7 @@
-using Fire_Emblem.CombatManagement.RoundManagement;
-using Fire_Emblem.Enums;
 using Fire_Emblem.TeamManagement;
 using Fire_Emblem.Views;
 
-namespace Fire_Emblem.CombatManagement;
+namespace Fire_Emblem.CombatManagement.RoundManagement;
 
 public class RoundHandler
 {

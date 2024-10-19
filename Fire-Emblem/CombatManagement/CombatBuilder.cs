@@ -10,7 +10,7 @@ public class CombatBuilder
     {
         RoundBuilder roundBuilder = new RoundBuilder();
         RoundHandler roundHandler = new RoundHandler(roundBuilder);
-        CombatInitializer combatInitializer = new CombatInitializer();
+        CombatInitializer combatInitializer = new CombatInitializer(firstTeam, secondTeam);
         WinnerDeterminer winnerDeterminer = new WinnerDeterminer();
 
         return new Combat(firstTeam, secondTeam, combatInitializer, roundHandler, winnerDeterminer);

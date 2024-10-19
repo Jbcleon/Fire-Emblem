@@ -1,4 +1,8 @@
+using Fire_Emblem.CombatManagement;
+using Fire_Emblem.CombatManagement.Processors;
 using Fire_Emblem.Enums;
+using Fire_Emblem.Exceptions;
+using Fire_Emblem.Views;
 
 namespace Fire_Emblem;
 
@@ -16,10 +20,6 @@ public class Units
         return _units.Count;
     }
 
-    public IReadOnlyList<Unit> GetUnits()
-    {
-        return _units.AsReadOnly();
-    }
 
     public Unit GetUnit(int index)
     {
@@ -34,5 +34,63 @@ public class Units
     public bool AnyUnitAlive()
     {
         return _units.Any(unit => unit.CombatStats.GetValue(StatType.HP) > 0);
+    }
+
+    public void InitializeCombatStats()
+    {
+        foreach (Unit unit in _units)
+        {
+            UnitCombatStatsManager.InitializeCombatStats(unit);
+        }
+    }
+
+    public void ApplyBaseStatSkills()
+    {
+        foreach (Unit unit in _units)
+        {
+            BaseStatSkillApplier.ApplyBaseStatModifyingSkills(unit);
+        }
+    }
+
+
+    public HashSet<string> GetUnitsNameSet()
+    {
+        HashSet<string> unitsNameSet = new HashSet<string>();
+        foreach (Unit unit in _units)
+        {
+            unitsNameSet.Add(unit.UnitInfo.GetAttribute(UnitStringAtribute.Name));
+        }
+
+        return unitsNameSet;
+    }
+
+
+    public void DisplayEffects()
+    {
+        foreach (Unit unit in _units)
+        {
+            SkillsManagerView.ShowBonusAndPenalty(unit.AppliedEffectInfo, unit.UnitInfo.GetAttribute(UnitStringAtribute.Name));
+            NeutralizerEffectProcessor neutralizerEffectProcessor = new NeutralizerEffectProcessor(unit);
+            neutralizerEffectProcessor.ProcessNeutralizedEffects();
+            SkillsManagerView.ShowNeutralizedEffects(unit);
+        }
+    }
+
+    public void ValidateSkills()
+    {
+        foreach (Unit unit in _units)
+        {
+            int maxAmountOfSkills = 2;
+            if (unit.SkillsNames.GetCount() > maxAmountOfSkills || HasDuplicateSkills(unit.SkillsNames))
+            {
+                throw new InvalidTeamException();
+            }
+        }
+    }
+
+    private bool HasDuplicateSkills(Skills skillsOfUnit)
+    {
+        HashSet<string> skillsSet = new HashSet<string>(skillsOfUnit.GetSkills());
+        return skillsSet.Count != skillsOfUnit.GetCount();
     }
 }

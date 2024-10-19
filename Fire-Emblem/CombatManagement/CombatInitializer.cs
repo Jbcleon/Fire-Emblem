@@ -1,20 +1,27 @@
+using Fire_Emblem.TeamManagement;
+
 namespace Fire_Emblem.CombatManagement;
 
 public class CombatInitializer
 {
-    public void ApplyBaseStatSkills(CombatUnits units)
+
+    private readonly Team _firsTeam;
+    private readonly Team _secondTeam;
+    public CombatInitializer(Team firsTeam, Team secondTea)
     {
-        foreach (Unit unit in units.GetUnits())
-        {
-            BaseStatSkillApplier.ApplyBaseStatModifyingSkills(unit);
-        }
+        _firsTeam = firsTeam;
+        _secondTeam = secondTea;
+    }
+    public void InitializeTeamsCombatStats()
+    {
+        _firsTeam.Units.InitializeCombatStats();
+        _secondTeam.Units.InitializeCombatStats();
     }
 
-    public void InitializeCombatStats(CombatUnits units)
+    public void ApplyBaseStatSkillsTeams()
     {
-        foreach (Unit unit in units.GetUnits())
-        {
-            UnitCombatStatsManager.InitializeCombatStats(unit);
-        }
+        _firsTeam.Units.ApplyBaseStatSkills();
+        _secondTeam.Units.ApplyBaseStatSkills();
     }
+
 }

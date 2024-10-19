@@ -19,13 +19,7 @@ public class RoundEffectManager
 
     public void DisplayEffects()
     {
-        foreach (Unit unit in _units.GetUnits())
-        {
-            SkillsManagerView.ShowBonusAndPenalty(unit.AppliedEffectInfo, unit.UnitInfo.GetAttribute(UnitStringAtribute.Name));
-            NeutralizerEffectProcessor neutralizerEffectProcessor = new NeutralizerEffectProcessor(unit);
-            neutralizerEffectProcessor.ProcessNeutralizedEffects();
-            SkillsManagerView.ShowNeutralizedEffects(unit);
-        }
+        _units.DisplayEffects();
     }
 
     public void ApplyEffects()
