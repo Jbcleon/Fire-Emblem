@@ -11,8 +11,9 @@ public class TeamUnitSkillRoster
         _teamUnitSKillRoster.Add(unitSkillBundle);
     }
 
-    public void CreateUnits(Units units, int teamId)
+    public Units CreateUnits(int teamId)
     {
+        Units units = new Units();
         Dictionary<string, CharacterDataDto> characters = CharacterDictionaryBuilder.GetCharacterDictionary();
         foreach (UnitSkillBundle unitNameAndSkills in _teamUnitSKillRoster)
         {
@@ -22,5 +23,6 @@ public class TeamUnitSkillRoster
             Unit unit = UnitBuilder.CreateUnit(unitInfo, skills, teamId);
             units.AddUnit(unit);
         }
+        return units;
     }
 }
