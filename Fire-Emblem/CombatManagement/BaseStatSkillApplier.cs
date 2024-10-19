@@ -1,17 +1,26 @@
 namespace Fire_Emblem.CombatManagement;
 
-public static class BaseStatSkillApplier
+public class BaseStatSkillApplier
 {
-    public static void ApplyBaseStatModifyingSkills(Unit unit)
+
+    private readonly Unit _unit;
+    private readonly Skills _skillsNames;
+    public BaseStatSkillApplier(Unit unit)
     {
-        List<string> baseStatModifyingSkills = GetBaseStatModifyingSkills(unit.SkillsNames);
+        _unit = unit;
+        _skillsNames = _unit.SkillsNames;
+    }
+    public void ApplyBaseStatModifyingSkills()
+    {
+        List<string> baseStatModifyingSkills = GetBaseStatModifyingSkills();
+        SkillBuilder skillBuilder = new SkillBuilder(_unit);
         foreach (string skillName in baseStatModifyingSkills)
         {
             Skill? skill = null;
             if (skillName == BaseStatModifyingSkills.HpPlus15)
             {
-                skill = SkillBuilder.CreateSkill(BaseStatModifyingSkills.HpPlus15, unit);
-                unit.SkillsNames.RemoveSkill(BaseStatModifyingSkills.HpPlus15);
+                skill = skillBuilder.CreateSkill(BaseStatModifyingSkills.HpPlus15);
+                _unit.SkillsNames.RemoveSkill(BaseStatModifyingSkills.HpPlus15);
             }
 
             skill?.Apply();
@@ -19,11 +28,11 @@ public static class BaseStatSkillApplier
     }
 
 
-    private static List<string> GetBaseStatModifyingSkills(Skills skillsNames)
+    private List<string> GetBaseStatModifyingSkills()
     {
         List<string> baseStatModifyingSkills = new List<string>();
 
-        if (skillsNames.ContainsSkill(BaseStatModifyingSkills.HpPlus15))
+        if (_skillsNames.ContainsSkill(BaseStatModifyingSkills.HpPlus15))
         {
             baseStatModifyingSkills.Add(BaseStatModifyingSkills.HpPlus15);
         }

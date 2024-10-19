@@ -1,18 +1,17 @@
-namespace Fire_Emblem.Conditions;
-
-public class OrCondition : ICondition
+namespace Fire_Emblem.Conditions
 {
-    private readonly ICondition _firstCondition;
-    private readonly ICondition _secondCondition;
-
-    public OrCondition(ICondition firstCondition, ICondition secondCondition)
+    public class OrCondition : ICondition
     {
-        _firstCondition = firstCondition;
-        _secondCondition = secondCondition;
-    }
+        private readonly List<ICondition> _conditions;
 
-    public bool Evaluate()
-    {
-        return _firstCondition.Evaluate() || _secondCondition.Evaluate();
+        public OrCondition(IEnumerable<ICondition> conditions)
+        {
+            _conditions = conditions.ToList();
+        }
+
+        public bool Evaluate()
+        {
+            return _conditions.Any(condition => condition.Evaluate());
+        }
     }
 }

@@ -48,7 +48,8 @@ public class Units
     {
         foreach (Unit unit in _units)
         {
-            BaseStatSkillApplier.ApplyBaseStatModifyingSkills(unit);
+            BaseStatSkillApplier baseStatSkillApplier = new BaseStatSkillApplier(unit);
+            baseStatSkillApplier.ApplyBaseStatModifyingSkills();
         }
     }
 

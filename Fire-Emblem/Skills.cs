@@ -33,13 +33,11 @@ public class Skills
 
     public void ApplySkills(Unit unit)
     {
+        SkillBuilder skillBuilder = new SkillBuilder(unit);
         foreach (string skillName in _skills)
         {
-            Skill? skill = SkillBuilder.CreateSkill(skillName, unit);
-            if (skill != null)
-            {
-                skill.Apply();
-            }
+            Skill skill = skillBuilder.CreateSkill(skillName);
+            skill.Apply();
         }
     }
 }
