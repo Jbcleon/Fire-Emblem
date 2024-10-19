@@ -14,12 +14,12 @@ public class EffectInfoManager
 
     public void AddBonus(StatModification statModification)
     {
-        AddBonusOrPenalty(_appliedEffectInfo.Bonus, statModification);
+        AddModification(_appliedEffectInfo.Bonus, statModification);
     }
 
     public void AddPenalty(StatModification statModification)
     {
-        AddBonusOrPenalty(_appliedEffectInfo.Penalty, statModification);
+        AddModification(_appliedEffectInfo.Penalty, statModification);
     }
 
     public void SetNeutralizeBonus(StatType stat)
@@ -32,20 +32,23 @@ public class EffectInfoManager
         _appliedEffectInfo.NeutralizedPenalty.SetNeutralizedStat(stat);
     }
 
-    public void AddAttackEffect(StatModification statModification, AttackType attackType, EffectType effectType)
+    public void AddAttackBonusEffect(StatModification statModification, AttackType attackType)
     {
-        AlterEffectInfo effectDictionary = effectType == EffectType.Bonus
-            ? (attackType == AttackType.FirstAttack
-                ? _appliedEffectInfo.FirstAttackBonus
-                : _appliedEffectInfo.FollowUpBonus)
-            : (attackType == AttackType.FirstAttack
-                ? _appliedEffectInfo.FirstAttackPenalty
-                : _appliedEffectInfo.FollowUpPenalty);
-
-        AddBonusOrPenalty(effectDictionary, statModification);
+        AlterEffectInfo effectDictionary = (attackType == AttackType.FirstAttack
+            ? _appliedEffectInfo.FirstAttackBonus
+            : _appliedEffectInfo.FollowUpBonus);
+        AddModification(effectDictionary, statModification);
     }
 
-    private void AddBonusOrPenalty(AlterEffectInfo effectDictionary, StatModification statModification)
+    public void AddAttackPenaltyEffect(StatModification statModification, AttackType attackType)
+    {
+        AlterEffectInfo effectDictionary =  (attackType == AttackType.FirstAttack
+            ? _appliedEffectInfo.FirstAttackPenalty
+            : _appliedEffectInfo.FollowUpPenalty);
+        AddModification(effectDictionary, statModification);
+    }
+
+    private void AddModification(AlterEffectInfo effectDictionary, StatModification statModification)
     {
         effectDictionary.AddValue(statModification.GetStat(), statModification.GetValue());
     }

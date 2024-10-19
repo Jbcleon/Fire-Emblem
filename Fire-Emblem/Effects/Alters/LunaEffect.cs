@@ -16,13 +16,11 @@ namespace Fire_Emblem.Effects.Alters
 
 
             StatModification firstStatModification = new StatModification(StatType.Def, defPenalty);
-            EffectInfoManager.AddAttackEffect( firstStatModification, AttackType.FirstAttack,
-                EffectType.Penalty);
+            EffectInfoManager.AddAttackPenaltyEffect( firstStatModification, AttackType.FirstAttack);
 
 
             StatModification secondStatModification = new StatModification(StatType.Res, resPenalty);
-            EffectInfoManager.AddAttackEffect(secondStatModification, AttackType.FirstAttack,
-               EffectType.Penalty);
+            EffectInfoManager.AddAttackPenaltyEffect(secondStatModification, AttackType.FirstAttack);
         }
     }
 }
