@@ -22,10 +22,7 @@ public class Skill
 
         if (allConditionsMet)
         {
-            foreach (Effect effect in _effects.GetEffects())
-            {
-                effect.Apply();
-            }
+            _effects.ApplyEffects();
         }
     }
 }

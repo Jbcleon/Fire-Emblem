@@ -9,8 +9,11 @@ public class EffectCollection
         _effects.Add(effect);
     }
 
-    public IReadOnlyList<Effect> GetEffects()
+    public void ApplyEffects()
     {
-        return _effects.AsReadOnly();
+        foreach (Effect effect in _effects)
+        {
+            effect.Apply();
+        }
     }
 }
