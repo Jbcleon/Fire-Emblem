@@ -14,10 +14,6 @@ public class Skills
         return _skills.Count;
     }
 
-    public IReadOnlyList<string> GetSkills()
-    {
-        return _skills.AsReadOnly();
-    }
 
     public void RemoveSkill(string skillName)
     {
@@ -27,5 +23,23 @@ public class Skills
     public bool ContainsSkill(string skillName)
     {
         return _skills.Contains(skillName);
+    }
+
+    public HashSet<string> GetSkillsSet()
+    {
+        return new HashSet<string>(_skills);
+    }
+
+
+    public void ApplySkills(Unit unit)
+    {
+        foreach (string skillName in _skills)
+        {
+            Skill? skill = SkillBuilder.CreateSkill(skillName, unit);
+            if (skill != null)
+            {
+                skill.Apply();
+            }
+        }
     }
 }

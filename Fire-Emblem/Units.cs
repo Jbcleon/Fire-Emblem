@@ -90,7 +90,7 @@ public class Units
 
     private bool HasDuplicateSkills(Skills skillsOfUnit)
     {
-        HashSet<string> skillsSet = new HashSet<string>(skillsOfUnit.GetSkills());
+        HashSet<string> skillsSet = skillsOfUnit.GetSkillsSet();
         return skillsSet.Count != skillsOfUnit.GetCount();
     }
 }

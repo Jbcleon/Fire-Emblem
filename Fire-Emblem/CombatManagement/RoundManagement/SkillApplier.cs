@@ -13,14 +13,9 @@ public class SkillApplier
     {
         foreach (Unit unit in _units)
         {
-            foreach (string skillName in unit.SkillsNames.GetSkills())
-            {
-                Skill? skill = SkillBuilder.CreateSkill(skillName, unit);
-                if (skill != null)
-                {
-                    skill.Apply();
-                }
-            }
+            Skills skills = unit.SkillsNames;
+
+            skills.ApplySkills(unit);
         }
     }
 }
