@@ -6,23 +6,28 @@ namespace Fire_Emblem;
 
 public class Skill
 {
-    private readonly EffectCollection _effects;
-    private readonly ConditionCollection _conditions;
+    private readonly EffectCollection _primaryEffects;
+    private readonly ConditionCollection _primaryConditions;
 
-    public Skill(EffectCollection effects, ConditionCollection conditions)
+    private readonly EffectCollection _damageEffects;
+    private readonly ConditionCollection _damageConditions;
+
+    public Skill(EffectCollection primaryEffects, ConditionCollection primaryConditions, EffectCollection damageEffects, ConditionCollection damageConditions)
     {
-        _effects = effects;
-        _conditions = conditions;
+        _primaryEffects = primaryEffects;
+        _primaryConditions = primaryConditions;
+        _damageEffects = damageEffects;
+        _damageConditions = damageConditions;
     }
 
 
     public void Apply()
     {
-        bool allConditionsMet = _conditions.EvaluateAllConditions();
+        bool allConditionsMet = _primaryConditions.EvaluateAllConditions();
 
         if (allConditionsMet)
         {
-            _effects.ApplyEffects();
+            _primaryEffects.ApplyEffects();
         }
     }
 }
