@@ -54,9 +54,20 @@ public class EffectInfoManager
     {
         _damageManager.AddExtraDamage(extraDamage);
     }
+
+    public void AddAttackExtraEffect(int extraDamage, AttackType attackType)
+    {
+        _damageManager.AddAttackExtraDamage(extraDamage, attackType);
+    }
+
     public void AddPercentDamageReduction(double percentDamageReduction)
     {
         _damageManager.AddPercentDamageReduction(percentDamageReduction);
+    }
+
+    public void AddAttackPercentDamageReduction(double percentDamageReduction, AttackType attackType)
+    {
+        _damageManager.AddAttackPercentDamageReduction(percentDamageReduction, attackType);
     }
 
     public void AddAbsoluteDamageReduction(int absoluteDamage)

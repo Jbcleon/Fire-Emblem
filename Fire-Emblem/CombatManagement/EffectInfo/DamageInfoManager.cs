@@ -1,3 +1,5 @@
+using Fire_Emblem.Enums;
+
 namespace Fire_Emblem.CombatManagement.EffectInfo;
 
 public class DamageInfoManager
@@ -16,8 +18,8 @@ public class DamageInfoManager
     }
     public void AddPercentDamageReduction(double percentDamageReduction)
     {
-        _appliedEffectInfo.PercentDamageReductionAllAttacks += percentDamageReduction;
-
+        _appliedEffectInfo.PercentDamageReductionAllAttacks = CalculateNewReduction(
+            _appliedEffectInfo.PercentDamageReductionAllAttacks, percentDamageReduction);
     }
 
     public void AddAbsoluteDamageReduction(int absoluteDamage)
@@ -25,6 +27,35 @@ public class DamageInfoManager
         _appliedEffectInfo.AbsoluteDamageReduction += absoluteDamage;
     }
 
+    public void AddAttackPercentDamageReduction(double percentDamageReduction, AttackType attackType)
+    {
+        if (attackType == AttackType.FirstAttack)
+        {
+            _appliedEffectInfo.PercentDamageReductionFirstAttack = CalculateNewReduction(
+                _appliedEffectInfo.PercentDamageReductionFirstAttack, percentDamageReduction);
+        }
+        else
+        {
+            _appliedEffectInfo.PercentDamageReductionFollowUp = CalculateNewReduction(
+                _appliedEffectInfo.PercentDamageReductionFollowUp, percentDamageReduction);
+        }
+    }
 
+    private double CalculateNewReduction(double currentReduction, double newReduction)
+    {
+        return 1 - ((1 - currentReduction) * (1 - newReduction));
+    }
+
+    public void AddAttackExtraDamage(int extraDamage, AttackType attackType)
+    {
+        if (attackType == AttackType.FirstAttack)
+        {
+            _appliedEffectInfo.ExtraDamageFirstAttack += extraDamage;
+        }
+        else
+        {
+            _appliedEffectInfo.ExtraDamageFollowUp += extraDamage;
+        }
+    }
 
 }
