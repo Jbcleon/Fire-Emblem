@@ -20,6 +20,7 @@ public class RoundInitializer
 
     public void Initialize()
     {
+        InitializeEffectLogs();
         InitializeAppliedEffectInfo();
         AssignRivals();
         SetStartingUnit();
@@ -27,6 +28,11 @@ public class RoundInitializer
         _advantageReporter.ReportAdvantage();
     }
 
+    private void InitializeEffectLogs()
+    {
+        _startingUnit.EffectLogs = new EffectLogs();
+        _counteringUnit.EffectLogs = new EffectLogs();
+    }
     private void InitializeAppliedEffectInfo()
     {
         _startingUnit.AppliedEffectInfo = new AppliedEffectInfo();

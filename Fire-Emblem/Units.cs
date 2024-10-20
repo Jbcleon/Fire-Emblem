@@ -70,7 +70,9 @@ public class Units
     {
         foreach (Unit unit in _units)
         {
-            SkillsManagerView.ShowBonusAndPenalty(unit.AppliedEffectInfo, unit.UnitInfo.GetAttribute(UnitStringAtribute.Name));
+            EffectLogGenerator effectLogGenerator = new EffectLogGenerator(unit);
+            effectLogGenerator.GenerateAlterEffectLogs();
+            SkillsManagerView.ShowAlterEffect(unit);
             NeutralizerEffectProcessor neutralizerEffectProcessor = new NeutralizerEffectProcessor(unit);
             neutralizerEffectProcessor.ProcessNeutralizedEffects();
             SkillsManagerView.ShowNeutralizedEffects(unit);

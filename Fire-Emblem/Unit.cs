@@ -1,6 +1,6 @@
+
 using Fire_Emblem.CombatManagement;
 using Fire_Emblem.CombatManagement.EffectInfo;
-using Fire_Emblem.Enums;
 
 namespace Fire_Emblem;
 
@@ -9,7 +9,7 @@ public class Unit
     public readonly Stats BaseStats;
     public Stats CombatStats;
     public readonly UnitAttributes UnitInfo;
-
+    public EffectLogs EffectLogs;
     public readonly int TeamId;
     public readonly Skills SkillsNames;
     public bool IsStarterUnit;

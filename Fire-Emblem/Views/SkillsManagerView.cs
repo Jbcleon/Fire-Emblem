@@ -13,28 +13,12 @@ public static class SkillsManagerView
         SkillsManagerView._view = view;
     }
 
-    public static void ShowBonusAndPenalty(AppliedEffectInfo effectInfo, string unitName)
+
+    public static void ShowAlterEffect(Unit unit)
     {
-        ShowEffect(effectInfo.Bonus, unitName, EffectType.Bonus, "");
-        ShowEffect(effectInfo.FirstAttackBonus, unitName, EffectType.Bonus, " en su primer ataque");
-        ShowEffect(effectInfo.FollowUpBonus, unitName, EffectType.Bonus, " en su Follow-Up");
-
-        ShowEffect(effectInfo.Penalty, unitName, EffectType.Penalty, "");
-        ShowEffect(effectInfo.FirstAttackPenalty, unitName, EffectType.Penalty, " en su primer ataque");
-        ShowEffect(effectInfo.FollowUpPenalty, unitName, EffectType.Penalty, " en su Follow-Up");
-    }
-
-    private static void ShowEffect(AlterEffectInfo effect, string unitName, EffectType effectType, string context)
-    {
-        string sign = effectType == EffectType.Bonus ? "+" : "-";
-
-        foreach (StatType statType in effect.GetKeys())
+        foreach (string log in unit.EffectLogs.GetLogs())
         {
-            int value = effect.GetValue(statType);
-            if (value != 0)
-            {
-                _view.WriteLine($"{unitName} obtiene {statType}{sign}{value}{context}");
-            }
+            _view.WriteLine($"{log}");
         }
     }
 
