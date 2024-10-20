@@ -70,12 +70,7 @@ public class Units
     {
         foreach (Unit unit in _units)
         {
-            EffectLogGenerator effectLogGenerator = new EffectLogGenerator(unit);
-            effectLogGenerator.GenerateAlterEffectLogs();
-            SkillsManagerView.ShowAlterEffect(unit);
-            NeutralizerEffectProcessor neutralizerEffectProcessor = new NeutralizerEffectProcessor(unit);
-            neutralizerEffectProcessor.ProcessNeutralizedEffects();
-            SkillsManagerView.ShowNeutralizedEffects(unit);
+            SkillsManagerView.ShowEffectLogs(unit);
         }
     }
 

@@ -35,7 +35,7 @@ public class Round
 
     private void  HandleEffects()
     {
-        _skillApplier.Apply();
+        _skillApplier.ApplyPrimaryEffects();
         _roundEffectManager.DisplayEffects();
         _roundEffectManager.ApplyEffects();
     }

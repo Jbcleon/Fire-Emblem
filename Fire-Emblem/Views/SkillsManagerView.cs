@@ -14,7 +14,7 @@ public static class SkillsManagerView
     }
 
 
-    public static void ShowAlterEffect(Unit unit)
+    public static void ShowEffectLogs(Unit unit)
     {
         foreach (string log in unit.EffectLogs.GetLogs())
         {
@@ -22,16 +22,4 @@ public static class SkillsManagerView
         }
     }
 
-    public static void ShowNeutralizedEffects(Unit unit)
-    {
-        AppliedEffectInfo effectInfo = unit.AppliedEffectInfo;
-
-        IEnumerable<string> messages = effectInfo.NeutralizedBonusEffectsMessages.GetMessages()
-            .Concat(effectInfo.NeutralizedPenaltyEffectsMessages.GetMessages());
-
-        foreach (string message in messages)
-        {
-            _view.WriteLine($"{message}");
-        }
-    }
 }

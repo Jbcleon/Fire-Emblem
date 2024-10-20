@@ -40,4 +40,15 @@ public class EffectLogGenerator
             }
         }
     }
+
+    public void GenerateNeutralizeEffectLogs()
+    {
+        IEnumerable<string> logs = _effectInfo.NeutralizedBonusEffectsMessages.GetMessages()
+            .Concat(_effectInfo.NeutralizedPenaltyEffectsMessages.GetMessages());
+
+        foreach (string log in logs)
+        {
+            _unit.EffectLogs.AddLog($"{log}");
+        }
+    }
 }

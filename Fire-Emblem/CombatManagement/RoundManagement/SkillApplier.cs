@@ -1,3 +1,6 @@
+using Fire_Emblem.CombatManagement.Processors;
+using Fire_Emblem.Views;
+
 namespace Fire_Emblem.CombatManagement.RoundManagement;
 
 public class SkillApplier
@@ -9,7 +12,7 @@ public class SkillApplier
         _units = new List<Unit> {firstUnit, secondUnit };
     }
 
-    public void Apply()
+    public void ApplyPrimaryEffects()
     {
         foreach (Unit unit in _units)
         {
@@ -17,5 +20,36 @@ public class SkillApplier
 
             skills.ApplySkills(unit);
         }
+        GenerateAlterEffectLogs();
+        ApplyNeutralizeEffect();
+        GenerateNeutralizeEffectLog();
     }
+
+    private void  GenerateAlterEffectLogs()
+    {
+        foreach (Unit unit in _units)
+        {
+            EffectLogGenerator effectLogGenerator = new EffectLogGenerator(unit);
+            effectLogGenerator.GenerateAlterEffectLogs();
+        }
+    }
+
+    private void ApplyNeutralizeEffect()
+    {
+        foreach (Unit unit in _units)
+        {
+            NeutralizerEffectProcessor neutralizerEffectProcessor = new NeutralizerEffectProcessor(unit);
+            neutralizerEffectProcessor.ProcessNeutralizedEffects();
+        }
+    }
+
+    private void  GenerateNeutralizeEffectLog()
+    {
+        foreach (Unit unit in _units)
+        {
+            EffectLogGenerator effectLogGenerator = new EffectLogGenerator(unit);
+            effectLogGenerator.GenerateNeutralizeEffectLogs();
+        }
+    }
+
 }
