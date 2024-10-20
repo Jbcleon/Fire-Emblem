@@ -26,15 +26,19 @@ public class Round
     public void ExecuteRound()
     {
         _roundInitializer.Initialize();
-        _skillApplier.Apply();
-        _roundEffectManager.DisplayEffects();
-        _roundEffectManager.ApplyEffects();
+        HandleEffects();
         _roundExecutor.Execute();
         SetLastRivals();
         _roundEffectManager.RevertEffects();
         ShowRemainingHp();
     }
 
+    private void  HandleEffects()
+    {
+        _skillApplier.Apply();
+        _roundEffectManager.DisplayEffects();
+        _roundEffectManager.ApplyEffects();
+    }
     private void SetLastRivals()
     {
         _startingUnit.LastRival = _counteringUnit;
