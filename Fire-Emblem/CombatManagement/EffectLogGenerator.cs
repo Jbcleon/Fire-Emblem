@@ -5,26 +5,22 @@ namespace Fire_Emblem.CombatManagement;
 
 public class EffectLogGenerator
 {
-    private readonly Unit _unit;
-    private readonly AppliedEffectInfo _effectInfo;
-    private readonly string _unitName;
-    public EffectLogGenerator(Unit unit)
-    {
-        _unit = unit;
-        _effectInfo = _unit.AppliedEffectInfo;
-        _unitName = _unit.UnitInfo.GetAttribute(UnitStringAtribute.Name);
-    }
+    private readonly EffectProcessingContext _context;
 
+    public EffectLogGenerator(EffectProcessingContext context)
+    {
+        _context = context;
+    }
 
     public void GenerateAlterEffectLogs()
     {
-        GenerateAlterEffectLog(_effectInfo.Bonus, EffectType.Bonus, "");
-        GenerateAlterEffectLog(_effectInfo.FirstAttackBonus, EffectType.Bonus, " en su primer ataque");
-        GenerateAlterEffectLog(_effectInfo.FollowUpBonus, EffectType.Bonus, " en su Follow-Up");
+        GenerateAlterEffectLog(_context.EffectInfo.Bonus, EffectType.Bonus, "");
+        GenerateAlterEffectLog(_context.EffectInfo.FirstAttackBonus, EffectType.Bonus, " en su primer ataque");
+        GenerateAlterEffectLog(_context.EffectInfo.FollowUpBonus, EffectType.Bonus, " en su Follow-Up");
 
-        GenerateAlterEffectLog(_effectInfo.Penalty, EffectType.Penalty, "");
-        GenerateAlterEffectLog(_effectInfo.FirstAttackPenalty, EffectType.Penalty, " en su primer ataque");
-        GenerateAlterEffectLog(_effectInfo.FollowUpPenalty, EffectType.Penalty, " en su Follow-Up");
+        GenerateAlterEffectLog(_context.EffectInfo.Penalty, EffectType.Penalty, "");
+        GenerateAlterEffectLog(_context.EffectInfo.FirstAttackPenalty, EffectType.Penalty, " en su primer ataque");
+        GenerateAlterEffectLog(_context.EffectInfo.FollowUpPenalty, EffectType.Penalty, " en su Follow-Up");
     }
 
     private void GenerateAlterEffectLog(AlterEffectInfo effect, EffectType effectType, string context)
@@ -36,19 +32,19 @@ public class EffectLogGenerator
             int value = effect.GetValue(statType);
             if (value != 0)
             {
-                _unit.EffectLogs.AddLog($"{_unitName} obtiene {statType}{sign}{value}{context}");
+                _context.Unit.EffectLogs.AddLog($"{_context.UnitName} obtiene {statType}{sign}{value}{context}");
             }
         }
     }
 
     public void GenerateNeutralizeEffectLogs()
     {
-        IEnumerable<string> logs = _effectInfo.NeutralizedBonusEffectsMessages.GetMessages()
-            .Concat(_effectInfo.NeutralizedPenaltyEffectsMessages.GetMessages());
+        IEnumerable<string> logs = _context.EffectInfo.NeutralizedBonusEffectsMessages.GetMessages()
+            .Concat(_context.EffectInfo.NeutralizedPenaltyEffectsMessages.GetMessages());
 
         foreach (string log in logs)
         {
-            _unit.EffectLogs.AddLog($"{log}");
+            _context.Unit.EffectLogs.AddLog($"{log}");
         }
     }
 }
