@@ -5,56 +5,52 @@ namespace Fire_Emblem.CombatManagement.EffectInfo;
 
 public class EffectInfoManager
 {
-    private readonly AppliedEffectInfo _appliedEffectInfo;
+    private readonly BonusInfoManager _bonusManager;
+    private readonly PenaltyInfoManager _penaltyManager;
+    private readonly DamageInfoManager _damageManager;
+    private readonly NeutralizerInfoManager _neutralizerManager;
 
     public EffectInfoManager(AppliedEffectInfo appliedEffectInfo)
     {
-        _appliedEffectInfo = appliedEffectInfo;
+        _bonusManager = new BonusInfoManager(appliedEffectInfo);
+        _penaltyManager = new PenaltyInfoManager(appliedEffectInfo);
+        _damageManager = new DamageInfoManager(appliedEffectInfo);
+        _neutralizerManager = new NeutralizerInfoManager(appliedEffectInfo);
     }
 
     public void AddBonus(StatModification statModification)
     {
-        AddStatModification(_appliedEffectInfo.Bonus, statModification);
-    }
-
-    public void AddPercentDamage()
-    {
-
+        _bonusManager.AddBonus(statModification);
     }
 
     public void AddPenalty(StatModification statModification)
     {
-        AddStatModification(_appliedEffectInfo.Penalty, statModification);
+        _penaltyManager.AddPenalty(statModification);
+    }
+
+    public void AddPercentDamage(double percentDamageReduction)
+    {
+        _damageManager.AddPercentDamage(percentDamageReduction);
     }
 
     public void SetNeutralizeBonus(StatType stat)
     {
-        _appliedEffectInfo.NeutralizedBonus.SetNeutralizedStat(stat);
+        _neutralizerManager.SetNeutralizeBonus(stat);
     }
 
     public void SetNeutralizePenalty(StatType stat)
     {
-        _appliedEffectInfo.NeutralizedPenalty.SetNeutralizedStat(stat);
+        _neutralizerManager.SetNeutralizePenalty(stat);
     }
 
     public void AddAttackBonusEffect(StatModification statModification, AttackType attackType)
     {
-        AlterEffectInfo effectDictionary = (attackType == AttackType.FirstAttack
-            ? _appliedEffectInfo.FirstAttackBonus
-            : _appliedEffectInfo.FollowUpBonus);
-        AddStatModification(effectDictionary, statModification);
+        _bonusManager.AddAttackBonusEffect(statModification, attackType);
     }
 
     public void AddAttackPenaltyEffect(StatModification statModification, AttackType attackType)
     {
-        AlterEffectInfo effectDictionary =  (attackType == AttackType.FirstAttack
-            ? _appliedEffectInfo.FirstAttackPenalty
-            : _appliedEffectInfo.FollowUpPenalty);
-        AddStatModification(effectDictionary, statModification);
-    }
-
-    private void AddStatModification(AlterEffectInfo effectDictionary, StatModification statModification)
-    {
-        effectDictionary.AddValue(statModification.GetStat(), statModification.GetValue());
+        _penaltyManager.AddAttackPenaltyEffect(statModification, attackType);
     }
 }
+
