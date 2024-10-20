@@ -14,12 +14,17 @@ public class EffectInfoManager
 
     public void AddBonus(StatModification statModification)
     {
-        AddModification(_appliedEffectInfo.Bonus, statModification);
+        AddStatModification(_appliedEffectInfo.Bonus, statModification);
+    }
+
+    public void AddPercentDamage()
+    {
+
     }
 
     public void AddPenalty(StatModification statModification)
     {
-        AddModification(_appliedEffectInfo.Penalty, statModification);
+        AddStatModification(_appliedEffectInfo.Penalty, statModification);
     }
 
     public void SetNeutralizeBonus(StatType stat)
@@ -37,7 +42,7 @@ public class EffectInfoManager
         AlterEffectInfo effectDictionary = (attackType == AttackType.FirstAttack
             ? _appliedEffectInfo.FirstAttackBonus
             : _appliedEffectInfo.FollowUpBonus);
-        AddModification(effectDictionary, statModification);
+        AddStatModification(effectDictionary, statModification);
     }
 
     public void AddAttackPenaltyEffect(StatModification statModification, AttackType attackType)
@@ -45,10 +50,10 @@ public class EffectInfoManager
         AlterEffectInfo effectDictionary =  (attackType == AttackType.FirstAttack
             ? _appliedEffectInfo.FirstAttackPenalty
             : _appliedEffectInfo.FollowUpPenalty);
-        AddModification(effectDictionary, statModification);
+        AddStatModification(effectDictionary, statModification);
     }
 
-    private void AddModification(AlterEffectInfo effectDictionary, StatModification statModification)
+    private void AddStatModification(AlterEffectInfo effectDictionary, StatModification statModification)
     {
         effectDictionary.AddValue(statModification.GetStat(), statModification.GetValue());
     }

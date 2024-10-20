@@ -1,0 +1,26 @@
+using Fire_Emblem.Enums;
+
+namespace Fire_Emblem.Effects.Damage.PercentDamageReduction;
+
+public class PercentStatDifferenceEffect : Effect
+{
+
+    private readonly StatType _statType;
+    private const double MaxReduction = 0.40;
+
+    public PercentStatDifferenceEffect(Unit unitToApply, StatType statType) : base(unitToApply)
+    {
+        _statType = statType;
+    }
+
+    public override void Apply()
+    {
+
+        int unitStatValue = UnitToApply.CombatStats.GetValue(_statType);
+        int rivalStatValue = UnitToApply.ActualRival.CombatStats.GetValue(_statType);
+        int difference = unitStatValue - rivalStatValue;
+        double damageReductionPercentage = (difference * 4) / 100.0;
+        double finalDamageReduction = Math.Min(damageReductionPercentage, MaxReduction);
+
+    }
+}
