@@ -1,29 +1,36 @@
+using Fire_Emblem.Exceptions;
+
 namespace Fire_Emblem.CombatManagement;
 
 public class BaseStatSkillApplier
 {
-
     private readonly Unit _unit;
     private readonly Skills _skillsNames;
+
     public BaseStatSkillApplier(Unit unit)
     {
         _unit = unit;
         _skillsNames = _unit.SkillsNames;
     }
+
     public void ApplyBaseStatModifyingSkills()
     {
         List<string> baseStatModifyingSkills = GetBaseStatModifyingSkills();
         SkillBuilder skillBuilder = new SkillBuilder(_unit);
         foreach (string skillName in baseStatModifyingSkills)
         {
-            Skill? skill = null;
+            Skill skill;
             if (skillName == BaseStatModifyingSkills.HpPlus15)
             {
                 skill = skillBuilder.CreateSkill(BaseStatModifyingSkills.HpPlus15);
                 _unit.SkillsNames.RemoveSkill(BaseStatModifyingSkills.HpPlus15);
             }
+            else
+            {
+                throw new InvalidSkillNameException();
+            }
 
-            skill?.ApplyPrimaryEffects();
+            skill.ApplyPrimaryEffects();
         }
     }
 
