@@ -31,13 +31,22 @@ public class Skills
     }
 
 
-    public void ApplySkills(Unit unit)
+    public void ApplyPrimaryEffectsOfSkills(Unit unit)
     {
         SkillBuilder skillBuilder = new SkillBuilder(unit);
         foreach (string skillName in _skills)
         {
             Skill skill = skillBuilder.CreateSkill(skillName);
-            skill.Apply();
+            skill.ApplyPrimaryEffects();
+        }
+    }
+    public void ApplyDamageEffectsOfSkills(Unit unit)
+    {
+        SkillBuilder skillBuilder = new SkillBuilder(unit);
+        foreach (string skillName in _skills)
+        {
+            Skill skill = skillBuilder.CreateSkill(skillName);
+            skill.ApplyDamageEffects();
         }
     }
 }

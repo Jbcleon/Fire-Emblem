@@ -12,6 +12,7 @@ public class Skill
     private readonly EffectCollection _damageEffects;
     private readonly ConditionCollection _damageConditions;
 
+
     public Skill(EffectCollection primaryEffects, ConditionCollection primaryConditions, EffectCollection damageEffects, ConditionCollection damageConditions)
     {
         _primaryEffects = primaryEffects;
@@ -21,7 +22,7 @@ public class Skill
     }
 
 
-    public void Apply()
+    public void  ApplyPrimaryEffects()
     {
         bool allConditionsMet = _primaryConditions.EvaluateAllConditions();
 
@@ -30,4 +31,15 @@ public class Skill
             _primaryEffects.ApplyEffects();
         }
     }
+
+    public void  ApplyDamageEffects()
+    {
+        bool allConditionsMet = _damageConditions.EvaluateAllConditions();
+
+        if (allConditionsMet)
+        {
+            _damageEffects.ApplyEffects();
+        }
+    }
+
 }

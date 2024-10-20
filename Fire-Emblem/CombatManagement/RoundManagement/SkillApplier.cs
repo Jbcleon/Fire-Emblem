@@ -12,7 +12,11 @@ public class SkillApplier
 
     public void ApplyPrimaryEffects()
     {
-        ApplySkillsToAllUnits();
+        foreach (Unit unit in _units)
+        {
+            Skills skills = unit.SkillsNames;
+            skills.ApplyPrimaryEffectsOfSkills(unit);
+        }
         GenerateAlterEffectLogsForAllUnits();
         ApplyNeutralizersToAllUnits();
         GenerateNeutralizeEffectLogsForAllUnits();
@@ -20,24 +24,19 @@ public class SkillApplier
 
     public void ApplyDamageEffects()
     {
-
-    }
-
-    private void ApplySkillsToAllUnits()
-    {
         foreach (Unit unit in _units)
         {
             Skills skills = unit.SkillsNames;
-            skills.ApplySkills(unit);
+            skills.ApplyDamageEffectsOfSkills(unit);
         }
     }
+
 
     private void GenerateAlterEffectLogsForAllUnits()
     {
         foreach (Unit unit in _units)
         {
-            EffectProcessingContext context = new EffectProcessingContext(unit);
-            EffectLogGenerator effectLogGenerator = new EffectLogGenerator(context);
+            EffectLogGenerator effectLogGenerator = new EffectLogGenerator(unit);
             effectLogGenerator.GenerateAlterEffectLogs();
         }
     }
@@ -46,8 +45,7 @@ public class SkillApplier
     {
         foreach (Unit unit in _units)
         {
-            EffectProcessingContext context = new EffectProcessingContext(unit);
-            NeutralizerEffectProcessor neutralizerEffectProcessor = new NeutralizerEffectProcessor(context);
+            NeutralizerEffectProcessor neutralizerEffectProcessor = new NeutralizerEffectProcessor(unit);
             neutralizerEffectProcessor.ProcessNeutralizedEffects();
         }
     }
@@ -56,8 +54,16 @@ public class SkillApplier
     {
         foreach (Unit unit in _units)
         {
-            EffectProcessingContext context = new EffectProcessingContext(unit);
-            EffectLogGenerator effectLogGenerator = new EffectLogGenerator(context);
+            EffectLogGenerator effectLogGenerator = new EffectLogGenerator(unit);
+            effectLogGenerator.GenerateNeutralizeEffectLogs();
+        }
+    }
+
+    private void GenerateDamageEffectLogsForAllUnits()
+    {
+        foreach (Unit unit in _units)
+        {
+            EffectLogGenerator effectLogGenerator = new EffectLogGenerator(unit);
             effectLogGenerator.GenerateNeutralizeEffectLogs();
         }
     }

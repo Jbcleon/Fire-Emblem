@@ -23,7 +23,7 @@ public class BaseStatSkillApplier
                 _unit.SkillsNames.RemoveSkill(BaseStatModifyingSkills.HpPlus15);
             }
 
-            skill?.Apply();
+            skill?.ApplyPrimaryEffects();
         }
     }
 
