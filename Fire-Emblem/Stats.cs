@@ -45,7 +45,7 @@ public class Stats
         return clonedStats;
     }
 
-    public Stats(Dictionary<StatType, int> stats)
+    private Stats(Dictionary<StatType, int> stats)
     {
         _stats = new Dictionary<StatType, int>(stats);
     }

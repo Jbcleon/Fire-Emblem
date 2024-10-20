@@ -3,6 +3,7 @@ using Fire_Emblem.Effects;
 using Fire_Emblem.Effects.Alters;
 using Fire_Emblem.Effects.Neutralizers;
 using Fire_Emblem.Enums;
+using Fire_Emblem.Exceptions;
 
 namespace Fire_Emblem;
 
@@ -553,6 +554,54 @@ public class SkillBuilder
                 new List<StatType> { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res }));
             primaryEffects.AddEffect(new NeutralizeBonusEffect(_unit.ActualRival,
                 new List<StatType> { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res }));
+        }
+        else if (skillName == "Dragon Wall")
+        {
+            
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else
+        {
+            throw new InvalidSkillNameException();
         }
 
         return new Skill(primaryEffects, primaryConditions, damageEffects, damageConditions);
