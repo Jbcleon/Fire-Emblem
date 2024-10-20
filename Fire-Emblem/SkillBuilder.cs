@@ -25,7 +25,7 @@ public class SkillBuilder
         ICondition primaryCondition = new TrueCondition();
 
         EffectCollection damageEffects = new EffectCollection();
-        ConditionCollection damageConditions = new ConditionCollection();
+        ICondition damageCondition = new TrueCondition();
 
         if (skillName == "HP +15")
         {
@@ -499,7 +499,8 @@ public class SkillBuilder
             int penaltyChange = 2;
             primaryCondition = new TrueCondition();
 
-            primaryEffects.AddEffect(new BonusEffect(_unit, bonusChange, new List<StatType> { StatType.Def, StatType.Res }));
+            primaryEffects.AddEffect(new BonusEffect(_unit, bonusChange,
+                new List<StatType> { StatType.Def, StatType.Res }));
             primaryEffects.AddEffect(new PenaltyEffect(_unit, penaltyChange, new List<StatType> { StatType.Atk }));
         }
         else if (skillName == "Life and Death")
@@ -508,7 +509,8 @@ public class SkillBuilder
             int penaltyChange = 5;
             primaryCondition = new TrueCondition();
 
-            primaryEffects.AddEffect(new BonusEffect(_unit, bonusChange, new List<StatType> { StatType.Atk, StatType.Spd }));
+            primaryEffects.AddEffect(new BonusEffect(_unit, bonusChange,
+                new List<StatType> { StatType.Atk, StatType.Spd }));
             primaryEffects.AddEffect(
                 new PenaltyEffect(_unit, penaltyChange, new List<StatType> { StatType.Def, StatType.Res }));
         }
@@ -518,7 +520,8 @@ public class SkillBuilder
             int penaltyChange = 5;
             primaryCondition = new TrueCondition();
 
-            primaryEffects.AddEffect(new BonusEffect(_unit, bonusChange, new List<StatType> { StatType.Atk, StatType.Def }));
+            primaryEffects.AddEffect(new BonusEffect(_unit, bonusChange,
+                new List<StatType> { StatType.Atk, StatType.Def }));
             primaryEffects.AddEffect(new PenaltyEffect(_unit, penaltyChange, new List<StatType> { StatType.Res }));
         }
         else if (skillName == "Still Water")
@@ -527,7 +530,8 @@ public class SkillBuilder
             int penaltyChange = 5;
             primaryCondition = new TrueCondition();
 
-            primaryEffects.AddEffect(new BonusEffect(_unit, bonusChange, new List<StatType> { StatType.Atk, StatType.Res }));
+            primaryEffects.AddEffect(new BonusEffect(_unit, bonusChange,
+                new List<StatType> { StatType.Atk, StatType.Res }));
             primaryEffects.AddEffect(new PenaltyEffect(_unit, penaltyChange, new List<StatType> { StatType.Def }));
         }
         else if (skillName == "Dragonskin")
@@ -561,54 +565,55 @@ public class SkillBuilder
         }
         else if (skillName == "Dragon Wall")
         {
-            damageConditions.AddCondition(new StatAdvantageCondition(_unit, _unit.ActualRival, StatType.Res));
+            damageCondition = new StatAdvantageCondition(_unit, _unit.ActualRival, StatType.Res);
             damageEffects.AddEffect(new PercentStatDifferenceEffect(_unit, StatType.Res));
         }
         else if (skillName == "Dodge")
         {
-            damageConditions.AddCondition(new StatAdvantageCondition(_unit, _unit.ActualRival, StatType.Spd));
+            damageCondition = new StatAdvantageCondition(_unit, _unit.ActualRival, StatType.Spd);
             damageEffects.AddEffect(new PercentStatDifferenceEffect(_unit, StatType.Spd));
         }
         else if (skillName == "Golden Lotus")
         {
             const double percentReduction = 0.5;
-            damageConditions.AddCondition(new PhysicalWeaponCondition(_unit.ActualRival));
-            damageEffects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit,percentReduction, AttackType.FirstAttack));
+            damageCondition = new PhysicalWeaponCondition(_unit.ActualRival);
+            damageEffects.AddEffect(
+                new SpecificPercentReductionForAttackEffect(_unit, percentReduction, AttackType.FirstAttack));
         }
         else if (skillName == "Gentility")
         {
             const int value = 5;
-            damageConditions.AddCondition(new TrueCondition());
+            damageCondition = new TrueCondition();
             damageEffects.AddEffect(new AbsoluteDamageReductionEffect(_unit, value));
         }
         else if (skillName == "Bow Guard")
         {
             const int value = 5;
-            damageConditions.AddCondition(new UnitWeaponCondition(_unit.ActualRival, WeaponType.Bow));
+            damageCondition = new UnitWeaponCondition(_unit.ActualRival, WeaponType.Bow);
             damageEffects.AddEffect(new AbsoluteDamageReductionEffect(_unit, value));
         }
         else if (skillName == "Arms Shield")
         {
             const int value = 7;
-            damageConditions.AddCondition(new AdvantageCondition(_unit));
+            damageCondition = new AdvantageCondition(_unit);
             damageEffects.AddEffect(new AbsoluteDamageReductionEffect(_unit, value));
         }
         else if (skillName == "Axe Guard")
         {
             const int value = 5;
-            damageConditions.AddCondition(new UnitWeaponCondition(_unit.ActualRival, WeaponType.Axe));
+            damageCondition = new UnitWeaponCondition(_unit.ActualRival, WeaponType.Axe);
             damageEffects.AddEffect(new AbsoluteDamageReductionEffect(_unit, value));
         }
         else if (skillName == "Magic Guard")
         {
             const int value = 5;
-            damageConditions.AddCondition(new UnitWeaponCondition(_unit.ActualRival, WeaponType.Magic));
+            damageCondition = new UnitWeaponCondition(_unit.ActualRival, WeaponType.Magic);
             damageEffects.AddEffect(new AbsoluteDamageReductionEffect(_unit, value));
         }
         else if (skillName == "Lance Guard")
         {
             const int value = 5;
-            damageConditions.AddCondition(new UnitWeaponCondition(_unit.ActualRival, WeaponType.Lance));
+            damageCondition = new UnitWeaponCondition(_unit.ActualRival, WeaponType.Lance);
             damageEffects.AddEffect(new AbsoluteDamageReductionEffect(_unit, value));
         }
         else if (skillName == "Sympathetic")
@@ -617,92 +622,75 @@ public class SkillBuilder
             const int percent = 50;
             ICondition rivalStart = new UnitStartCombatCondition(_unit.ActualRival);
             ICondition unitHp = new HpBelowPercentCondition(_unit, percent);
-            ICondition andCondition = new AndCondition(new List<ICondition> { rivalStart, unitHp });
-            damageConditions.AddCondition(andCondition);
+            damageCondition = new AndCondition(new List<ICondition> { rivalStart, unitHp });
 
             damageEffects.AddEffect(new AbsoluteDamageReductionEffect(_unit, value));
-
         }
         else if (skillName == "Back at You")
         {
-            damageConditions.AddCondition(new UnitStartCombatCondition(_unit.ActualRival));
+            damageCondition = new UnitStartCombatCondition(_unit.ActualRival);
             damageEffects.AddEffect(new HalfLostHpDamageEffect(_unit));
         }
         else if (skillName == "Lunar Brace")
         {
             ICondition unitStart = new UnitStartCombatCondition(_unit);
             ICondition physicalWeapon = new PhysicalWeaponCondition(_unit);
-            ICondition andcondition = new AndCondition(new List<ICondition> { unitStart, physicalWeapon });
-            damageConditions.AddCondition(andcondition);
+            damageCondition = new AndCondition(new List<ICondition> { unitStart, physicalWeapon });
             damageEffects.AddEffect(new LunarBraceEffect(_unit));
         }
         else if (skillName == "Bravery")
         {
             const int value = 5;
-            damageConditions.AddCondition(new TrueCondition());
+            damageCondition = new TrueCondition();
             damageEffects.AddEffect(new SpecificExtraDamageEffect(_unit, value));
         }
         else if (skillName == "")
         {
-
         }
         else if (skillName == "")
         {
-
         }
         else if (skillName == "")
         {
-
         }
         else if (skillName == "")
         {
-
         }
         else if (skillName == "")
         {
-
         }
         else if (skillName == "")
         {
-
         }
         else if (skillName == "")
         {
-
         }
         else if (skillName == "")
         {
-
         }
         else if (skillName == "")
         {
-
         }
         else if (skillName == "")
         {
-
         }
         else if (skillName == "")
         {
-
         }
         else if (skillName == "")
         {
-
         }
         else if (skillName == "")
         {
-
         }
         else if (skillName == "")
         {
-
         }
         else
         {
             throw new InvalidSkillNameException();
         }
 
-        return new Skill(primaryEffects, primaryCondition, damageEffects, damageConditions);
+        return new Skill(primaryEffects, primaryCondition, damageEffects, damageCondition);
     }
 }
