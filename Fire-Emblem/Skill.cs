@@ -7,16 +7,16 @@ namespace Fire_Emblem;
 public class Skill
 {
     private readonly EffectCollection _primaryEffects;
-    private readonly ConditionCollection _primaryConditions;
+    private readonly ICondition _primaryCondition;
 
     private readonly EffectCollection _damageEffects;
     private readonly ConditionCollection _damageConditions;
 
 
-    public Skill(EffectCollection primaryEffects, ConditionCollection primaryConditions, EffectCollection damageEffects, ConditionCollection damageConditions)
+    public Skill(EffectCollection primaryEffects, ICondition primaryCondition, EffectCollection damageEffects, ConditionCollection damageConditions)
     {
         _primaryEffects = primaryEffects;
-        _primaryConditions = primaryConditions;
+        _primaryCondition = primaryCondition;
         _damageEffects = damageEffects;
         _damageConditions = damageConditions;
     }
@@ -24,7 +24,7 @@ public class Skill
 
     public void  ApplyPrimaryEffects()
     {
-        bool allConditionsMet = _primaryConditions.EvaluateAllConditions();
+        bool allConditionsMet = _primaryCondition.Evaluate();
 
         if (allConditionsMet)
         {
