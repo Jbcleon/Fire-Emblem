@@ -1,4 +1,4 @@
-namespace Fire_Emblem.CombatManagement.SkillApplier;
+namespace Fire_Emblem.CombatManagement.SkillAppliers;
 
 public abstract class SkillApplier
 {

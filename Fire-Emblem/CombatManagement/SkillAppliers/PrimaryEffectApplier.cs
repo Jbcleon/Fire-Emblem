@@ -1,4 +1,6 @@
-namespace Fire_Emblem.CombatManagement.SkillApplier;
+using Fire_Emblem.CombatManagement.EffectLogsGenerators;
+
+namespace Fire_Emblem.CombatManagement.SkillAppliers;
 
 public class PrimaryEffectApplier : SkillApplier
 {
@@ -13,10 +15,15 @@ public class PrimaryEffectApplier : SkillApplier
             Skills skills = unit.SkillsNames;
             skills.ApplyPrimaryEffectsOfSkills(unit);
         }
+        GenerateLogs();
     }
 
     protected override void GenerateLogs()
     {
-        throw new NotImplementedException();
+        foreach (Unit unit in _units)
+        {
+            EffectLogsGenerator effectLogsGenerator = new AlterEffectLogsesGenerator(unit);
+            effectLogsGenerator.GenerateLogs();
+        }
     }
 }
