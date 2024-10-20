@@ -16,14 +16,14 @@ public class AppliedEffectInfo
     public readonly NeutralizedMessages NeutralizedBonusEffectsMessages = new NeutralizedMessages();
     public readonly NeutralizedMessages NeutralizedPenaltyEffectsMessages = new NeutralizedMessages();
 
-    public readonly int ExtraDamageAllAttacks = 0;
-    public readonly int ExtraDamageFirstAttack = 0;
-    public readonly int ExtraDamageFollowUp = 0;
+    public int ExtraDamageAllAttacks = 0;
+    public int ExtraDamageFirstAttack = 0;
+    public int ExtraDamageFollowUp = 0;
 
-    public readonly double PercentDamageReductionAllAttacks = 1;
-    public readonly double PercentDamageReductionFirstAttack = 1;
-    public readonly double PercentDamageReductionFollowUp = 1;
+    public double PercentDamageReductionAllAttacks = 1;
+    public double PercentDamageReductionFirstAttack = 1;
+    public double PercentDamageReductionFollowUp = 1;
 
 
-    public readonly int AbsoluteDamageReduction = 0;
+    public int AbsoluteDamageReduction = 0;
 }

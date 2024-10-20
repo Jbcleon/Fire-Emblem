@@ -9,7 +9,22 @@ public class DamageInfoManager
         _appliedEffectInfo = appliedEffectInfo;
     }
 
-    public void AddPercentDamage(double percentDamageReduction)
+
+    public void AddExtraDamage(int extraDamage)
     {
+        _appliedEffectInfo.ExtraDamageAllAttacks += extraDamage;
     }
+    public void AddPercentDamageReduction(double percentDamageReduction)
+    {
+        _appliedEffectInfo.PercentDamageReductionAllAttacks += percentDamageReduction;
+
+    }
+
+    public void AddAbsoluteDamageReduction(int absoluteDamage)
+    {
+        _appliedEffectInfo.AbsoluteDamageReduction += absoluteDamage;
+    }
+
+
+
 }

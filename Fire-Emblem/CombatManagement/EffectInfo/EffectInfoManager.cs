@@ -28,10 +28,6 @@ public class EffectInfoManager
         _penaltyManager.AddPenalty(statModification);
     }
 
-    public void AddPercentDamage(double percentDamageReduction)
-    {
-        _damageManager.AddPercentDamage(percentDamageReduction);
-    }
 
     public void SetNeutralizeBonus(StatType stat)
     {
@@ -51,6 +47,21 @@ public class EffectInfoManager
     public void AddAttackPenaltyEffect(StatModification statModification, AttackType attackType)
     {
         _penaltyManager.AddAttackPenaltyEffect(statModification, attackType);
+    }
+
+
+    public void AddExtraDamage(int extraDamage)
+    {
+        _damageManager.AddExtraDamage(extraDamage);
+    }
+    public void AddPercentDamageReduction(double percentDamageReduction)
+    {
+        _damageManager.AddPercentDamageReduction(percentDamageReduction);
+    }
+
+    public void AddAbsoluteDamageReduction(int absoluteDamage)
+    {
+        _damageManager.AddAbsoluteDamageReduction(absoluteDamage);
     }
 }
 
