@@ -2,6 +2,7 @@ using Fire_Emblem.Conditions;
 using Fire_Emblem.Effects;
 using Fire_Emblem.Effects.Alters;
 using Fire_Emblem.Effects.Damage.AbsoluteDamageReduction;
+using Fire_Emblem.Effects.Damage.ExtraDamage;
 using Fire_Emblem.Effects.Damage.PercentDamageReduction;
 using Fire_Emblem.Effects.Neutralizers;
 using Fire_Emblem.Enums;
@@ -588,8 +589,93 @@ public class SkillBuilder
         else if (skillName == "Arms Shield")
         {
             const int value = 7;
-            damageConditions.AddCondition(new TrueCondition());
+            damageConditions.AddCondition(new AdvantageCondition(_unit));
             damageEffects.AddEffect(new AbsoluteDamageReductionEffect(_unit, value));
+        }
+        else if (skillName == "Axe Guard")
+        {
+            const int value = 5;
+            damageConditions.AddCondition(new UnitWeaponCondition(_unit.ActualRival, WeaponType.Axe));
+            damageEffects.AddEffect(new AbsoluteDamageReductionEffect(_unit, value));
+        }
+        else if (skillName == "Magic Guard")
+        {
+            const int value = 5;
+            damageConditions.AddCondition(new UnitWeaponCondition(_unit.ActualRival, WeaponType.Magic));
+            damageEffects.AddEffect(new AbsoluteDamageReductionEffect(_unit, value));
+        }
+        else if (skillName == "Lance Guard")
+        {
+            const int value = 5;
+            damageConditions.AddCondition(new UnitWeaponCondition(_unit.ActualRival, WeaponType.Lance));
+            damageEffects.AddEffect(new AbsoluteDamageReductionEffect(_unit, value));
+        }
+        else if (skillName == "Sympathetic")
+        {
+            const int value = 5;
+            const int percent = 50;
+            ICondition rivalStart = new UnitStartCombatCondition(_unit.ActualRival);
+            ICondition unitHp = new HpBelowPercentCondition(_unit, 50);
+            ICondition andCondition = new AndCondition(new List<ICondition> { rivalStart, unitHp });
+            damageConditions.AddCondition(andCondition);
+
+            damageEffects.AddEffect(new AbsoluteDamageReductionEffect(_unit, value));
+
+        }
+        else if (skillName == "Back at You")
+        {
+            damageConditions.AddCondition(new UnitStartCombatCondition(_unit.ActualRival));
+            damageEffects.AddEffect(new HalfLostHpDamageEffect(_unit));
+        }
+        else if (skillName == "Lunar Brace")
+        {
+            ICondition unitStart = new UnitStartCombatCondition(_unit);
+            ICondition physicalWeapon = new PhysicalWeaponCondition(_unit);
+            ICondition andcondition = new AndCondition(new List<ICondition> { unitStart, physicalWeapon });
+            damageConditions.AddCondition(andcondition);
+            damageEffects.AddEffect(new LunarBraceEffect(_unit));
+        }
+        else if (skillName == "Bravery")
+        {
+            const int value = 5;
+            damageConditions.AddCondition(new TrueCondition());
+            damageEffects.AddEffect(new SpecificExtraDamageEffect(_unit, value));
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
         }
         else if (skillName == "")
         {
