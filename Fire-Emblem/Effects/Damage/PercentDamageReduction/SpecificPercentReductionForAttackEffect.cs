@@ -1,0 +1,19 @@
+using Fire_Emblem.Enums;
+
+namespace Fire_Emblem.Effects.Damage.PercentDamageReduction;
+
+public class SpecificPercentReductionForAttackEffect : Effect
+{
+    private readonly double _percent;
+    private readonly AttackType _attackType;
+    public SpecificPercentReductionForAttackEffect(Unit unitToApply, double percent, AttackType attackType) : base(unitToApply)
+    {
+        _percent = percent;
+        _attackType = attackType;
+    }
+
+    public override void Apply()
+    {
+        EffectInfoManager.AddAttackPercentDamageReduction(_percent, _attackType);
+    }
+}

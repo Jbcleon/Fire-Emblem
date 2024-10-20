@@ -15,12 +15,11 @@ public class PercentStatDifferenceEffect : Effect
 
     public override void Apply()
     {
-
         int unitStatValue = UnitToApply.CombatStats.GetValue(_statType);
         int rivalStatValue = UnitToApply.ActualRival.CombatStats.GetValue(_statType);
         int difference = unitStatValue - rivalStatValue;
         double damageReductionPercentage = (difference * 4) / 100.0;
         double finalDamageReduction = Math.Min(damageReductionPercentage, MaxReduction);
-
+        EffectInfoManager.AddPercentDamageReduction(finalDamageReduction);
     }
 }

@@ -1,6 +1,8 @@
 using Fire_Emblem.Conditions;
 using Fire_Emblem.Effects;
 using Fire_Emblem.Effects.Alters;
+using Fire_Emblem.Effects.Damage.AbsoluteDamageReduction;
+using Fire_Emblem.Effects.Damage.PercentDamageReduction;
 using Fire_Emblem.Effects.Neutralizers;
 using Fire_Emblem.Enums;
 using Fire_Emblem.Exceptions;
@@ -557,27 +559,37 @@ public class SkillBuilder
         }
         else if (skillName == "Dragon Wall")
         {
-            
+            damageConditions.AddCondition(new StatAdvantageCondition(_unit, _unit.ActualRival, StatType.Res));
+            damageEffects.AddEffect(new PercentStatDifferenceEffect(_unit, StatType.Res));
         }
-        else if (skillName == "")
+        else if (skillName == "Dodge")
         {
-
+            damageConditions.AddCondition(new StatAdvantageCondition(_unit, _unit.ActualRival, StatType.Spd));
+            damageEffects.AddEffect(new PercentStatDifferenceEffect(_unit, StatType.Spd));
         }
-        else if (skillName == "")
+        else if (skillName == "Golden Lotus")
         {
-
+            const double percentReduction = 0.5;
+            damageConditions.AddCondition(new PhysicalWeaponCondition(_unit.ActualRival));
+            damageEffects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit,percentReduction, AttackType.FirstAttack));
         }
-        else if (skillName == "")
+        else if (skillName == "Gentility")
         {
-
+            const int value = 5;
+            damageConditions.AddCondition(new TrueCondition());
+            damageEffects.AddEffect(new AbsoluteDamageReductionEffect(_unit, value));
         }
-        else if (skillName == "")
+        else if (skillName == "Bow Guard")
         {
-
+            const int value = 5;
+            damageConditions.AddCondition(new UnitWeaponCondition(_unit.ActualRival, WeaponType.Bow));
+            damageEffects.AddEffect(new AbsoluteDamageReductionEffect(_unit, value));
         }
-        else if (skillName == "")
+        else if (skillName == "Arms Shield")
         {
-
+            const int value = 7;
+            damageConditions.AddCondition(new TrueCondition());
+            damageEffects.AddEffect(new AbsoluteDamageReductionEffect(_unit, value));
         }
         else if (skillName == "")
         {

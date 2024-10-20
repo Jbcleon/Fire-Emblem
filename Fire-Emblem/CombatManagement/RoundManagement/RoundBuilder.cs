@@ -1,3 +1,4 @@
+using Fire_Emblem.CombatManagement.Advantage;
 using Fire_Emblem.CombatManagement.SkillAppliers;
 
 namespace Fire_Emblem.CombatManagement.RoundManagement;
@@ -14,8 +15,8 @@ public class RoundBuilder
         Appliers damageEffectsAppliers = new Appliers();
         damageEffectsAppliers.AddApplier(new DamageEffectApplier(startingUnit, counteringUnit));
 
-        AdvantageReporter advantageReporter = new AdvantageReporter(startingUnit, counteringUnit);
-        RoundInitializer roundInitializer = new RoundInitializer(startingUnit, counteringUnit, roundNumber, advantageReporter);
+        AdvantageManager advantageManager = new AdvantageManager(startingUnit, counteringUnit);
+        RoundInitializer roundInitializer = new RoundInitializer(startingUnit, counteringUnit, roundNumber, advantageManager);
         FollowUpProcessor followUpProcessor = new FollowUpProcessor(startingUnit, counteringUnit);
         RoundExecutor roundExecutor = new RoundExecutor(startingUnit, counteringUnit, followUpProcessor);
         RoundEffectManager roundEffectManager = new RoundEffectManager(startingUnit, counteringUnit);

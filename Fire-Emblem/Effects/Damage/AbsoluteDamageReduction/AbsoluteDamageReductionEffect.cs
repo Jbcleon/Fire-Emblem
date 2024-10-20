@@ -1,13 +1,16 @@
-namespace Fire_Emblem.Effects.Damage;
+namespace Fire_Emblem.Effects.Damage.AbsoluteDamageReduction;
 
 public class AbsoluteDamageReductionEffect : Effect
 {
-    public AbsoluteDamageReductionEffect(Unit unitToApply) : base(unitToApply)
+
+    private readonly int _value;
+    public AbsoluteDamageReductionEffect(Unit unitToApply, int value) : base(unitToApply)
     {
+        _value = value;
     }
 
     public override void Apply()
     {
-        throw new NotImplementedException();
+        EffectInfoManager.AddAbsoluteDamageReduction(_value);
     }
 }

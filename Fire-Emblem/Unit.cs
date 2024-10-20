@@ -10,6 +10,7 @@ public class Unit
     public Stats CombatStats;
     public readonly UnitAttributes UnitInfo;
     public EffectLogs EffectLogs;
+    public bool WeaponAdvantage;
     public readonly int TeamId;
     public readonly Skills SkillsNames;
     public bool IsStarterUnit;
