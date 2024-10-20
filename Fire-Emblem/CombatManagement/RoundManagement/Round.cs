@@ -37,6 +37,7 @@ public class Round
     {
         _skillApplier.ApplyPrimaryEffects();
         _roundEffectManager.ApplyEffects();
+        _skillApplier.ApplyDamageEffects();
         _roundEffectManager.DisplayEffects();
     }
     private void SetLastRivals()

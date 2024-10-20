@@ -18,6 +18,11 @@ public class SkillApplier
         GenerateNeutralizeEffectLogsForAllUnits();
     }
 
+    public void ApplyDamageEffects()
+    {
+
+    }
+
     private void ApplySkillsToAllUnits()
     {
         foreach (Unit unit in _units)
