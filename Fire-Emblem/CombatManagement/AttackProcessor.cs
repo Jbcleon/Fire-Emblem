@@ -19,10 +19,17 @@ public  class AttackProcessor
         DamageCalculator damageCalculator = new DamageCalculator(attackingUnit, defensiveUnit);
         int damage = damageCalculator.GetDamageOfUnit();
         int finalDamage = _effectProcessor.GetAdjustedDamageByEffects(attackingUnit, defensiveUnit, damage);
+        finalDamage = GetValidDamage(finalDamage);
         RoundInfoView.ShowAttackDamage(finalDamage, attackingUnit, defensiveUnit);
 
         UnitCombatStatsManager.HandleDamage(defensiveUnit, finalDamage);
 
         _effectProcessor.Revert();
+    }
+
+
+    private int  GetValidDamage(int damage)
+    {
+        return damage < 0 ? 0 : damage;
     }
 }
