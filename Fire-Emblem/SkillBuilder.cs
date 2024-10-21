@@ -609,7 +609,8 @@ public class SkillBuilder
             effects = new EffectCollection();
             effects.AddEffect(new PercentStatDifferenceEffect(_unit, StatType.Spd));
             ICondition spdAdvantageCondition = new StatAdvantageCondition(_unit, _unit.ActualRival, StatType.Spd);
-            damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(spdAdvantageCondition, effects));
+            ICondition andCondition = new AndCondition(new List<ICondition> { hpCondition, spdAdvantageCondition });
+            damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, effects));
         }
         else if (skillName == "Blue Skies")
         {
