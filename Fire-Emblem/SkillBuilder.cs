@@ -902,10 +902,10 @@ public class SkillBuilder
         }
         else if (skillName == "Extra Chivalry")
         {
-            const int atkSpdDefPenalty = 5;
+            const int change = 5;
             const int hpPercent = 50;
 
-            effects.AddEffect(new PenaltyEffect(_unit.ActualRival, atkSpdDefPenalty,
+            effects.AddEffect(new PenaltyEffect(_unit.ActualRival, change,
                 new List<StatType> { StatType.Atk, StatType.Spd, StatType.Def }));
 
             ICondition hpCondition = new HpAbovePercentCondition(_unit.ActualRival, hpPercent);
