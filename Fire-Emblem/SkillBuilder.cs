@@ -924,10 +924,6 @@ public class SkillBuilder
         {
 
         }
-        else if (skillName == "")
-        {
-
-        }
         else
         {
             throw new InvalidSkillNameException();
