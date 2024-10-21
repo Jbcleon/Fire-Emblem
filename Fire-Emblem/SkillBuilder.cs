@@ -812,9 +812,17 @@ public class SkillBuilder
             effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction, AttackType.FollowUp));
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
         }
-        else if (skillName == "")
+        else if (skillName == "Poetic Justice")
         {
+            const int spdPenalty = 4;
+            const double extraDamagePercent = 0.15;
 
+            effects.AddEffect(new PenaltyEffect(_unit.ActualRival, spdPenalty, new List<StatType> { StatType.Spd }));
+            primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), effects));
+
+            effects = new EffectCollection();
+            effects.AddEffect(new PercentOfRivalStatDamageEffect(_unit, StatType.Atk, extraDamagePercent));
+            damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), effects));
         }
         else if (skillName == "")
         {
