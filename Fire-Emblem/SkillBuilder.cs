@@ -597,6 +597,82 @@ public class SkillBuilder
             ICondition spdAdvantageCondition = new StatAdvantageCondition(_unit, _unit.ActualRival, StatType.Spd);
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(spdAdvantageCondition, effects));
         }
+        else if (skillName == "Moon-Twin Wing")
+        {
+            const int atkSpdPenalty = 5;
+            const int percentHp = 25;
+
+            effects.AddEffect(new PenaltyEffect(_unit.ActualRival, atkSpdPenalty, new List<StatType> { StatType.Atk, StatType.Spd }));
+            ICondition hpCondition = new HpAbovePercentCondition(_unit, percentHp);
+            primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(hpCondition, effects));
+
+            effects = new EffectCollection();
+            effects.AddEffect(new PercentStatDifferenceEffect(_unit, StatType.Spd));
+            ICondition spdAdvantageCondition = new StatAdvantageCondition(_unit, _unit.ActualRival, StatType.Spd);
+            damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(spdAdvantageCondition, effects));
+        }
+
+
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
         else
         {
             throw new InvalidSkillNameException();
