@@ -23,6 +23,9 @@ public class RoundInitializer
     {
         InitializeEffectLogs();
         InitializeAppliedEffectInfo();
+        InitializeWeaponAdvantage();
+        IncreaseCombatCount();
+        SetFirstCombatBoolsForUnits();
         AssignRivals();
         SetStartingUnit();
         RoundInfoView.ShowStartOfRound(_roundNumber, _startingUnit);
@@ -40,10 +43,26 @@ public class RoundInitializer
         _counteringUnit.AppliedEffectInfo = new AppliedEffectInfo();
     }
 
-    public void InitializeWeaponAdvantage()
+    private void InitializeWeaponAdvantage()
     {
         _startingUnit.WeaponAdvantage = false;
         _counteringUnit.WeaponAdvantage = false;
+    }
+
+    private void IncreaseCombatCount()
+    {
+        _startingUnit.CombatAsStartingCount += 1;
+        _counteringUnit.CombatAsCounteringCount += 1;
+    }
+
+    private void SetFirstCombatBoolsForUnits()
+    {
+        _startingUnit.FirstCombatStarting = _startingUnit.CombatAsStartingCount == 1;
+
+        _startingUnit.FirstCombatCountering = false;
+
+        _counteringUnit.FirstCombatCountering = _counteringUnit.CombatAsCounteringCount == 1;
+        _counteringUnit.FirstCombatStarting = false;
     }
 
     private void AssignRivals()

@@ -34,17 +34,17 @@ public class SkillBuilder
         }
         else if (skillName == "Fair Fight")
         {
-            int change = 6;
-            effects.AddEffect(new BonusEffect(_unit, change, new List<StatType> { StatType.Atk }));
-            effects.AddEffect(new BonusEffect(_unit.ActualRival, change, new List<StatType> { StatType.Atk }));
+            int atkBonus = 6;
+            effects.AddEffect(new BonusEffect(_unit, atkBonus, new List<StatType> { StatType.Atk }));
+            effects.AddEffect(new BonusEffect(_unit.ActualRival, atkBonus, new List<StatType> { StatType.Atk }));
             ICondition condition = new UnitStartCombatCondition(_unit);
             primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, effects));
         }
         else if (skillName == "Will to Win")
         {
-            const int change = 8;
+            const int bonus = 8;
             const int percent = 50;
-            effects.AddEffect(new BonusEffect(_unit, change, new List<StatType> { StatType.Atk }));
+            effects.AddEffect(new BonusEffect(_unit, bonus, new List<StatType> { StatType.Atk }));
             ICondition condition = new HpBelowPercentCondition(_unit, percent);
             primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, effects));
         }
@@ -916,14 +916,29 @@ public class SkillBuilder
             effects.AddEffect(new HpPercentDamageReductionEffect(_unit));
             primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), effects));
         }
-        else if (skillName == "")
+        else if (skillName == "Guard Bearing")
         {
+            const int penalty = 4;
+            effects.AddEffect(new PenaltyEffect(_unit.ActualRival, penalty, new List<StatType> { StatType.Spd , StatType.Def}));
+            primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), effects));
 
+            effects = new EffectCollection();
+            effects.AddEffect(new SpecificPercentReductionAllAttacks(_unit, 0.6));
+            ICondition firstCombatCondition = new FirstCombatCondition(_unit);
+
+
+            damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(firstCombatCondition, effects));
+
+            effects = new EffectCollection();
+            effects.AddEffect(new SpecificPercentReductionAllAttacks(_unit, 0.3));
+            ICondition notCondition = new NegationCondition(firstCombatCondition);
+            damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(notCondition, effects));
         }
         else if (skillName == "")
         {
 
         }
+
         else
         {
             throw new InvalidSkillNameException();

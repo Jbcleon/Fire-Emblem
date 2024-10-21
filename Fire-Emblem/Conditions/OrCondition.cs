@@ -4,7 +4,7 @@ namespace Fire_Emblem.Conditions
     {
         private readonly List<ICondition> _conditions;
 
-        public OrCondition(IEnumerable<ICondition> conditions)
+        public OrCondition(List<ICondition> conditions)
         {
             _conditions = conditions.ToList();
         }

@@ -11,6 +11,12 @@ public class Unit
     public readonly UnitAttributes UnitInfo;
     public EffectLogs EffectLogs;
     public bool WeaponAdvantage;
+    public int CombatAsStartingCount = 0;
+    public int CombatAsCounteringCount = 0;
+
+    public bool FirstCombatCountering = false;
+    public bool FirstCombatStarting = false;
+
     public readonly int TeamId;
     public readonly Skills SkillsNames;
     public bool IsStarterUnit;
