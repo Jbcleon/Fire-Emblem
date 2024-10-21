@@ -549,6 +549,14 @@ public class SkillBuilder
             ICondition damageCondition = new UnitWeaponCondition(_unit.ActualRival, weaponType);
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(damageCondition, effects));
         }
+        else if (skillName == "Arms Shield")
+        {
+            const int value = 7;
+            effects.AddEffect(new AbsoluteDamageReductionEffect(_unit, value));
+            ICondition condition = new AdvantageCondition(_unit);
+            damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, effects));
+        }
+
         else if (skillName == "Sympathetic")
         {
             const int value = 5;
@@ -565,6 +573,14 @@ public class SkillBuilder
             effects.AddEffect(new HalfLostHpDamageEffect(_unit));
             ICondition damageCondition = new UnitStartCombatCondition(_unit.ActualRival);
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(damageCondition, effects));
+        }
+        else if (skillName == "Lunar Brace")
+        {
+            effects.AddEffect(new LunarBraceEffect(_unit));
+            ICondition unitStart = new UnitStartCombatCondition(_unit);
+            ICondition physicalWeapon = new PhysicalWeaponCondition(_unit);
+            ICondition andCondition = new AndCondition(new List<ICondition> { unitStart, physicalWeapon });
+            damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, effects));
         }
         else if (skillName == "Bravery")
         {
