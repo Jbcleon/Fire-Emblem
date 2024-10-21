@@ -611,16 +611,31 @@ public class SkillBuilder
             ICondition spdAdvantageCondition = new StatAdvantageCondition(_unit, _unit.ActualRival, StatType.Spd);
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(spdAdvantageCondition, effects));
         }
-
-
-        else if (skillName == "")
+        else if (skillName == "Blue Skies")
         {
-
+            const int extraDamage = 5;
+            const int damageReduction = 5;
+            effects.AddEffect(new AbsoluteDamageReductionEffect(_unit, damageReduction));
+            effects.AddEffect(new SpecificExtraDamageEffect(_unit, extraDamage));
+            damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), effects));
         }
-        else if (skillName == "")
+        else if (skillName == "Aegis Shield")
         {
+            const int defBonus = 6;
+            const int resBonus = 3;
 
+            effects.AddEffect(new BonusEffect(_unit, defBonus, new List<StatType> { StatType.Def }));
+            effects.AddEffect(new BonusEffect(_unit, resBonus, new List<StatType> { StatType.Res }));
+
+            primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), effects));
+
+            const double firstAttackDamageReduction = 0.5;
+            EffectCollection damageEffects = new EffectCollection();
+            damageEffects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, firstAttackDamageReduction, AttackType.FirstAttack));
+
+            damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), damageEffects));
         }
+
         else if (skillName == "")
         {
 
