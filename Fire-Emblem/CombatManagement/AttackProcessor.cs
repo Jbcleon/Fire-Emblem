@@ -6,7 +6,7 @@ namespace Fire_Emblem.CombatManagement;
 
 public  class AttackProcessor
 {
-    private IEffectProcessor _effectProcessor;
+    private readonly IEffectProcessor _effectProcessor;
 
     public AttackProcessor(IEffectProcessor effectProcessor)
     {

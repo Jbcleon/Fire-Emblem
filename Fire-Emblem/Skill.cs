@@ -1,7 +1,3 @@
-using Fire_Emblem.Conditions;
-using Fire_Emblem.Effects;
-using Fire_Emblem.Views;
-
 namespace Fire_Emblem;
 
 public class Skill
