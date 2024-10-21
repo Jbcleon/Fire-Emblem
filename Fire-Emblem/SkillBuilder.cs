@@ -630,55 +630,187 @@ public class SkillBuilder
             primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), effects));
 
             const double firstAttackDamageReduction = 0.5;
-            EffectCollection damageEffects = new EffectCollection();
-            damageEffects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, firstAttackDamageReduction, AttackType.FirstAttack));
+            effects = new EffectCollection();
+            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, firstAttackDamageReduction, AttackType.FirstAttack));
 
-            damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), damageEffects));
+            damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), effects));
+        }
+        else if (skillName == "Remote Sparrow")
+        {
+            const int atkSpdBonus = 7;
+            const double firstAttackDamageReduction = 0.3;
+
+            effects.AddEffect(new BonusEffect(_unit, atkSpdBonus, new List<StatType> { StatType.Atk, StatType.Spd }));
+            ICondition condition = new UnitStartCombatCondition(_unit);
+            primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, effects));
+
+
+            effects = new EffectCollection();
+            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, firstAttackDamageReduction, AttackType.FirstAttack));
+            damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, effects));
+        }
+        else if (skillName == "Remote Mirror")
+        {
+            const int atkBonus = 7;
+            const int resBonus = 10;
+            const double firstAttackDamageReduction = 0.3;
+
+            effects.AddEffect(new BonusEffect(_unit, atkBonus, new List<StatType> { StatType.Atk }));
+            effects.AddEffect(new BonusEffect(_unit, resBonus, new List<StatType> { StatType.Res }));
+            ICondition condition = new UnitStartCombatCondition(_unit);
+            primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, effects));
+
+            effects = new EffectCollection();
+            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, firstAttackDamageReduction, AttackType.FirstAttack));
+            damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, effects));
+        }
+        else if (skillName == "Remote Sturdy")
+        {
+            const int atkBonus = 7;
+            const int defBonus = 10;
+            const double firstAttackDamageReduction = 0.3;
+
+            effects.AddEffect(new BonusEffect(_unit, atkBonus, new List<StatType> { StatType.Atk }));
+            effects.AddEffect(new BonusEffect(_unit, defBonus, new List<StatType> { StatType.Def }));
+            ICondition condition = new UnitStartCombatCondition(_unit);
+            primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, effects));
+
+
+            effects = new EffectCollection();
+            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, firstAttackDamageReduction, AttackType.FirstAttack));
+            damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, effects));
         }
 
-        else if (skillName == "")
+        else if (skillName == "Fierce Stance")
         {
+            const int aktBonus = 8;
+            const double followUpDamageReduction = 0.1;
 
+            effects.AddEffect(new BonusEffect(_unit, aktBonus, new List<StatType> { StatType.Atk }));
+            ICondition rivalStart = new UnitStartCombatCondition(_unit.ActualRival);
+            primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
+
+            effects = new EffectCollection();
+            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction, AttackType.FollowUp));
+            damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
         }
-        else if (skillName == "")
+        else if (skillName == "Darting Stance")
         {
+            const int spdBonus = 8;
+            const double followUpDamageReduction = 0.1;
 
+            effects.AddEffect(new BonusEffect(_unit, spdBonus, new List<StatType> { StatType.Spd }));
+            ICondition rivalStart = new UnitStartCombatCondition(_unit.ActualRival);
+            primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
+
+            effects = new EffectCollection();
+            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction, AttackType.FollowUp));
+            damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
         }
-        else if (skillName == "")
+        else if (skillName == "Steady Stance")
         {
+            const int defBonus = 8;
+            const double followUpDamageReduction = 0.1;
 
+            effects.AddEffect(new BonusEffect(_unit, defBonus, new List<StatType> { StatType.Def }));
+            ICondition rivalStart = new UnitStartCombatCondition(_unit.ActualRival);
+            primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
+
+            effects = new EffectCollection();
+            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction, AttackType.FollowUp));
+            damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
         }
-        else if (skillName == "")
+        else if (skillName == "Warding Stance")
         {
+            const int resBonus = 8;
+            const double followUpDamageReduction = 0.1;
 
+            effects.AddEffect(new BonusEffect(_unit, resBonus, new List<StatType> { StatType.Res }));
+            ICondition rivalStart = new UnitStartCombatCondition(_unit.ActualRival);
+            primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
+
+            effects = new EffectCollection();
+            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction, AttackType.FollowUp));
+            damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
         }
-        else if (skillName == "")
+        else if (skillName == "Kestrel Stance")
         {
+            const int atkSpdBonus = 6;
+            const double followUpDamageReduction = 0.1;
 
+            effects.AddEffect(new BonusEffect(_unit, atkSpdBonus, new List<StatType> { StatType.Atk, StatType.Spd }));
+            ICondition rivalStart = new UnitStartCombatCondition(_unit.ActualRival);
+            primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
+
+            effects = new EffectCollection();
+            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction, AttackType.FollowUp));
+            damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
         }
-        else if (skillName == "")
+        else if (skillName == "Sturdy Stance")
         {
+            const int atkDefBonus = 6;
+            const double followUpDamageReduction = 0.1;
 
+            effects.AddEffect(new BonusEffect(_unit, atkDefBonus, new List<StatType> { StatType.Atk, StatType.Def }));
+            ICondition rivalStart = new UnitStartCombatCondition(_unit.ActualRival);
+            primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
+
+            effects = new EffectCollection();
+            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction, AttackType.FollowUp));
+            damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
         }
-        else if (skillName == "")
+        else if (skillName == "Mirror Stance")
         {
+            const int atkResBonus = 6;
+            const double followUpDamageReduction = 0.1;
 
+            effects.AddEffect(new BonusEffect(_unit, atkResBonus, new List<StatType> { StatType.Atk, StatType.Res }));
+            ICondition rivalStart = new UnitStartCombatCondition(_unit.ActualRival);
+            primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
+
+            effects = new EffectCollection();
+            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction, AttackType.FollowUp));
+            damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
         }
-        else if (skillName == "")
+        else if (skillName == "Steady Posture")
         {
+            const int spdDefBonus = 6;
+            const double followUpDamageReduction = 0.1;
 
+            effects.AddEffect(new BonusEffect(_unit, spdDefBonus, new List<StatType> { StatType.Spd, StatType.Def }));
+
+            ICondition rivalStart = new UnitStartCombatCondition(_unit.ActualRival);
+            primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
+
+            effects = new EffectCollection();
+            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction, AttackType.FollowUp));
+            damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
         }
-        else if (skillName == "")
+        else if (skillName == "Swift Stance")
         {
+            const int spdResBonus = 6;
+            const double followUpDamageReduction = 0.1;
 
+            effects.AddEffect(new BonusEffect(_unit, spdResBonus, new List<StatType> { StatType.Spd, StatType.Res }));
+            ICondition rivalStart = new UnitStartCombatCondition(_unit.ActualRival);
+            primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
+
+            effects = new EffectCollection();
+            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction, AttackType.FollowUp));
+            damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
         }
-        else if (skillName == "")
+        else if (skillName == "Bracing Stance")
         {
+            const int defResBonus = 6;
+            const double followUpDamageReduction = 0.1;
 
-        }
-        else if (skillName == "")
-        {
+            effects.AddEffect(new BonusEffect(_unit, defResBonus, new List<StatType> { StatType.Def, StatType.Res }));
+            ICondition rivalStart = new UnitStartCombatCondition(_unit.ActualRival);
+            primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
 
+            effects = new EffectCollection();
+            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction, AttackType.FollowUp));
+            damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
         }
         else if (skillName == "")
         {
