@@ -845,10 +845,19 @@ public class SkillBuilder
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), effects));
         }
 
-        else if (skillName == "")
+        else if (skillName == "Chivalry")
         {
+            const int extraDamage = 2;
+            const int damageReduction = 2;
+            ICondition unitStart = new UnitStartCombatCondition(_unit);
+            ICondition rivalHpCondition = new HpFullCondition(_unit.ActualRival);
+            ICondition andCondition = new AndCondition(new List<ICondition> { unitStart, rivalHpCondition });
 
+            effects.AddEffect(new SpecificExtraDamageEffect(_unit, extraDamage));
+            effects.AddEffect(new AbsoluteDamageReductionEffect(_unit, damageReduction));
+            damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, effects));
         }
+
         else if (skillName == "")
         {
 
