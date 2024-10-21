@@ -825,6 +825,50 @@ public class SkillBuilder
             effects.AddEffect(new PercentOfRivalStatDamageEffect(_unit, StatType.Atk, extraDamagePercent));
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), effects));
         }
+        else if (skillName == "Laguz Friend")
+        {
+            const double percentReduction = 0.5;
+            const double statPenaltyPercentage = 0.5;
+
+
+            effects.AddEffect(new NeutralizeBonusEffect(_unit, new List<StatType> { StatType.Def, StatType.Res }));
+            primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), effects));
+
+
+            effects = new EffectCollection();
+            effects.AddEffect(new StatReductionEffect(_unit, statPenaltyPercentage, new List<StatType> { StatType.Def, StatType.Res }));
+            primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), effects));
+
+
+            effects = new EffectCollection();
+            effects.AddEffect(new SpecificPercentReductionAllAttacks(_unit, percentReduction));
+            damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), effects));
+        }
+
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
         else if (skillName == "")
         {
 
