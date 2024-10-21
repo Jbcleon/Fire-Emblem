@@ -4,19 +4,21 @@ namespace Fire_Emblem.Conditions;
 
 public class StatAdvantageCondition : ICondition
 {
-
     private readonly Unit _unit;
     private readonly Unit _rival;
-    private readonly StatType _statType;
+    private readonly StatType _unitStatType;
+    private readonly StatType _rivalStatType;
 
-    public StatAdvantageCondition(Unit unit, Unit rival, StatType statType)
+    public StatAdvantageCondition(Unit unit, Unit rival, StatType unitStatType, StatType rivalStatType)
     {
         _unit = unit;
         _rival = rival;
-        _statType = statType;
+        _unitStatType = unitStatType;
+        _rivalStatType = rivalStatType;
     }
+
     public bool Evaluate()
     {
-        return _unit.CombatStats.GetValue(_statType) > _rival.CombatStats.GetValue(_statType);
+        return _unit.CombatStats.GetValue(_unitStatType) > _rival.CombatStats.GetValue(_rivalStatType);
     }
 }

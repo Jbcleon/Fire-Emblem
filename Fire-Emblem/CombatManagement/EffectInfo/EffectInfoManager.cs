@@ -55,7 +55,7 @@ public class EffectInfoManager
         _damageManager.AddExtraDamage(extraDamage);
     }
 
-    public void AddAttackExtraEffect(int extraDamage, AttackType attackType)
+    public void AddAttackExtraDamage(int extraDamage, AttackType attackType)
     {
         _damageManager.AddAttackExtraDamage(extraDamage, attackType);
     }

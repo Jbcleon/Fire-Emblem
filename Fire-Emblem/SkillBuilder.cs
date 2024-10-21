@@ -1,6 +1,7 @@
 using Fire_Emblem.Conditions;
 using Fire_Emblem.Effects;
 using Fire_Emblem.Effects.Alters;
+using Fire_Emblem.Effects.Damage;
 using Fire_Emblem.Effects.Damage.AbsoluteDamageReduction;
 using Fire_Emblem.Effects.Damage.ExtraDamage;
 using Fire_Emblem.Effects.Damage.PercentDamageReduction;
@@ -511,13 +512,13 @@ public class SkillBuilder
         else if (skillName == "Dragon Wall")
         {
             effects.AddEffect(new PercentStatDifferenceEffect(_unit, StatType.Res));
-            ICondition damageCondition = new StatAdvantageCondition(_unit, _unit.ActualRival, StatType.Res);
+            ICondition damageCondition = new StatAdvantageCondition(_unit, _unit.ActualRival, StatType.Res, StatType.Res);
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(damageCondition, effects));
         }
         else if (skillName == "Dodge")
         {
             effects.AddEffect(new PercentStatDifferenceEffect(_unit, StatType.Spd));
-            ICondition damageCondition = new StatAdvantageCondition(_unit, _unit.ActualRival, StatType.Spd);
+            ICondition damageCondition = new StatAdvantageCondition(_unit, _unit.ActualRival, StatType.Spd, StatType.Spd);
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(damageCondition, effects));
         }
         else if (skillName == "Golden Lotus")
@@ -594,7 +595,7 @@ public class SkillBuilder
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), effects));
             effects = new EffectCollection();
             effects.AddEffect(new PercentStatDifferenceEffect(_unit, StatType.Spd));
-            ICondition spdAdvantageCondition = new StatAdvantageCondition(_unit, _unit.ActualRival, StatType.Spd);
+            ICondition spdAdvantageCondition = new StatAdvantageCondition(_unit, _unit.ActualRival, StatType.Spd, StatType.Spd);
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(spdAdvantageCondition, effects));
         }
         else if (skillName == "Moon-Twin Wing")
@@ -608,7 +609,7 @@ public class SkillBuilder
 
             effects = new EffectCollection();
             effects.AddEffect(new PercentStatDifferenceEffect(_unit, StatType.Spd));
-            ICondition spdAdvantageCondition = new StatAdvantageCondition(_unit, _unit.ActualRival, StatType.Spd);
+            ICondition spdAdvantageCondition = new StatAdvantageCondition(_unit, _unit.ActualRival, StatType.Spd, StatType.Spd);
             ICondition andCondition = new AndCondition(new List<ICondition> { hpCondition, spdAdvantageCondition });
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, effects));
         }
@@ -858,10 +859,23 @@ public class SkillBuilder
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, effects));
         }
 
-        else if (skillName == "")
+        else if (skillName == "Dragon's Wrath")
         {
+            const double firstAttackDamageReduction = 0.25;
+            const double extraDamagePercentage = 0.25;
 
+
+            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, firstAttackDamageReduction, AttackType.FirstAttack));
+            damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), effects));
+
+            effects = new EffectCollection();
+
+            ICondition atkGreaterThanResCondition = new StatAdvantageCondition(_unit, _unit.ActualRival, StatType.Atk, StatType.Res);
+
+            effects.AddEffect(new DragonsWrathEffect(_unit, StatType.Atk, StatType.Res, extraDamagePercentage));
+            damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(atkGreaterThanResCondition, effects));
         }
+
         else if (skillName == "")
         {
 
