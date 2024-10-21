@@ -1,5 +1,4 @@
 using Fire_Emblem.CombatManagement.Processors;
-using Fire_Emblem.Enums;
 using Fire_Emblem.Views;
 
 namespace Fire_Emblem.CombatManagement;
@@ -19,10 +18,10 @@ public  class AttackProcessor
         _effectProcessor.Apply();
         DamageCalculator damageCalculator = new DamageCalculator(attackingUnit, defensiveUnit);
         int damage = damageCalculator.GetDamageOfUnit();
-        int newDamage = damage + attackingUnit.AppliedEffectInfo.ExtraDamageAllAttacks;
-        RoundInfoView.ShowAttackDamage(newDamage, attackingUnit, defensiveUnit);
+        int finalDamage = _effectProcessor.GetAdjustedDamageByEffects(attackingUnit, defensiveUnit, damage);
+        RoundInfoView.ShowAttackDamage(finalDamage, attackingUnit, defensiveUnit);
 
-        UnitCombatStatsManager.HandleDamage(defensiveUnit, damage);
+        UnitCombatStatsManager.HandleDamage(defensiveUnit, finalDamage);
 
         _effectProcessor.Revert();
     }

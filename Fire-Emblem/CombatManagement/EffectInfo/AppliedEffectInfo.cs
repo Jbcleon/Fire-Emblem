@@ -20,9 +20,9 @@ public class AppliedEffectInfo
     public int ExtraDamageFirstAttack = 0;
     public int ExtraDamageFollowUp = 0;
 
-    public double PercentDamageReductionAllAttacks = 1;
-    public double PercentDamageReductionFirstAttack = 1;
-    public double PercentDamageReductionFollowUp = 1;
+    public double PercentDamageReductionAllAttacks = 0;
+    public double PercentDamageReductionFirstAttack = 0;
+    public double PercentDamageReductionFollowUp = 0;
 
 
     public int AbsoluteDamageReduction = 0;

@@ -43,8 +43,9 @@ public class DamageInfoManager
 
     private double CalculateNewReduction(double currentReduction, double newReduction)
     {
-        return 1 - ((1 - currentReduction) * (1 - newReduction));
+        return currentReduction + newReduction - (currentReduction * newReduction);
     }
+
 
     public void AddAttackExtraDamage(int extraDamage, AttackType attackType)
     {

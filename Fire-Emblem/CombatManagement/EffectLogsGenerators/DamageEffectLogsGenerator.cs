@@ -22,9 +22,9 @@ public class DamageEffectLogsGenerator : EffectLogsGenerator
 
     private void GeneratePercentDamageReductionLogs()
     {
-        LogIfNotDefault(EffectInfo.PercentDamageReductionAllAttacks, 1, $"{UnitName} reducirá el daño de los ataques del rival en un {EffectInfo.PercentDamageReductionAllAttacks:P0}");
-        LogIfNotDefault(EffectInfo.PercentDamageReductionFirstAttack, 1, $"{UnitName} reducirá el daño del primer ataque del rival en un {EffectInfo.PercentDamageReductionFirstAttack:P0}");
-        LogIfNotDefault(EffectInfo.PercentDamageReductionFollowUp, 1, $"{UnitName} reducirá el daño del Follow-Up del rival en un {EffectInfo.PercentDamageReductionFollowUp:P0}");
+        LogIfNonZero(EffectInfo.PercentDamageReductionAllAttacks, $"{UnitName} reducirá el daño de los ataques del rival en un {EffectInfo.PercentDamageReductionAllAttacks:P0}");
+        LogIfNonZero(EffectInfo.PercentDamageReductionFirstAttack, $"{UnitName} reducirá el daño del primer ataque del rival en un {EffectInfo.PercentDamageReductionFirstAttack:P0}");
+        LogIfNonZero(EffectInfo.PercentDamageReductionFollowUp, $"{UnitName} reducirá el daño del Follow-Up del rival en un {EffectInfo.PercentDamageReductionFollowUp:P0}");
     }
 
     private void GenerateAbsoluteDamageReductionLogs()
@@ -32,17 +32,9 @@ public class DamageEffectLogsGenerator : EffectLogsGenerator
         LogIfNonZero(EffectInfo.AbsoluteDamageReduction, $"{UnitName} recibirá -{EffectInfo.AbsoluteDamageReduction} daño en cada ataque");
     }
 
-    private void LogIfNonZero(int value, string message)
+    private void LogIfNonZero(double value, string message)
     {
         if (value != 0)
-        {
-            Unit.EffectLogs.AddLog(message);
-        }
-    }
-
-    private void LogIfNotDefault(double value, double defaultValue, string message)
-    {
-        if (value != defaultValue)
         {
             Unit.EffectLogs.AddLog(message);
         }

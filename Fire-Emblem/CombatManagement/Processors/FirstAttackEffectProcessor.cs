@@ -9,8 +9,9 @@ public class FirstAttackEffectProcessor : IAttackEffectProcessor
 
     public FirstAttackEffectProcessor(Unit firstUnit, Unit secondUnit)
     {
-        _units = new List<Unit>{firstUnit, secondUnit};
+        _units = new List<Unit> { firstUnit, secondUnit };
     }
+
     public void Apply()
     {
         foreach (Unit unit in _units)
@@ -37,8 +38,16 @@ public class FirstAttackEffectProcessor : IAttackEffectProcessor
         }
     }
 
-    public int GetAdjustedDamageByEffects(int damage)
+    public int GetAdjustedDamageByEffects(Unit attackingUnit, Unit counteringUnit, int damage)
     {
-        throw new NotImplementedException();
+        damage += attackingUnit.AppliedEffectInfo.ExtraDamageAllAttacks;
+        damage += attackingUnit.AppliedEffectInfo.ExtraDamageFirstAttack;
+        double reductionAllAttacks = counteringUnit.AppliedEffectInfo.PercentDamageReductionAllAttacks;
+        double reductionFirstAttack = counteringUnit.AppliedEffectInfo.PercentDamageReductionFirstAttack;
+        double newDamage = damage * (1 - reductionAllAttacks) * (1 - reductionFirstAttack);
+        newDamage = Math.Round(newDamage, 9);
+        int finalDamage = Convert.ToInt32(Math.Floor(newDamage));
+        finalDamage -= counteringUnit.AppliedEffectInfo.AbsoluteDamageReduction;
+        return finalDamage;
     }
 }

@@ -2,5 +2,5 @@ namespace Fire_Emblem.CombatManagement.Processors;
 
 public interface IAttackEffectProcessor : IEffectProcessor
 {
-    int GetAdjustedDamageByEffects(int damage);
+    int GetAdjustedDamageByEffects(Unit attackingUnit, Unit counteringUnit, int damage);
 }
