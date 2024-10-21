@@ -875,10 +875,30 @@ public class SkillBuilder
             effects.AddEffect(new DragonsWrathEffect(_unit, StatType.Atk, StatType.Res, extraDamagePercentage));
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(atkGreaterThanResCondition, effects));
         }
-
-        else if (skillName == "")
+        else if (skillName == "Prescience")
         {
+            const int atkResPenalty = 5;
+            effects.AddEffect(new PenaltyEffect(_unit.ActualRival, atkResPenalty, new List<StatType> { StatType.Atk, StatType.Res }));
 
+            primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), effects));
+
+
+            const double firstAttackReduction = 0.30;
+            effects = new EffectCollection();
+
+
+            ICondition unitStart = new UnitStartCombatCondition(_unit);
+
+            ICondition rivalUsesMagicOrBow = new OrCondition( new List<ICondition>
+            {
+                new UnitWeaponCondition(_unit.ActualRival, WeaponType.Magic),
+                new UnitWeaponCondition(_unit.ActualRival, WeaponType.Bow)
+            });
+
+            ICondition combinedCondition = new OrCondition(new List<ICondition>{unitStart, rivalUsesMagicOrBow});
+
+            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, firstAttackReduction, AttackType.FirstAttack));
+            damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(combinedCondition, effects));
         }
         else if (skillName == "")
         {
