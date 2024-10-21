@@ -2,7 +2,7 @@ using Fire_Emblem.CombatManagement.EffectLogsGenerators;
 
 namespace Fire_Emblem.CombatManagement.SkillAppliers;
 
-public class DamageEffectApplier : SkillAppliers.SkillApplier
+public class DamageEffectApplier : SkillApplier
 {
     public DamageEffectApplier(Unit firstUnit, Unit secondUnit) : base(firstUnit, secondUnit)
     {
