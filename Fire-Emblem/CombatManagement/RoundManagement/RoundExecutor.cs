@@ -20,7 +20,7 @@ public class RoundExecutor
     public void Execute()
     {
 
-        IEffectProcessor firstAttack = new FirstAttackEffectProcessor(_startingUnit, _counteringUnit);
+        IAttackEffectProcessor firstAttack = new FirstAttackEffectProcessor(_startingUnit, _counteringUnit);
         AttackProcessor attackProcessor = new AttackProcessor(firstAttack);
 
         attackProcessor.ExecuteAttack(_startingUnit, _counteringUnit);

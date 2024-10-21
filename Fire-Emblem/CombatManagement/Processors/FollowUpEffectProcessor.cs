@@ -3,7 +3,7 @@ using Fire_Emblem.Enums;
 
 namespace Fire_Emblem.CombatManagement.Processors;
 
-public class FollowUpEffectProcessor : IEffectProcessor
+public class FollowUpEffectProcessor : IAttackEffectProcessor
 {
     private readonly List<Unit> _units;
 
@@ -36,5 +36,10 @@ public class FollowUpEffectProcessor : IEffectProcessor
                 unit.CombatStats.AddAmountToValue(stat, effectInfo.FollowUpPenalty.GetValue(stat));
             }
         }
+    }
+
+    public int GetAdjustedDamageByEffects(int damage)
+    {
+        throw new NotImplementedException();
     }
 }

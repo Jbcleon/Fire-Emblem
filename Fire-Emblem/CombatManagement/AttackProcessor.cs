@@ -6,9 +6,9 @@ namespace Fire_Emblem.CombatManagement;
 
 public  class AttackProcessor
 {
-    private readonly IEffectProcessor _effectProcessor;
+    private readonly IAttackEffectProcessor _effectProcessor;
 
-    public AttackProcessor(IEffectProcessor effectProcessor)
+    public AttackProcessor(IAttackEffectProcessor effectProcessor)
     {
         _effectProcessor = effectProcessor;
     }
@@ -19,7 +19,8 @@ public  class AttackProcessor
         _effectProcessor.Apply();
         DamageCalculator damageCalculator = new DamageCalculator(attackingUnit, defensiveUnit);
         int damage = damageCalculator.GetDamageOfUnit();
-        RoundInfoView.ShowAttackDamage(damage, attackingUnit, defensiveUnit);
+        int newDamage = damage + attackingUnit.AppliedEffectInfo.ExtraDamageAllAttacks;
+        RoundInfoView.ShowAttackDamage(newDamage, attackingUnit, defensiveUnit);
 
         UnitCombatStatsManager.HandleDamage(defensiveUnit, damage);
 

@@ -3,7 +3,7 @@ using Fire_Emblem.Enums;
 
 namespace Fire_Emblem.CombatManagement.Processors;
 
-public class FirstAttackEffectProcessor : IEffectProcessor
+public class FirstAttackEffectProcessor : IAttackEffectProcessor
 {
     private readonly List<Unit> _units;
 
@@ -35,5 +35,10 @@ public class FirstAttackEffectProcessor : IEffectProcessor
                 unit.CombatStats.AddAmountToValue(stat, effectInfo.FirstAttackPenalty.GetValue(stat));
             }
         }
+    }
+
+    public int GetAdjustedDamageByEffects(int damage)
+    {
+        throw new NotImplementedException();
     }
 }

@@ -19,7 +19,7 @@ public class FollowUpProcessor
 
     public void ExecuteFollowUp()
     {
-        IEffectProcessor followUp = new FollowUpEffectProcessor(_startingUnit, _counteringUnit);
+        IAttackEffectProcessor followUp = new FollowUpEffectProcessor(_startingUnit, _counteringUnit);
         AttackProcessor attackProcessor = new AttackProcessor(followUp);
 
         if (_followUpCondition.CanStartingUnitFollowUp())
