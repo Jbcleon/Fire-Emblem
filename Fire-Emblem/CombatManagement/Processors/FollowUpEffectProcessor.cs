@@ -48,6 +48,12 @@ public class FollowUpEffectProcessor : IAttackEffectProcessor
         newDamage = Math.Round(newDamage, 9);
         int finalDamage = Convert.ToInt32(Math.Floor(newDamage));
         finalDamage -= counteringUnit.AppliedEffectInfo.AbsoluteDamageReduction;
+        finalDamage = GetValidDamage(finalDamage);
         return finalDamage;
+    }
+
+    private int  GetValidDamage(int damage)
+    {
+        return damage < 0 ? 0 : damage;
     }
 }
