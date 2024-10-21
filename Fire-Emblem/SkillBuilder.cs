@@ -900,9 +900,21 @@ public class SkillBuilder
             effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, firstAttackReduction, AttackType.FirstAttack));
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(combinedCondition, effects));
         }
-        else if (skillName == "")
+        else if (skillName == "Extra Chivalry")
         {
+            const int atkSpdDefPenalty = 5;
+            const int hpPercent = 50;
 
+            effects.AddEffect(new PenaltyEffect(_unit.ActualRival, atkSpdDefPenalty,
+                new List<StatType> { StatType.Atk, StatType.Spd, StatType.Def }));
+
+            ICondition hpCondition = new HpAbovePercentCondition(_unit.ActualRival, hpPercent);
+            primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(hpCondition, effects));
+
+
+            effects = new EffectCollection();
+            effects.AddEffect(new HpPercentDamageReductionEffect(_unit));
+            primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), effects));
         }
         else if (skillName == "")
         {
