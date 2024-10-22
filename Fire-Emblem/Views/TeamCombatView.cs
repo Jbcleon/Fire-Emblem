@@ -10,7 +10,7 @@ public static class TeamCombatView
 
     public static void AssignView(View view)
     {
-        TeamCombatView._view = view;
+        _view = view;
     }
 
     public static int GetSelectedUnitForRound(Team team)

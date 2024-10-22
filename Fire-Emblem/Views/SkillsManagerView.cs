@@ -1,6 +1,4 @@
 using Fire_Emblem_View;
-using Fire_Emblem.CombatManagement.EffectInfo;
-using Fire_Emblem.Enums;
 
 namespace Fire_Emblem.Views;
 
@@ -10,7 +8,7 @@ public static class SkillsManagerView
 
     public static void AssignView(View view)
     {
-        SkillsManagerView._view = view;
+        _view = view;
     }
 
 

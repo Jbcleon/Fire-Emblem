@@ -8,7 +8,7 @@ public static class TeamSelectionView
 
     public static void AssignView(View view)
     {
-        TeamSelectionView._view = view;
+        _view = view;
     }
 
     public static int GetSelectedFile(string[] teamsPaths)

@@ -1,4 +1,3 @@
-using Fire_Emblem.Enums;
 using Fire_Emblem.GameData;
 
 namespace Fire_Emblem;

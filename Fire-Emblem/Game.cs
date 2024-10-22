@@ -5,7 +5,6 @@ using Fire_Emblem.TeamManagement;
 using Fire_Emblem.TeamManagement.TeamValidation;
 using Fire_Emblem.Views;
 
-
 namespace Fire_Emblem;
 
 public class Game

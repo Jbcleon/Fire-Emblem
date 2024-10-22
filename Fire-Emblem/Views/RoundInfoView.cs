@@ -9,7 +9,7 @@ public static class RoundInfoView
 
     public static void AssignView(View view)
     {
-        RoundInfoView._view = view;
+        _view = view;
     }
 
     public static void ShowStartOfRound(int numberOfRound, Unit startingUnit)

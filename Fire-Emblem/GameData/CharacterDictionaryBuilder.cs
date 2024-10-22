@@ -1,6 +1,6 @@
-namespace Fire_Emblem.GameData;
-
 using System.Text.Json;
+
+namespace Fire_Emblem.GameData;
 
 public static class CharacterDictionaryBuilder
 {

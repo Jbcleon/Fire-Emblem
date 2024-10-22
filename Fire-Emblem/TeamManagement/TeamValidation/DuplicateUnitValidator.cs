@@ -1,4 +1,3 @@
-using Fire_Emblem.Enums;
 using Fire_Emblem.Exceptions;
 
 namespace Fire_Emblem.TeamManagement.TeamValidation;
