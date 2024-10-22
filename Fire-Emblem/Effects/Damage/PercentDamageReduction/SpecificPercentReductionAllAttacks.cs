@@ -1,4 +1,3 @@
-
 namespace Fire_Emblem.Effects.Damage.PercentDamageReduction;
 
 public class SpecificPercentReductionAllAttacks : Effect

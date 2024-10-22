@@ -75,4 +75,3 @@ public class EffectInfoManager
         _damageManager.AddAbsoluteDamageReduction(absoluteDamage);
     }
 }
-

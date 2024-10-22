@@ -1,4 +1,3 @@
-
 using Fire_Emblem.Enums;
 
 namespace Fire_Emblem.Effects.Damage;

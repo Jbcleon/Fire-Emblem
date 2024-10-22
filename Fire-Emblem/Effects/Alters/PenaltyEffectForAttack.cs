@@ -17,7 +17,7 @@ public class PenaltyEffectForAttack : PenaltyEffect
         foreach (StatType stat in Stats)
         {
             StatModification statModification = new StatModification(stat, Change);
-          EffectInfoManager.AddAttackPenaltyEffect(statModification, _attackType);
+            EffectInfoManager.AddAttackPenaltyEffect(statModification, _attackType);
         }
     }
 }

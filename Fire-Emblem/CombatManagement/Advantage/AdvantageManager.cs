@@ -1,4 +1,3 @@
-
 using Fire_Emblem.Views;
 
 namespace Fire_Emblem.CombatManagement.Advantage;

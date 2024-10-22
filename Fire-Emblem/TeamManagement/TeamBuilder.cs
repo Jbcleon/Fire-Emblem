@@ -1,4 +1,3 @@
-
 namespace Fire_Emblem.TeamManagement;
 
 public static class TeamBuilder

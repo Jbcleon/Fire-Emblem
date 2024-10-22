@@ -1,4 +1,3 @@
-
 namespace Fire_Emblem.TeamManagement.TeamValidation;
 
 public class SkillsValidator: ITeamValidationRule

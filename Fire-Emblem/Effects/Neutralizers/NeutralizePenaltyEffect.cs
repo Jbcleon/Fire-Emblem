@@ -12,7 +12,7 @@ public class NeutralizePenaltyEffect : NeutralizeEffect
     {
         foreach (StatType stat in StatstoNeutralize)
         {
-           EffectInfoManager.SetNeutralizePenalty(stat);
+            EffectInfoManager.SetNeutralizePenalty(stat);
         }
     }
 }
