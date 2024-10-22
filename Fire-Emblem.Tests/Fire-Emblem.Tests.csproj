@@ -22,7 +22,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\Fire-Emblem-View\Fire-Emblem-View.csproj" />
+      <ProjectReference Include="..\Fire-Emblem-Views\Fire-Emblem-Views.csproj" />
       <ProjectReference Include="..\Fire-Emblem\Fire-Emblem.csproj" />
     </ItemGroup>
 

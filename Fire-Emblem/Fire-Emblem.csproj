@@ -9,7 +9,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\Fire-Emblem-View\Fire-Emblem-View.csproj" />
+      <ProjectReference Include="..\Fire-Emblem-Views\Fire-Emblem-Views.csproj" />
     </ItemGroup>
 
 </Project>
