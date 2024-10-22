@@ -10,12 +10,12 @@ public class LunaEffect : PenaltyEffect
 
     public override void Apply()
     {
-        int defPenalty = UnitToApply.BaseStats.GetValue(StatType.Def)/ 2;
-        int resPenalty = UnitToApply.BaseStats.GetValue(StatType.Res)/ 2;
+        int defPenalty = UnitToApply.BaseStats.GetValue(StatType.Def) / 2;
+        int resPenalty = UnitToApply.BaseStats.GetValue(StatType.Res) / 2;
 
 
         StatModification firstStatModification = new StatModification(StatType.Def, defPenalty);
-        EffectInfoManager.AddAttackPenaltyEffect( firstStatModification, AttackType.FirstAttack);
+        EffectInfoManager.AddAttackPenaltyEffect(firstStatModification, AttackType.FirstAttack);
 
 
         StatModification secondStatModification = new StatModification(StatType.Res, resPenalty);

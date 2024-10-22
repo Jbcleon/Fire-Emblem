@@ -15,11 +15,13 @@ public class FollowUpCondition
 
     public bool CanStartingUnitFollowUp()
     {
-        return _startingUnit.CombatStats.GetValue(StatType.Spd) >= _counteringUnit.CombatStats.GetValue(StatType.Spd) + 5;
+        return _startingUnit.CombatStats.GetValue(StatType.Spd) >=
+               _counteringUnit.CombatStats.GetValue(StatType.Spd) + 5;
     }
 
     public bool CanCounteringUnitFollowUp()
     {
-        return _counteringUnit.CombatStats.GetValue(StatType.Spd) >= _startingUnit.CombatStats.GetValue(StatType.Spd) + 5;
+        return _counteringUnit.CombatStats.GetValue(StatType.Spd) >=
+               _startingUnit.CombatStats.GetValue(StatType.Spd) + 5;
     }
 }

@@ -10,7 +10,6 @@ public class HpPercentDamageReductionEffect : Effect
 
     public override void Apply()
     {
-
         int currentHpRival = UnitToApply.ActualRival.CombatStats.GetValue(StatType.HP);
         int maxHpRival = UnitToApply.ActualRival.BaseStats.GetValue(StatType.HP);
 

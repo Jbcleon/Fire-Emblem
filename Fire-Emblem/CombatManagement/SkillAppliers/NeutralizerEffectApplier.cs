@@ -16,6 +16,7 @@ public class NeutralizerEffectApplier : SkillApplier
             NeutralizerEffectProcessor neutralizerEffectProcessor = new NeutralizerEffectProcessor(unit);
             neutralizerEffectProcessor.ProcessNeutralizedEffects();
         }
+
         GenerateLogs();
     }
 

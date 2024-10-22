@@ -12,7 +12,8 @@ public class Round
     private readonly RoundInitializer _roundInitializer;
     private readonly Unit _startingUnit;
 
-    public Round(Unit startingUnit, Unit counteringUnit, Appliers primaryEffectsAppliers, Appliers damageEffectsAppliers, RoundInitializer roundInitializer,
+    public Round(Unit startingUnit, Unit counteringUnit, Appliers primaryEffectsAppliers,
+        Appliers damageEffectsAppliers, RoundInitializer roundInitializer,
         RoundExecutor roundExecutor, RoundEffectManager roundEffectManager)
     {
         _startingUnit = startingUnit;
@@ -34,7 +35,7 @@ public class Round
         ShowRemainingHp();
     }
 
-    private void  HandleEffects()
+    private void HandleEffects()
     {
         _primaryEffects.Apply();
         _roundEffectManager.ApplyEffects();

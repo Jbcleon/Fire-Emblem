@@ -51,6 +51,7 @@ public class TeamsCompositionBuilder
                 skills.AddSkill(skillName);
             }
         }
+
         return skills;
     }
 }

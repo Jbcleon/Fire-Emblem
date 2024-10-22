@@ -23,6 +23,7 @@ public class TeamUnitSkillRoster
             Unit unit = UnitBuilder.CreateUnit(unitInfo, skills, teamId);
             units.AddUnit(unit);
         }
+
         return units;
     }
 }

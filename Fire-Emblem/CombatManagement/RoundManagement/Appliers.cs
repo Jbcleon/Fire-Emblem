@@ -11,7 +11,7 @@ public class Appliers
         _appliers.Add(applier);
     }
 
-    public void  Apply()
+    public void Apply()
     {
         foreach (SkillApplier applier in _appliers)
         {

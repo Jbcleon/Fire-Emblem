@@ -14,7 +14,6 @@ public class NeutralizerEffectProcessor
         _unit = unit;
         _effectInfo = _unit.AppliedEffectInfo;
         _unitName = unit.UnitInfo.GetAttribute(UnitStringAtribute.Name);
-
     }
 
     public void ProcessNeutralizedEffects()
@@ -30,7 +29,8 @@ public class NeutralizerEffectProcessor
             if (_effectInfo.NeutralizedBonus.GetValue(stat))
             {
                 NeutralizeStatBonus(stat);
-                _effectInfo.NeutralizedBonusEffectsMessages.AddMessage($"Los bonus de {stat} de {_unitName} fueron neutralizados");
+                _effectInfo.NeutralizedBonusEffectsMessages.AddMessage(
+                    $"Los bonus de {stat} de {_unitName} fueron neutralizados");
             }
         }
     }
@@ -42,7 +42,8 @@ public class NeutralizerEffectProcessor
             if (_effectInfo.NeutralizedPenalty.GetValue(stat))
             {
                 NeutralizeStatPenalty(stat);
-                _effectInfo.NeutralizedPenaltyEffectsMessages.AddMessage($"Los penalty de {stat} de {_unitName} fueron neutralizados");
+                _effectInfo.NeutralizedPenaltyEffectsMessages.AddMessage(
+                    $"Los penalty de {stat} de {_unitName} fueron neutralizados");
             }
         }
     }

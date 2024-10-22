@@ -4,7 +4,7 @@ public class EffectLogs
 {
     private readonly List<string> _effectLogs = new List<string>();
 
-    public void  AddLog(string log)
+    public void AddLog(string log)
     {
         _effectLogs.Add(log);
     }

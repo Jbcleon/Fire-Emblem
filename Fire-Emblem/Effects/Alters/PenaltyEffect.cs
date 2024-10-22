@@ -10,7 +10,6 @@ public class PenaltyEffect : AlterEffect
 
     public override void Apply()
     {
-
         foreach (StatType stat in Stats)
         {
             StatModification statModification = new StatModification(stat, Change);

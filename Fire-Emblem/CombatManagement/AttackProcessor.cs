@@ -3,7 +3,7 @@ using Fire_Emblem.Views;
 
 namespace Fire_Emblem.CombatManagement;
 
-public  class AttackProcessor
+public class AttackProcessor
 {
     private readonly IAttackEffectProcessor _effectProcessor;
 
@@ -13,7 +13,7 @@ public  class AttackProcessor
     }
 
 
-    public  void ExecuteAttack(Unit attackingUnit, Unit defensiveUnit)
+    public void ExecuteAttack(Unit attackingUnit, Unit defensiveUnit)
     {
         _effectProcessor.Apply();
         DamageCalculator damageCalculator = new DamageCalculator(attackingUnit, defensiveUnit);
@@ -28,7 +28,7 @@ public  class AttackProcessor
     }
 
 
-    private int  GetValidDamage(int damage)
+    private int GetValidDamage(int damage)
     {
         return damage < 0 ? 0 : damage;
     }

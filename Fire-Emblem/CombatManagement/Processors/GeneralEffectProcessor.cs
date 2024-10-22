@@ -9,7 +9,7 @@ public class GeneralEffectProcessor : IEffectProcessor
 
     public GeneralEffectProcessor(Unit firstUnit, Unit secondUnit)
     {
-        _units = new List<Unit>{firstUnit, secondUnit};
+        _units = new List<Unit> { firstUnit, secondUnit };
     }
 
 

@@ -34,6 +34,7 @@ public class Game
             TeamSelectionView.ShowMessage(error.Message);
             return;
         }
+
         const int indexFirstTeam = 0;
         const int indexSecondTeam = 1;
 
@@ -41,6 +42,5 @@ public class Game
         Team secondTeam = teams.GetTeamByIndex(indexSecondTeam);
 
         _combatController.StartCombat(firstTeam, secondTeam);
-
     }
 }

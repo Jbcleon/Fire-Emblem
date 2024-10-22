@@ -23,7 +23,7 @@ public class StatModification
         _value = newValue;
     }
 
-    public int  GetValue()
+    public int GetValue()
     {
         return _value;
     }

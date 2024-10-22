@@ -6,7 +6,8 @@ public class Skill
     private readonly ConditionEffectPairList _finallyConditionEffectPairs;
     private readonly ConditionEffectPairList _primaryConditionEffectPairs;
 
-    public Skill(ConditionEffectPairList primaryConditionEffectPairs, ConditionEffectPairList damageConditionEffectPairs, ConditionEffectPairList finallyConditionEffectPairs)
+    public Skill(ConditionEffectPairList primaryConditionEffectPairs,
+        ConditionEffectPairList damageConditionEffectPairs, ConditionEffectPairList finallyConditionEffectPairs)
     {
         _primaryConditionEffectPairs = primaryConditionEffectPairs;
         _damageConditionEffectPairs = damageConditionEffectPairs;

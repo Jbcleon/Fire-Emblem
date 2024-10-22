@@ -10,7 +10,6 @@ public class TeamInitializer
         FilePathsOrganizer filePathsOrganizer = new FilePathsOrganizer(teamsFolder);
         _teamsPaths = filePathsOrganizer.GetSortedTeamsFilesPaths();
         _teamInfoReader = new TeamInfoReader(_teamsPaths);
-
     }
 
     public Teams InitializeTeams(int selectedFile)
@@ -23,8 +22,10 @@ public class TeamInitializer
 
         TeamsComposition compositionOfTeams = teamsCompositionBuilder.GetCompositionTeamFrom();
 
-        Team firstTeam = TeamBuilder.CreateTeamFrom(compositionOfTeams.GetTeamUnitSkillRoster(firstTeamId), firstTeamId);
-        Team secondTeam = TeamBuilder.CreateTeamFrom(compositionOfTeams.GetTeamUnitSkillRoster(secondTeamId), secondTeamId);
+        Team firstTeam =
+            TeamBuilder.CreateTeamFrom(compositionOfTeams.GetTeamUnitSkillRoster(firstTeamId), firstTeamId);
+        Team secondTeam =
+            TeamBuilder.CreateTeamFrom(compositionOfTeams.GetTeamUnitSkillRoster(secondTeamId), secondTeamId);
 
         Teams teams = new Teams();
         teams.AddTeam(firstTeam);

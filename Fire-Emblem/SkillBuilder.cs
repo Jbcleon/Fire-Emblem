@@ -59,7 +59,8 @@ public class SkillBuilder
         else if (skillName == "Ignis")
         {
             int change = (int)Math.Floor(_unit.BaseStats.GetValue(StatType.Atk) * 0.5);
-            effects.AddEffect(new BonusEffectForAttack(_unit, change, new List<StatType> { StatType.Atk }, AttackType.FirstAttack));
+            effects.AddEffect(new BonusEffectForAttack(_unit, change, new List<StatType> { StatType.Atk },
+                AttackType.FirstAttack));
             primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), effects));
         }
         else if (skillName == "Perceptive")
@@ -239,6 +240,7 @@ public class SkillBuilder
             {
                 effects.AddEffect(new BonusEffect(_unit, change, new List<StatType> { StatType.Def, StatType.Res }));
             }
+
             ICondition condition = new HpBelowPercentCondition(_unit, percent);
             primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, effects));
         }
@@ -262,6 +264,7 @@ public class SkillBuilder
             {
                 effects.AddEffect(new BonusEffect(_unit, change, new List<StatType> { StatType.Res }));
             }
+
             ICondition condition = new HpAdvantageCondition(_unit, _unit.ActualRival, advantage);
             primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, effects));
         }
@@ -307,7 +310,8 @@ public class SkillBuilder
         else if (skillName == "Charmer")
         {
             const int change = 3;
-            effects.AddEffect(new PenaltyEffect(_unit.ActualRival, change, new List<StatType> { StatType.Atk, StatType.Spd }));
+            effects.AddEffect(new PenaltyEffect(_unit.ActualRival, change,
+                new List<StatType> { StatType.Atk, StatType.Spd }));
             ICondition condition = new MostRecentOpponentCondition(_unit);
             primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, effects));
         }
@@ -319,18 +323,22 @@ public class SkillBuilder
         else if (skillName == "Belief in Love")
         {
             const int change = 5;
-            effects.AddEffect(new PenaltyEffect(_unit.ActualRival, change, new List<StatType> { StatType.Atk, StatType.Def }));
-            ICondition condition = new OrCondition(new List<ICondition> { new UnitStartCombatCondition(_unit.ActualRival), new HpFullCondition(_unit.ActualRival) });
+            effects.AddEffect(new PenaltyEffect(_unit.ActualRival, change,
+                new List<StatType> { StatType.Atk, StatType.Def }));
+            ICondition condition = new OrCondition(new List<ICondition>
+                { new UnitStartCombatCondition(_unit.ActualRival), new HpFullCondition(_unit.ActualRival) });
             primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, effects));
         }
         else if (skillName == "Beorc's Blessing")
         {
-            effects.AddEffect(new NeutralizeBonusEffect(_unit.ActualRival, new List<StatType> { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res }));
+            effects.AddEffect(new NeutralizeBonusEffect(_unit.ActualRival,
+                new List<StatType> { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res }));
             primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), effects));
         }
         else if (skillName == "Agnea's Arrow")
         {
-            effects.AddEffect(new NeutralizePenaltyEffect(_unit, new List<StatType> { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res }));
+            effects.AddEffect(new NeutralizePenaltyEffect(_unit,
+                new List<StatType> { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res }));
             primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), effects));
         }
         else if (skillName == "Soulblade")
@@ -394,7 +402,8 @@ public class SkillBuilder
         {
             const int change = 8;
             effects.AddEffect(new BonusEffect(_unit, change, new List<StatType> { StatType.Def, StatType.Res }));
-            effects.AddEffect(new NeutralizeBonusEffect(_unit.ActualRival, new List<StatType> { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res }));
+            effects.AddEffect(new NeutralizeBonusEffect(_unit.ActualRival,
+                new List<StatType> { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res }));
             ICondition condition = new AndCondition(new List<ICondition>
             {
                 new UnitStartCombatCondition(_unit.ActualRival),
@@ -411,7 +420,8 @@ public class SkillBuilder
         {
             const int change = 8;
             effects.AddEffect(new BonusEffect(_unit, change, new List<StatType> { StatType.Def, StatType.Res }));
-            effects.AddEffect(new NeutralizeBonusEffect(_unit.ActualRival, new List<StatType> { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res }));
+            effects.AddEffect(new NeutralizeBonusEffect(_unit.ActualRival,
+                new List<StatType> { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res }));
             ICondition condition = new AndCondition(new List<ICondition>
             {
                 new UnitStartCombatCondition(_unit.ActualRival),
@@ -428,34 +438,47 @@ public class SkillBuilder
             int change = 3;
             if (skillName == "Lull Atk/Spd")
             {
-                effects.AddEffect(new PenaltyEffect(_unit.ActualRival, change, new List<StatType> { StatType.Atk, StatType.Spd }));
-                effects.AddEffect(new NeutralizeBonusEffect(_unit.ActualRival, new List<StatType> { StatType.Atk, StatType.Spd }));
+                effects.AddEffect(new PenaltyEffect(_unit.ActualRival, change,
+                    new List<StatType> { StatType.Atk, StatType.Spd }));
+                effects.AddEffect(new NeutralizeBonusEffect(_unit.ActualRival,
+                    new List<StatType> { StatType.Atk, StatType.Spd }));
             }
             else if (skillName == "Lull Atk/Def")
             {
-                effects.AddEffect(new PenaltyEffect(_unit.ActualRival, change, new List<StatType> { StatType.Atk, StatType.Def }));
-                effects.AddEffect(new NeutralizeBonusEffect(_unit.ActualRival, new List<StatType> { StatType.Atk, StatType.Def }));
+                effects.AddEffect(new PenaltyEffect(_unit.ActualRival, change,
+                    new List<StatType> { StatType.Atk, StatType.Def }));
+                effects.AddEffect(new NeutralizeBonusEffect(_unit.ActualRival,
+                    new List<StatType> { StatType.Atk, StatType.Def }));
             }
             else if (skillName == "Lull Atk/Res")
             {
-                effects.AddEffect(new PenaltyEffect(_unit.ActualRival, change, new List<StatType> { StatType.Atk, StatType.Res }));
-                effects.AddEffect(new NeutralizeBonusEffect(_unit.ActualRival, new List<StatType> { StatType.Atk, StatType.Res }));
+                effects.AddEffect(new PenaltyEffect(_unit.ActualRival, change,
+                    new List<StatType> { StatType.Atk, StatType.Res }));
+                effects.AddEffect(new NeutralizeBonusEffect(_unit.ActualRival,
+                    new List<StatType> { StatType.Atk, StatType.Res }));
             }
             else if (skillName == "Lull Spd/Def")
             {
-                effects.AddEffect(new PenaltyEffect(_unit.ActualRival, change, new List<StatType> { StatType.Spd, StatType.Def }));
-                effects.AddEffect(new NeutralizeBonusEffect(_unit.ActualRival, new List<StatType> { StatType.Spd, StatType.Def }));
+                effects.AddEffect(new PenaltyEffect(_unit.ActualRival, change,
+                    new List<StatType> { StatType.Spd, StatType.Def }));
+                effects.AddEffect(new NeutralizeBonusEffect(_unit.ActualRival,
+                    new List<StatType> { StatType.Spd, StatType.Def }));
             }
             else if (skillName == "Lull Spd/Res")
             {
-                effects.AddEffect(new PenaltyEffect(_unit.ActualRival, change, new List<StatType> { StatType.Spd, StatType.Res }));
-                effects.AddEffect(new NeutralizeBonusEffect(_unit.ActualRival, new List<StatType> { StatType.Spd, StatType.Res }));
+                effects.AddEffect(new PenaltyEffect(_unit.ActualRival, change,
+                    new List<StatType> { StatType.Spd, StatType.Res }));
+                effects.AddEffect(new NeutralizeBonusEffect(_unit.ActualRival,
+                    new List<StatType> { StatType.Spd, StatType.Res }));
             }
             else if (skillName == "Lull Def/Res")
             {
-                effects.AddEffect(new PenaltyEffect(_unit.ActualRival, change, new List<StatType> { StatType.Def, StatType.Res }));
-                effects.AddEffect(new NeutralizeBonusEffect(_unit.ActualRival, new List<StatType> { StatType.Def, StatType.Res }));
+                effects.AddEffect(new PenaltyEffect(_unit.ActualRival, change,
+                    new List<StatType> { StatType.Def, StatType.Res }));
+                effects.AddEffect(new NeutralizeBonusEffect(_unit.ActualRival,
+                    new List<StatType> { StatType.Def, StatType.Res }));
             }
+
             primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), effects));
         }
         else if (skillName == "Fort. Def/Res")
@@ -471,7 +494,8 @@ public class SkillBuilder
             int bonusChange = 6;
             int penaltyChange = 5;
             effects.AddEffect(new BonusEffect(_unit, bonusChange, new List<StatType> { StatType.Atk, StatType.Spd }));
-            effects.AddEffect(new PenaltyEffect(_unit, penaltyChange, new List<StatType> { StatType.Def, StatType.Res }));
+            effects.AddEffect(
+                new PenaltyEffect(_unit, penaltyChange, new List<StatType> { StatType.Def, StatType.Res }));
             primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), effects));
         }
         else if (skillName == "Solid Ground")
@@ -493,8 +517,10 @@ public class SkillBuilder
         else if (skillName == "Dragonskin")
         {
             const int change = 6;
-            effects.AddEffect(new BonusEffect(_unit, change, new List<StatType> { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res }));
-            effects.AddEffect(new NeutralizeBonusEffect(_unit.ActualRival, new List<StatType> { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res }));
+            effects.AddEffect(new BonusEffect(_unit, change,
+                new List<StatType> { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res }));
+            effects.AddEffect(new NeutralizeBonusEffect(_unit.ActualRival,
+                new List<StatType> { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res }));
             ICondition condition = new OrCondition(new List<ICondition>
             {
                 new UnitStartCombatCondition(_unit.ActualRival),
@@ -505,27 +531,33 @@ public class SkillBuilder
         else if (skillName == "Light and Dark")
         {
             int penaltyChange = 5;
-            effects.AddEffect(new PenaltyEffect(_unit.ActualRival, penaltyChange, new List<StatType> { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res }));
-            effects.AddEffect(new NeutralizePenaltyEffect(_unit, new List<StatType> { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res }));
-            effects.AddEffect(new NeutralizeBonusEffect(_unit.ActualRival, new List<StatType> { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res }));
+            effects.AddEffect(new PenaltyEffect(_unit.ActualRival, penaltyChange,
+                new List<StatType> { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res }));
+            effects.AddEffect(new NeutralizePenaltyEffect(_unit,
+                new List<StatType> { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res }));
+            effects.AddEffect(new NeutralizeBonusEffect(_unit.ActualRival,
+                new List<StatType> { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res }));
             primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), effects));
         }
         else if (skillName == "Dragon Wall")
         {
             effects.AddEffect(new PercentStatDifferenceEffect(_unit, StatType.Res));
-            ICondition damageCondition = new StatAdvantageCondition(_unit, _unit.ActualRival, StatType.Res, StatType.Res);
+            ICondition damageCondition =
+                new StatAdvantageCondition(_unit, _unit.ActualRival, StatType.Res, StatType.Res);
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(damageCondition, effects));
         }
         else if (skillName == "Dodge")
         {
             effects.AddEffect(new PercentStatDifferenceEffect(_unit, StatType.Spd));
-            ICondition damageCondition = new StatAdvantageCondition(_unit, _unit.ActualRival, StatType.Spd, StatType.Spd);
+            ICondition damageCondition =
+                new StatAdvantageCondition(_unit, _unit.ActualRival, StatType.Spd, StatType.Spd);
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(damageCondition, effects));
         }
         else if (skillName == "Golden Lotus")
         {
             const double percentReduction = 0.5;
-            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, percentReduction, AttackType.FirstAttack));
+            effects.AddEffect(
+                new SpecificPercentReductionForAttackEffect(_unit, percentReduction, AttackType.FirstAttack));
             ICondition damageCondition = new PhysicalWeaponCondition(_unit.ActualRival);
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(damageCondition, effects));
         }
@@ -596,7 +628,8 @@ public class SkillBuilder
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), effects));
             effects = new EffectCollection();
             effects.AddEffect(new PercentStatDifferenceEffect(_unit, StatType.Spd));
-            ICondition spdAdvantageCondition = new StatAdvantageCondition(_unit, _unit.ActualRival, StatType.Spd, StatType.Spd);
+            ICondition spdAdvantageCondition =
+                new StatAdvantageCondition(_unit, _unit.ActualRival, StatType.Spd, StatType.Spd);
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(spdAdvantageCondition, effects));
         }
         else if (skillName == "Moon-Twin Wing")
@@ -604,13 +637,15 @@ public class SkillBuilder
             const int atkSpdPenalty = 5;
             const int percentHp = 25;
 
-            effects.AddEffect(new PenaltyEffect(_unit.ActualRival, atkSpdPenalty, new List<StatType> { StatType.Atk, StatType.Spd }));
+            effects.AddEffect(new PenaltyEffect(_unit.ActualRival, atkSpdPenalty,
+                new List<StatType> { StatType.Atk, StatType.Spd }));
             ICondition hpCondition = new HpAbovePercentCondition(_unit, percentHp);
             primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(hpCondition, effects));
 
             effects = new EffectCollection();
             effects.AddEffect(new PercentStatDifferenceEffect(_unit, StatType.Spd));
-            ICondition spdAdvantageCondition = new StatAdvantageCondition(_unit, _unit.ActualRival, StatType.Spd, StatType.Spd);
+            ICondition spdAdvantageCondition =
+                new StatAdvantageCondition(_unit, _unit.ActualRival, StatType.Spd, StatType.Spd);
             ICondition andCondition = new AndCondition(new List<ICondition> { hpCondition, spdAdvantageCondition });
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, effects));
         }
@@ -634,7 +669,8 @@ public class SkillBuilder
 
             const double firstAttackDamageReduction = 0.5;
             effects = new EffectCollection();
-            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, firstAttackDamageReduction, AttackType.FirstAttack));
+            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, firstAttackDamageReduction,
+                AttackType.FirstAttack));
 
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), effects));
         }
@@ -649,7 +685,8 @@ public class SkillBuilder
 
 
             effects = new EffectCollection();
-            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, firstAttackDamageReduction, AttackType.FirstAttack));
+            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, firstAttackDamageReduction,
+                AttackType.FirstAttack));
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, effects));
         }
         else if (skillName == "Remote Mirror")
@@ -664,7 +701,8 @@ public class SkillBuilder
             primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, effects));
 
             effects = new EffectCollection();
-            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, firstAttackDamageReduction, AttackType.FirstAttack));
+            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, firstAttackDamageReduction,
+                AttackType.FirstAttack));
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, effects));
         }
         else if (skillName == "Remote Sturdy")
@@ -680,7 +718,8 @@ public class SkillBuilder
 
 
             effects = new EffectCollection();
-            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, firstAttackDamageReduction, AttackType.FirstAttack));
+            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, firstAttackDamageReduction,
+                AttackType.FirstAttack));
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, effects));
         }
 
@@ -694,7 +733,8 @@ public class SkillBuilder
             primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
 
             effects = new EffectCollection();
-            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction, AttackType.FollowUp));
+            effects.AddEffect(
+                new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction, AttackType.FollowUp));
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
         }
         else if (skillName == "Darting Stance")
@@ -707,7 +747,8 @@ public class SkillBuilder
             primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
 
             effects = new EffectCollection();
-            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction, AttackType.FollowUp));
+            effects.AddEffect(
+                new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction, AttackType.FollowUp));
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
         }
         else if (skillName == "Steady Stance")
@@ -720,7 +761,8 @@ public class SkillBuilder
             primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
 
             effects = new EffectCollection();
-            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction, AttackType.FollowUp));
+            effects.AddEffect(
+                new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction, AttackType.FollowUp));
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
         }
         else if (skillName == "Warding Stance")
@@ -733,7 +775,8 @@ public class SkillBuilder
             primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
 
             effects = new EffectCollection();
-            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction, AttackType.FollowUp));
+            effects.AddEffect(
+                new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction, AttackType.FollowUp));
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
         }
         else if (skillName == "Kestrel Stance")
@@ -746,7 +789,8 @@ public class SkillBuilder
             primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
 
             effects = new EffectCollection();
-            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction, AttackType.FollowUp));
+            effects.AddEffect(
+                new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction, AttackType.FollowUp));
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
         }
         else if (skillName == "Sturdy Stance")
@@ -759,7 +803,8 @@ public class SkillBuilder
             primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
 
             effects = new EffectCollection();
-            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction, AttackType.FollowUp));
+            effects.AddEffect(
+                new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction, AttackType.FollowUp));
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
         }
         else if (skillName == "Mirror Stance")
@@ -772,7 +817,8 @@ public class SkillBuilder
             primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
 
             effects = new EffectCollection();
-            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction, AttackType.FollowUp));
+            effects.AddEffect(
+                new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction, AttackType.FollowUp));
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
         }
         else if (skillName == "Steady Posture")
@@ -786,7 +832,8 @@ public class SkillBuilder
             primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
 
             effects = new EffectCollection();
-            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction, AttackType.FollowUp));
+            effects.AddEffect(
+                new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction, AttackType.FollowUp));
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
         }
         else if (skillName == "Swift Stance")
@@ -799,7 +846,8 @@ public class SkillBuilder
             primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
 
             effects = new EffectCollection();
-            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction, AttackType.FollowUp));
+            effects.AddEffect(
+                new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction, AttackType.FollowUp));
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
         }
         else if (skillName == "Bracing Stance")
@@ -812,7 +860,8 @@ public class SkillBuilder
             primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
 
             effects = new EffectCollection();
-            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction, AttackType.FollowUp));
+            effects.AddEffect(
+                new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction, AttackType.FollowUp));
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, effects));
         }
         else if (skillName == "Poetic Justice")
@@ -838,7 +887,8 @@ public class SkillBuilder
 
 
             effects = new EffectCollection();
-            effects.AddEffect(new StatReductionEffect(_unit, statPenaltyPercentage, new List<StatType> { StatType.Def, StatType.Res }));
+            effects.AddEffect(new StatReductionEffect(_unit, statPenaltyPercentage,
+                new List<StatType> { StatType.Def, StatType.Res }));
             primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), effects));
 
 
@@ -866,20 +916,24 @@ public class SkillBuilder
             const double extraDamagePercentage = 0.25;
 
 
-            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, firstAttackDamageReduction, AttackType.FirstAttack));
+            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, firstAttackDamageReduction,
+                AttackType.FirstAttack));
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), effects));
 
             effects = new EffectCollection();
 
-            ICondition atkGreaterThanResCondition = new StatAdvantageCondition(_unit, _unit.ActualRival, StatType.Atk, StatType.Res);
+            ICondition atkGreaterThanResCondition =
+                new StatAdvantageCondition(_unit, _unit.ActualRival, StatType.Atk, StatType.Res);
 
             effects.AddEffect(new DragonsWrathEffect(_unit, StatType.Atk, StatType.Res, extraDamagePercentage));
-            damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(atkGreaterThanResCondition, effects));
+            damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(atkGreaterThanResCondition,
+                effects));
         }
         else if (skillName == "Prescience")
         {
             const int atkResPenalty = 5;
-            effects.AddEffect(new PenaltyEffect(_unit.ActualRival, atkResPenalty, new List<StatType> { StatType.Atk, StatType.Res }));
+            effects.AddEffect(new PenaltyEffect(_unit.ActualRival, atkResPenalty,
+                new List<StatType> { StatType.Atk, StatType.Res }));
 
             primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), effects));
 
@@ -890,15 +944,16 @@ public class SkillBuilder
 
             ICondition unitStart = new UnitStartCombatCondition(_unit);
 
-            ICondition rivalUsesMagicOrBow = new OrCondition( new List<ICondition>
+            ICondition rivalUsesMagicOrBow = new OrCondition(new List<ICondition>
             {
                 new UnitWeaponCondition(_unit.ActualRival, WeaponType.Magic),
                 new UnitWeaponCondition(_unit.ActualRival, WeaponType.Bow)
             });
 
-            ICondition combinedCondition = new OrCondition(new List<ICondition>{unitStart, rivalUsesMagicOrBow});
+            ICondition combinedCondition = new OrCondition(new List<ICondition> { unitStart, rivalUsesMagicOrBow });
 
-            effects.AddEffect(new SpecificPercentReductionForAttackEffect(_unit, firstAttackReduction, AttackType.FirstAttack));
+            effects.AddEffect(
+                new SpecificPercentReductionForAttackEffect(_unit, firstAttackReduction, AttackType.FirstAttack));
             damageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(combinedCondition, effects));
         }
         else if (skillName == "Extra Chivalry")
@@ -920,7 +975,8 @@ public class SkillBuilder
         else if (skillName == "Guard Bearing")
         {
             const int penalty = 4;
-            effects.AddEffect(new PenaltyEffect(_unit.ActualRival, penalty, new List<StatType> { StatType.Spd , StatType.Def}));
+            effects.AddEffect(new PenaltyEffect(_unit.ActualRival, penalty,
+                new List<StatType> { StatType.Spd, StatType.Def }));
             primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), effects));
 
             effects = new EffectCollection();
@@ -937,7 +993,8 @@ public class SkillBuilder
         }
         else if (skillName == "Divine Recreation")
         {
-            effects.AddEffect(new PenaltyEffect(_unit.ActualRival, 4, new List<StatType> { StatType.Atk, StatType.Def, StatType.Res, StatType.Spd}));
+            effects.AddEffect(new PenaltyEffect(_unit.ActualRival, 4,
+                new List<StatType> { StatType.Atk, StatType.Def, StatType.Res, StatType.Spd }));
             ICondition hpRivalCondition = new HpAbovePercentCondition(_unit.ActualRival, 50);
             primaryConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(hpRivalCondition, effects));
 
@@ -953,6 +1010,7 @@ public class SkillBuilder
         {
             throw new InvalidSkillNameException();
         }
+
         return new Skill(primaryConditionEffectPairs, damageConditionEffectPairs, finallyConditionEffectPairs);
     }
 }

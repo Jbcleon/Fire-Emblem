@@ -19,7 +19,6 @@ public class RoundExecutor
 
     public void Execute()
     {
-
         IAttackEffectProcessor firstAttack = new FirstAttackEffectProcessor(_startingUnit, _counteringUnit);
         AttackProcessor attackProcessor = new AttackProcessor(firstAttack);
 

@@ -15,7 +15,8 @@ public class GenderCondition : ICondition
 
     public bool Evaluate()
     {
-        GenderType genderOfUnit = (GenderType)Enum.Parse(typeof(GenderType), _unit.UnitInfo.GetAttribute(UnitStringAtribute.Gender));
+        GenderType genderOfUnit =
+            (GenderType)Enum.Parse(typeof(GenderType), _unit.UnitInfo.GetAttribute(UnitStringAtribute.Gender));
         return genderOfUnit == _gender;
     }
 }

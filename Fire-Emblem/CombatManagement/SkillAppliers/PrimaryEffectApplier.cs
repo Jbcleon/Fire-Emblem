@@ -15,6 +15,7 @@ public class PrimaryEffectApplier : SkillApplier
             Skills skills = unit.SkillsNames;
             skills.ApplyPrimaryEffectsOfSkills(unit);
         }
+
         GenerateLogs();
     }
 
