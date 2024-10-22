@@ -4,7 +4,6 @@ namespace Fire_Emblem.CombatManagement;
 
 public class DamageCalculator
 {
-
     private readonly Unit _attackingUnit;
     private readonly Unit _defensiveUnit;
 

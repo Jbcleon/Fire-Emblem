@@ -6,9 +6,9 @@ namespace Fire_Emblem.CombatManagement.EffectInfo;
 public class EffectInfoManager
 {
     private readonly BonusInfoManager _bonusManager;
-    private readonly PenaltyInfoManager _penaltyManager;
     private readonly DamageInfoManager _damageManager;
     private readonly NeutralizerInfoManager _neutralizerManager;
+    private readonly PenaltyInfoManager _penaltyManager;
 
     public EffectInfoManager(AppliedEffectInfo appliedEffectInfo)
     {

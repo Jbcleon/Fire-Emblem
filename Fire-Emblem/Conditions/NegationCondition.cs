@@ -8,6 +8,7 @@ public class NegationCondition : ICondition
     {
         _condition = condition;
     }
+
     public bool Evaluate()
     {
         bool conditionEvaluation = _condition.Evaluate();

@@ -5,8 +5,8 @@ namespace Fire_Emblem.CombatManagement.Processors;
 
 public class NeutralizerEffectProcessor
 {
-    private readonly Unit _unit;
     private readonly AppliedEffectInfo _effectInfo;
+    private readonly Unit _unit;
     private readonly string _unitName;
 
     public NeutralizerEffectProcessor(Unit unit)

@@ -50,6 +50,4 @@ public class FirstAttackEffectProcessor : IAttackEffectProcessor
         finalDamage -= counteringUnit.AppliedEffectInfo.AbsoluteDamageReduction;
         return finalDamage;
     }
-
-
 }

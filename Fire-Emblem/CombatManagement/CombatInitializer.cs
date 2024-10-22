@@ -4,14 +4,15 @@ namespace Fire_Emblem.CombatManagement;
 
 public class CombatInitializer
 {
-
     private readonly Team _firsTeam;
     private readonly Team _secondTeam;
+
     public CombatInitializer(Team firsTeam, Team secondTea)
     {
         _firsTeam = firsTeam;
         _secondTeam = secondTea;
     }
+
     public void InitializeTeamsCombatStats()
     {
         _firsTeam.Units.InitializeCombatStats();
@@ -23,5 +24,4 @@ public class CombatInitializer
         _firsTeam.Units.ApplyBaseStatSkills();
         _secondTeam.Units.ApplyBaseStatSkills();
     }
-
 }

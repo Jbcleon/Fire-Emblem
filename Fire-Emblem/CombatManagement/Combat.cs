@@ -5,10 +5,10 @@ namespace Fire_Emblem.CombatManagement;
 
 public class Combat
 {
-    private readonly Team _firstTeam;
-    private readonly Team _secondTeam;
     private readonly CombatInitializer _combatInitializer;
+    private readonly Team _firstTeam;
     private readonly RoundHandler _roundHandler;
+    private readonly Team _secondTeam;
     private readonly WinnerDeterminer _winnerDeterminer;
 
     public Combat(Team firstTeam, Team secondTeam,

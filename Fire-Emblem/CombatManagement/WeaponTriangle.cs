@@ -4,6 +4,9 @@ namespace Fire_Emblem.CombatManagement;
 
 public class WeaponTriangle
 {
+    private readonly Unit _firstUnit;
+    private readonly Unit _secondUnit;
+
     private readonly Dictionary<(string, string), double> _weaponTriangleDict =
         new Dictionary<(string, string), double>
         {
@@ -14,10 +17,6 @@ public class WeaponTriangle
             { ("Axe", "Lance"), 1.2 },
             { ("Axe", "Sword"), 0.8 }
         };
-
-
-    private readonly Unit _firstUnit;
-    private readonly Unit _secondUnit;
 
     public WeaponTriangle(Unit firstUnit, Unit secondUnit)
     {

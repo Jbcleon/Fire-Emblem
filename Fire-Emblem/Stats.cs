@@ -19,6 +19,11 @@ public class Stats
         };
     }
 
+    private Stats(Dictionary<StatType, int> stats)
+    {
+        _stats = new Dictionary<StatType, int>(stats);
+    }
+
     public int GetValue(StatType statType)
     {
         return _stats[statType];
@@ -43,10 +48,5 @@ public class Stats
     {
         Stats clonedStats = new Stats(_stats);
         return clonedStats;
-    }
-
-    private Stats(Dictionary<StatType, int> stats)
-    {
-        _stats = new Dictionary<StatType, int>(stats);
     }
 }

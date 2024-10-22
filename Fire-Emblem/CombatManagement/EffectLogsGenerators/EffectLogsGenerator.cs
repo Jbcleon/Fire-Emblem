@@ -5,8 +5,8 @@ namespace Fire_Emblem.CombatManagement.EffectLogsGenerators;
 
 public abstract class EffectLogsGenerator
 {
-    protected readonly Unit Unit;
     protected readonly AppliedEffectInfo EffectInfo;
+    protected readonly Unit Unit;
     protected readonly string UnitName;
 
     protected EffectLogsGenerator(Unit unit)

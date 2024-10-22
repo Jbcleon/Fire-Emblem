@@ -9,7 +9,7 @@ public class TeamsCompositionBuilder
         _infoTeams = infoTeams;
     }
 
-public TeamsComposition GetCompositionTeamFrom()
+    public TeamsComposition GetCompositionTeamFrom()
     {
         TeamsComposition teamsComposition = new TeamsComposition();
         int numberOfPlayer = 0;

@@ -4,8 +4,8 @@ namespace Fire_Emblem.Effects.Alters;
 
 public class StatReductionEffect : Effect
 {
-    private readonly List<StatType> _stats;
     private readonly double _percent;
+    private readonly List<StatType> _stats;
 
     public StatReductionEffect(Unit unitToApply, double percent, List<StatType> stats) : base(unitToApply)
     {

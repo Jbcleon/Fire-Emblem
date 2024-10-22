@@ -40,6 +40,7 @@ public class Skills
             skill.ApplyPrimaryEffects();
         }
     }
+
     public void ApplyDamageEffectsOfSkills(Unit unit)
     {
         SkillBuilder skillBuilder = new SkillBuilder(unit);
@@ -49,6 +50,7 @@ public class Skills
             skill.ApplyDamageEffects();
         }
     }
+
     public void ApplyFinallyEffectsOfSkills(Unit unit)
     {
         SkillBuilder skillBuilder = new SkillBuilder(unit);

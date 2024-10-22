@@ -50,5 +50,4 @@ public class FollowUpEffectProcessor : IAttackEffectProcessor
         finalDamage -= counteringUnit.AppliedEffectInfo.AbsoluteDamageReduction;
         return finalDamage;
     }
-
 }

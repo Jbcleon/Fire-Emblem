@@ -4,7 +4,6 @@ namespace Fire_Emblem.CombatManagement.EffectInfo;
 
 public class NeutralizerInfoManager
 {
-
     private readonly AppliedEffectInfo _appliedEffectInfo;
 
     public NeutralizerInfoManager(AppliedEffectInfo appliedEffectInfo)
@@ -21,6 +20,4 @@ public class NeutralizerInfoManager
     {
         _appliedEffectInfo.NeutralizedPenalty.SetNeutralizedStat(stat);
     }
-
-
 }

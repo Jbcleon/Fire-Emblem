@@ -5,7 +5,6 @@ namespace Fire_Emblem.CombatManagement;
 
 public class CombatBuilder
 {
-
     public Combat Create(Team firstTeam, Team secondTeam)
     {
         RoundBuilder roundBuilder = new RoundBuilder();

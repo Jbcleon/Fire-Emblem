@@ -9,8 +9,8 @@ namespace Fire_Emblem;
 
 public class Game
 {
-    private readonly TeamInitializer _teamInitializer;
     private readonly CombatController _combatController;
+    private readonly TeamInitializer _teamInitializer;
 
     public Game(View view, string teamsFolder)
     {

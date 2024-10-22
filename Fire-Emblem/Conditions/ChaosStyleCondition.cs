@@ -4,9 +4,6 @@ namespace Fire_Emblem.Conditions;
 
 public class ChaosStyleCondition : ICondition
 {
-    private readonly Unit _unit;
-    private readonly Unit _rival;
-
     private readonly List<WeaponType> _physicalWeapons = new List<WeaponType>
     {
         WeaponType.Sword,
@@ -14,6 +11,9 @@ public class ChaosStyleCondition : ICondition
         WeaponType.Axe,
         WeaponType.Bow
     };
+
+    private readonly Unit _rival;
+    private readonly Unit _unit;
 
     public ChaosStyleCondition(Unit unit, Unit rival)
     {

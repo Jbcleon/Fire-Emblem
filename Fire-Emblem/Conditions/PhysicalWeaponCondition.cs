@@ -10,6 +10,7 @@ public class PhysicalWeaponCondition : ICondition
     {
         _unit = unit;
     }
+
     public bool Evaluate()
     {
         string unitWeapon = _unit.UnitInfo.GetAttribute(UnitStringAtribute.Weapon);

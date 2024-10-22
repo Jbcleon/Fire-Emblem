@@ -5,11 +5,11 @@ namespace Fire_Emblem.CombatManagement.Advantage;
 
 public class AdvantageManager
 {
+    private readonly WeaponAdvantageApplier _advantageApplier;
     private readonly Unit _firstUnit;
+    private readonly AdvantageLogGenerator _messageGenerator;
     private readonly Unit _secondUnit;
     private readonly WeaponTriangle _weaponTriangle;
-    private readonly WeaponAdvantageApplier _advantageApplier;
-    private readonly AdvantageLogGenerator _messageGenerator;
 
     public AdvantageManager(Unit firstUnit, Unit secondUnit)
     {

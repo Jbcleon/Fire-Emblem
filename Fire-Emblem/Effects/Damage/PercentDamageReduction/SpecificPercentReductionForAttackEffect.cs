@@ -4,8 +4,9 @@ namespace Fire_Emblem.Effects.Damage.PercentDamageReduction;
 
 public class SpecificPercentReductionForAttackEffect : Effect
 {
-    private readonly double _percent;
     private readonly AttackType _attackType;
+    private readonly double _percent;
+
     public SpecificPercentReductionForAttackEffect(Unit unitToApply, double percent, AttackType attackType) : base(unitToApply)
     {
         _percent = percent;

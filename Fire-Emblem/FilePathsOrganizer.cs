@@ -2,7 +2,6 @@ namespace Fire_Emblem;
 
 public class FilePathsOrganizer
 {
-
     private string _teamsFolder;
 
     public FilePathsOrganizer(string teamsFolder)

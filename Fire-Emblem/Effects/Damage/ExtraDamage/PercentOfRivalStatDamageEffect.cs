@@ -4,8 +4,8 @@ namespace Fire_Emblem.Effects.Damage.ExtraDamage;
 
 public class PercentOfRivalStatDamageEffect : Effect
 {
-    private readonly StatType _statType;
     private readonly double _percent;
+    private readonly StatType _statType;
 
     public PercentOfRivalStatDamageEffect(Unit unitToApply, StatType statType, double percent) : base(unitToApply)
     {

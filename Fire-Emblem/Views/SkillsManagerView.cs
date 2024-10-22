@@ -19,5 +19,4 @@ public static class SkillsManagerView
             _view.WriteLine($"{log}");
         }
     }
-
 }

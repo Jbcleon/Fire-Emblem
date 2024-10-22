@@ -4,9 +4,9 @@ namespace Fire_Emblem.Conditions;
 
 public class HpAdvantageCondition : ICondition
 {
-    private readonly Unit _unit;
-    private readonly Unit _rival;
     private readonly int _advantage;
+    private readonly Unit _rival;
+    private readonly Unit _unit;
 
     public HpAdvantageCondition(Unit unit, Unit rival, int advantage)
     {

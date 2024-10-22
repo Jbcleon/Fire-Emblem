@@ -5,10 +5,10 @@ namespace Fire_Emblem.CombatManagement.RoundManagement;
 
 public class RoundExecutor
 {
-
-    private readonly Unit _startingUnit;
     private readonly Unit _counteringUnit;
     private readonly FollowUpProcessor _followUpProcessor;
+
+    private readonly Unit _startingUnit;
 
     public RoundExecutor(Unit firstUnit, Unit secondUnit, FollowUpProcessor followUpProcessor)
     {

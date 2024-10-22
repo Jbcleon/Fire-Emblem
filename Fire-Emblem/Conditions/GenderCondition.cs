@@ -4,8 +4,8 @@ namespace Fire_Emblem.Conditions;
 
 public class GenderCondition : ICondition
 {
-    private readonly Unit _unit;
     private readonly GenderType _gender;
+    private readonly Unit _unit;
 
     public GenderCondition(Unit unit, GenderType gender)
     {

@@ -6,10 +6,10 @@ namespace Fire_Emblem.CombatManagement.RoundManagement;
 
 public class RoundInitializer
 {
-    private readonly Unit _startingUnit;
+    private readonly AdvantageManager _advantageManager;
     private readonly Unit _counteringUnit;
     private readonly int _roundNumber;
-    private readonly AdvantageManager _advantageManager;
+    private readonly Unit _startingUnit;
 
     public RoundInitializer(Unit firstUnit, Unit secondUnit, int roundNumber, AdvantageManager advantageManager)
     {
@@ -37,6 +37,7 @@ public class RoundInitializer
         _startingUnit.EffectLogs = new EffectLogs();
         _counteringUnit.EffectLogs = new EffectLogs();
     }
+
     private void InitializeAppliedEffectInfo()
     {
         _startingUnit.AppliedEffectInfo = new AppliedEffectInfo();

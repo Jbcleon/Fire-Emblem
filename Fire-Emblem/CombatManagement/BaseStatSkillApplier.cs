@@ -4,8 +4,8 @@ namespace Fire_Emblem.CombatManagement;
 
 public class BaseStatSkillApplier
 {
-    private readonly Unit _unit;
     private readonly Skills _skillsNames;
+    private readonly Unit _unit;
 
     public BaseStatSkillApplier(Unit unit)
     {

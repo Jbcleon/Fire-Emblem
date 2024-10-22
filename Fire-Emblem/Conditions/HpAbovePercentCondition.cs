@@ -4,8 +4,8 @@ namespace Fire_Emblem.Conditions;
 
 public class HpAbovePercentCondition : ICondition
 {
-    private readonly Unit _unit;
     private readonly int _percent;
+    private readonly Unit _unit;
 
     public HpAbovePercentCondition(Unit unit, int percent)
     {

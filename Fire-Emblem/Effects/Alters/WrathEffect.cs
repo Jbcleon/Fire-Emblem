@@ -5,8 +5,8 @@ namespace Fire_Emblem.Effects.Alters;
 public class WrathEffect : Effect
 {
     private const int MaxBonus = 30;
-    private readonly StatType[] _statsToModify = { StatType.Atk, StatType.Spd };
     private readonly int _change;
+    private readonly StatType[] _statsToModify = { StatType.Atk, StatType.Spd };
 
     public WrathEffect(Unit unit) : base(unit)
     {

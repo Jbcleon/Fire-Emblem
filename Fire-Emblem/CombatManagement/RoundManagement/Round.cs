@@ -4,13 +4,13 @@ namespace Fire_Emblem.CombatManagement.RoundManagement;
 
 public class Round
 {
-    private readonly Unit _startingUnit;
     private readonly Unit _counteringUnit;
-    private readonly Appliers _primaryEffects;
     private readonly Appliers _damageEffects;
-    private readonly RoundInitializer _roundInitializer;
-    private readonly RoundExecutor _roundExecutor;
+    private readonly Appliers _primaryEffects;
     private readonly RoundEffectManager _roundEffectManager;
+    private readonly RoundExecutor _roundExecutor;
+    private readonly RoundInitializer _roundInitializer;
+    private readonly Unit _startingUnit;
 
     public Round(Unit startingUnit, Unit counteringUnit, Appliers primaryEffectsAppliers, Appliers damageEffectsAppliers, RoundInitializer roundInitializer,
         RoundExecutor roundExecutor, RoundEffectManager roundEffectManager)
@@ -41,6 +41,7 @@ public class Round
         _damageEffects.Apply();
         _roundEffectManager.DisplayEffects();
     }
+
     private void SetLastRivals()
     {
         _startingUnit.LastRival = _counteringUnit;

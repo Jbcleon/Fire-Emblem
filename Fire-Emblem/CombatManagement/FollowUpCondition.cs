@@ -4,8 +4,8 @@ namespace Fire_Emblem.CombatManagement;
 
 public class FollowUpCondition
 {
-    private readonly Unit _startingUnit;
     private readonly Unit _counteringUnit;
+    private readonly Unit _startingUnit;
 
     public FollowUpCondition(Unit startingUnit, Unit counteringUnit)
     {

@@ -4,10 +4,10 @@ namespace Fire_Emblem.Conditions;
 
 public class StatAdvantageCondition : ICondition
 {
-    private readonly Unit _unit;
     private readonly Unit _rival;
-    private readonly StatType _unitStatType;
     private readonly StatType _rivalStatType;
+    private readonly Unit _unit;
+    private readonly StatType _unitStatType;
 
     public StatAdvantageCondition(Unit unit, Unit rival, StatType unitStatType, StatType rivalStatType)
     {

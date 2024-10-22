@@ -2,7 +2,6 @@ namespace Fire_Emblem.TeamManagement;
 
 public class TeamInfoReader
 {
-
     private readonly string[] _teamsPaths;
 
     public TeamInfoReader(string[] teamsPaths)

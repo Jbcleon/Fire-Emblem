@@ -2,8 +2,8 @@ namespace Fire_Emblem.TeamManagement;
 
 public class TeamInitializer
 {
-    private readonly string[] _teamsPaths;
     private readonly TeamInfoReader _teamInfoReader;
+    private readonly string[] _teamsPaths;
 
     public TeamInitializer(string teamsFolder)
     {

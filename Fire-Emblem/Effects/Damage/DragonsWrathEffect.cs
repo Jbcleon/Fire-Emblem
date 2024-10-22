@@ -5,9 +5,9 @@ namespace Fire_Emblem.Effects.Damage;
 
 public class DragonsWrathEffect : Effect
 {
-    private readonly StatType _unitStat;
-    private readonly StatType _rivalStat;
     private readonly double _percentage;
+    private readonly StatType _rivalStat;
+    private readonly StatType _unitStat;
 
     public DragonsWrathEffect(Unit unitToApply, StatType unitStat, StatType rivalStat, double percentage)
         : base(unitToApply)

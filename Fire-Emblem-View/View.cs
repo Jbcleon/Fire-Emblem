@@ -4,6 +4,11 @@ public class View
 {
     private readonly AbstractView _view;
 
+    private View(AbstractView newView)
+    {
+        _view = newView;
+    }
+
     public static View BuildConsoleView()
         => new View(new ConsoleView());
 
@@ -12,11 +17,6 @@ public class View
 
     public static View BuildManualTestingView(string pathTestScript)
         => new View(new ManualTestingView(pathTestScript));
-
-    private View(AbstractView newView)
-    {
-        _view = newView;
-    }
 
     public string ReadLine() => _view.ReadLine();
 

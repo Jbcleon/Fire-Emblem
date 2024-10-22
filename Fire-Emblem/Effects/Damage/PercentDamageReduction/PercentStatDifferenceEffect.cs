@@ -4,9 +4,9 @@ namespace Fire_Emblem.Effects.Damage.PercentDamageReduction;
 
 public class PercentStatDifferenceEffect : Effect
 {
+    private const double MaxReduction = 0.40;
 
     private readonly StatType _statType;
-    private const double MaxReduction = 0.40;
 
     public PercentStatDifferenceEffect(Unit unitToApply, StatType statType) : base(unitToApply)
     {

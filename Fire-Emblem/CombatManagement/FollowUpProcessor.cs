@@ -5,9 +5,9 @@ namespace Fire_Emblem.CombatManagement;
 
 public class FollowUpProcessor
 {
-    private readonly Unit _startingUnit;
     private readonly Unit _counteringUnit;
     private readonly FollowUpCondition _followUpCondition;
+    private readonly Unit _startingUnit;
 
     public FollowUpProcessor(Unit startingUnit, Unit counteringUnit)
     {

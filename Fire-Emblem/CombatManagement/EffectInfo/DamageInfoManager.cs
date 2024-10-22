@@ -16,6 +16,7 @@ public class DamageInfoManager
     {
         _appliedEffectInfo.ExtraDamageAllAttacks += extraDamage;
     }
+
     public void AddPercentDamageReduction(double percentDamageReduction)
     {
         _appliedEffectInfo.PercentDamageReductionAllAttacks = CalculateNewReduction(
@@ -58,5 +59,4 @@ public class DamageInfoManager
             _appliedEffectInfo.ExtraDamageFollowUp += extraDamage;
         }
     }
-
 }
