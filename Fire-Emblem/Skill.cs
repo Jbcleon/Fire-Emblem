@@ -3,15 +3,15 @@ namespace Fire_Emblem;
 public class Skill
 {
     private readonly ConditionEffectPairList _damageConditionEffectPairs;
-    private readonly ConditionEffectPairList _finallyConditionEffectPairs;
+    private readonly ConditionEffectPairList _finallyDamageConditionEffectPairs;
     private readonly ConditionEffectPairList _primaryConditionEffectPairs;
 
     public Skill(ConditionEffectPairList primaryConditionEffectPairs,
-        ConditionEffectPairList damageConditionEffectPairs, ConditionEffectPairList finallyConditionEffectPairs)
+        ConditionEffectPairList damageConditionEffectPairs, ConditionEffectPairList finallyDamageConditionEffectPairs)
     {
         _primaryConditionEffectPairs = primaryConditionEffectPairs;
         _damageConditionEffectPairs = damageConditionEffectPairs;
-        _finallyConditionEffectPairs = finallyConditionEffectPairs;
+        _finallyDamageConditionEffectPairs = finallyDamageConditionEffectPairs;
     }
 
     public void ApplyPrimaryEffects()
@@ -24,8 +24,8 @@ public class Skill
         _damageConditionEffectPairs.ApplyAll();
     }
 
-    public void ApplyFinalyEffects()
+    public void ApplyFinallyDamageEffects()
     {
-        _finallyConditionEffectPairs.ApplyAll();
+        _finallyDamageConditionEffectPairs.ApplyAll();
     }
 }

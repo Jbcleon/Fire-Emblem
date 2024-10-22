@@ -10,20 +10,25 @@ public class DamageEffectApplier : SkillApplier
 
     public override void Apply()
     {
+        ApplyEffectsForAllUnits(unit => unit.SkillsNames.ApplyDamageEffectsOfSkills(unit));
+        ApplyEffectsInReverse(unit => unit.SkillsNames.ApplyFinallyDamageEffectsOfSkills(unit));
+        GenerateLogs();
+    }
+
+    private void ApplyEffectsForAllUnits(Action<Unit> effectApplication)
+    {
         foreach (Unit unit in _units)
         {
-            Skills skills = unit.SkillsNames;
-            skills.ApplyDamageEffectsOfSkills(unit);
+            effectApplication(unit);
         }
+    }
 
+    private void ApplyEffectsInReverse(Action<Unit> effectApplication)
+    {
         for (int i = _units.Count - 1; i >= 0; i--)
         {
-            Unit unit = _units[i];
-            Skills skills = unit.SkillsNames;
-            skills.ApplyFinallyEffectsOfSkills(unit);
+            effectApplication(_units[i]);
         }
-
-        GenerateLogs();
     }
 
     protected override void GenerateLogs()

@@ -24,7 +24,7 @@ public class SkillBuilder
     {
         ConditionEffectPairList primaryConditionEffectPairs = new ConditionEffectPairList();
         ConditionEffectPairList damageConditionEffectPairs = new ConditionEffectPairList();
-        ConditionEffectPairList finallyConditionEffectPairs = new ConditionEffectPairList();
+        ConditionEffectPairList finallyDamageConditionEffectPairs = new ConditionEffectPairList();
         EffectCollection effects = new EffectCollection();
 
         if (skillName == "HP +15")
@@ -1004,13 +1004,13 @@ public class SkillBuilder
 
             effects = new EffectCollection();
             effects.AddEffect(new DivineRecreationEffect(_unit));
-            finallyConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(hpRivalCondition, effects));
+            finallyDamageConditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(hpRivalCondition, effects));
         }
         else
         {
             throw new InvalidSkillNameException();
         }
 
-        return new Skill(primaryConditionEffectPairs, damageConditionEffectPairs, finallyConditionEffectPairs);
+        return new Skill(primaryConditionEffectPairs, damageConditionEffectPairs, finallyDamageConditionEffectPairs);
     }
 }

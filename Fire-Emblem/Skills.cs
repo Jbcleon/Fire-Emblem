@@ -51,13 +51,13 @@ public class Skills
         }
     }
 
-    public void ApplyFinallyEffectsOfSkills(Unit unit)
+    public void ApplyFinallyDamageEffectsOfSkills(Unit unit)
     {
         SkillBuilder skillBuilder = new SkillBuilder(unit);
         foreach (string skillName in _skills)
         {
             Skill skill = skillBuilder.CreateSkill(skillName);
-            skill.ApplyFinalyEffects();
+            skill.ApplyFinallyDamageEffects();
         }
     }
 }
