@@ -10,7 +10,7 @@ public class FirstCombatCondition : ICondition
     }
 
 
-    public bool Evaluate()
+    public bool IsMet()
     {
         return _unit.FirstCombatStarting || _unit.FirstCombatCountering;
     }

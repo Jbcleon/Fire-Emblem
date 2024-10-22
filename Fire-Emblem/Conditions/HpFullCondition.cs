@@ -11,7 +11,7 @@ public class HpFullCondition : ICondition
         _unit = unit;
     }
 
-    public bool Evaluate()
+    public bool IsMet()
     {
         return _unit.CombatStats.GetValue(StatType.HP) == _unit.BaseStats.GetValue(StatType.HP);
     }

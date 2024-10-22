@@ -21,7 +21,7 @@ public class ChaosStyleCondition : ICondition
         _rival = rival;
     }
 
-    public bool Evaluate()
+    public bool IsMet()
     {
         return IsPhysicalVsMagic() || IsMagicVsPhysical();
     }

@@ -9,9 +9,9 @@ public class NegationCondition : ICondition
         _condition = condition;
     }
 
-    public bool Evaluate()
+    public bool IsMet()
     {
-        bool conditionEvaluation = _condition.Evaluate();
+        bool conditionEvaluation = _condition.IsMet();
         return !conditionEvaluation;
     }
 }

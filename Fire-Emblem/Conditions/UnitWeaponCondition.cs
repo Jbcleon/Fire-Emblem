@@ -13,7 +13,7 @@ public class UnitWeaponCondition : ICondition
         _weapon = weapon;
     }
 
-    public bool Evaluate()
+    public bool IsMet()
     {
         WeaponType unitWeapon =
             (WeaponType)Enum.Parse(typeof(WeaponType), _unit.UnitInfo.GetAttribute(UnitStringAtribute.Weapon));

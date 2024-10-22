@@ -9,7 +9,7 @@ public class MostRecentOpponentCondition : ICondition
         _unit = unit;
     }
 
-    public bool Evaluate()
+    public bool IsMet()
     {
         return _unit.LastRival == _unit.ActualRival;
     }

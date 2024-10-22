@@ -9,7 +9,7 @@ public class UnitStartCombatCondition : ICondition
         _unit = unit;
     }
 
-    public bool Evaluate()
+    public bool IsMet()
     {
         return _unit.IsStarterUnit;
     }

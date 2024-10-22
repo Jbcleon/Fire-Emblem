@@ -11,7 +11,7 @@ public class PhysicalWeaponCondition : ICondition
         _unit = unit;
     }
 
-    public bool Evaluate()
+    public bool IsMet()
     {
         string unitWeapon = _unit.UnitInfo.GetAttribute(UnitStringAtribute.Weapon);
         WeaponType weaponType = (WeaponType)Enum.Parse(typeof(WeaponType), unitWeapon);

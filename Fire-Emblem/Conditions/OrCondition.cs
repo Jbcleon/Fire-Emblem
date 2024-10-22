@@ -9,9 +9,9 @@ namespace Fire_Emblem.Conditions
             _conditions = conditions.ToList();
         }
 
-        public bool Evaluate()
+        public bool IsMet()
         {
-            return _conditions.Any(condition => condition.Evaluate());
+            return _conditions.Any(condition => condition.IsMet());
         }
     }
 }

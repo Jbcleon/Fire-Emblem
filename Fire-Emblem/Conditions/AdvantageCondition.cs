@@ -9,7 +9,7 @@ public class AdvantageCondition : ICondition
         _unit = unit;
     }
 
-    public bool Evaluate()
+    public bool IsMet()
     {
         return _unit.WeaponAdvantage;
     }

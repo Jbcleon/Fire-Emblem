@@ -16,7 +16,7 @@ public class ConditionEffectPair
 
     public void Apply()
     {
-        if (_condition.Evaluate())
+        if (_condition.IsMet())
         {
             _effects.ApplyEffects();
         }

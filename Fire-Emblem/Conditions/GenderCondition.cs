@@ -13,7 +13,7 @@ public class GenderCondition : ICondition
         _gender = gender;
     }
 
-    public bool Evaluate()
+    public bool IsMet()
     {
         GenderType genderOfUnit =
             (GenderType)Enum.Parse(typeof(GenderType), _unit.UnitInfo.GetAttribute(UnitStringAtribute.Gender));

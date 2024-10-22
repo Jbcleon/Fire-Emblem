@@ -17,7 +17,7 @@ public class StatAdvantageCondition : ICondition
         _rivalStatType = rivalStatType;
     }
 
-    public bool Evaluate()
+    public bool IsMet()
     {
         return _unit.CombatStats.GetValue(_unitStatType) > _rival.CombatStats.GetValue(_rivalStatType);
     }

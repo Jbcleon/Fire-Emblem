@@ -13,7 +13,7 @@ public class HpBelowPercentCondition : ICondition
         _percent = percent;
     }
 
-    public bool Evaluate()
+    public bool IsMet()
     {
         return _unit.CombatStats.GetValue(StatType.HP) <= _unit.BaseStats.GetValue(StatType.HP) * (_percent / 100.0);
     }
