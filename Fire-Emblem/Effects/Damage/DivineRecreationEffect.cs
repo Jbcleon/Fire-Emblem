@@ -6,7 +6,7 @@ namespace Fire_Emblem.Effects.Damage;
 
 public class DivineRecreationEffect : Effect
 {
-    public DivineRecreationEffect(Unit unitToApply) : base(unitToApply)
+    public DivineRecreationEffect(Unit unitToApply, Priority priority) : base(unitToApply, priority)
     {
     }
 

@@ -4,7 +4,7 @@ namespace Fire_Emblem.Effects.Damage.ExtraDamage;
 
 public class HalfLostHpDamageEffect : ExtraDamage
 {
-    public HalfLostHpDamageEffect(Unit unitToApply) : base(unitToApply)
+    public HalfLostHpDamageEffect(Unit unitToApply, Priority priority) : base(unitToApply, priority)
     {
     }
 

@@ -8,7 +8,7 @@ public class WrathEffect : Effect
     private readonly int _change;
     private readonly StatType[] _statsToModify = { StatType.Atk, StatType.Spd };
 
-    public WrathEffect(Unit unit) : base(unit)
+    public WrathEffect(Unit unit, Priority priority) : base(unit, priority)
     {
         int hpLost = UnitToApply.BaseStats.GetValue(StatType.HP) - UnitToApply.CombatStats.GetValue(StatType.HP);
         _change = Math.Min(hpLost, MaxBonus);

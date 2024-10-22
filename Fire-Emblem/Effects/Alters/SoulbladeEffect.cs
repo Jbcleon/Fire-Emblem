@@ -4,7 +4,7 @@ namespace Fire_Emblem.Effects.Alters;
 
 public class SoulbladeEffect : Effect
 {
-    public SoulbladeEffect(Unit unit) : base(unit)
+    public SoulbladeEffect(Unit unit, Priority priority) : base(unit, priority)
     {
     }
 

@@ -4,7 +4,7 @@ namespace Fire_Emblem.Effects.Alters;
 
 public class SandstormEffect : Effect
 {
-    public SandstormEffect(Unit unit) : base(unit)
+    public SandstormEffect(Unit unit, Priority priority) : base(unit, priority)
     {
     }
 

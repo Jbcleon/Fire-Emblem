@@ -4,7 +4,7 @@ namespace Fire_Emblem.Effects.Damage;
 
 public class HpPercentDamageReductionEffect : Effect
 {
-    public HpPercentDamageReductionEffect(Unit unit) : base(unit)
+    public HpPercentDamageReductionEffect(Unit unit, Priority priority) : base(unit, priority)
     {
     }
 

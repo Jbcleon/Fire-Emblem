@@ -4,7 +4,7 @@ namespace Fire_Emblem.Effects.Alters;
 
 public class PerceptiveEffect : BonusEffect
 {
-    public PerceptiveEffect(Unit unitToApply) : base(unitToApply, change: 12, [StatType.Spd])
+    public PerceptiveEffect(Unit unitToApply, Priority priority) : base(unitToApply, change: 12, [StatType.Spd], priority)
     {
     }
 

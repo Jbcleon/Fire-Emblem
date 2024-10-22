@@ -6,8 +6,8 @@ public class PenaltyEffectForAttack : PenaltyEffect
 {
     private readonly AttackType _attackType;
 
-    public PenaltyEffectForAttack(Unit unitToApply, int change, List<StatType> stats, AttackType attackType) : base(
-        unitToApply, change, stats)
+    public PenaltyEffectForAttack(Unit unitToApply, int change, List<StatType> stats, AttackType attackType, Priority priority) : base(
+        unitToApply, change, stats, priority)
     {
         _attackType = attackType;
     }
