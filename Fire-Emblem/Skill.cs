@@ -4,11 +4,13 @@ public class Skill
 {
     private readonly ConditionEffectPairList _primaryConditionEffectPairs;
     private readonly ConditionEffectPairList _damageConditionEffectPairs;
+    private readonly ConditionEffectPairList _finallyConditionEffectPairs;
 
-    public Skill(ConditionEffectPairList primaryConditionEffectPairs, ConditionEffectPairList damageConditionEffectPairs)
+    public Skill(ConditionEffectPairList primaryConditionEffectPairs, ConditionEffectPairList damageConditionEffectPairs, ConditionEffectPairList finallyConditionEffectPairs)
     {
         _primaryConditionEffectPairs = primaryConditionEffectPairs;
         _damageConditionEffectPairs = damageConditionEffectPairs;
+        _finallyConditionEffectPairs = finallyConditionEffectPairs;
     }
 
     public void ApplyPrimaryEffects()
@@ -19,5 +21,9 @@ public class Skill
     public void ApplyDamageEffects()
     {
         _damageConditionEffectPairs.ApplyAll();
+    }
+    public void ApplyFinalyEffects()
+    {
+        _finallyConditionEffectPairs.ApplyAll();
     }
 }

@@ -15,6 +15,13 @@ public class DamageEffectApplier : SkillApplier
             Skills skills = unit.SkillsNames;
             skills.ApplyDamageEffectsOfSkills(unit);
         }
+        for (int i = _units.Count - 1; i >= 0; i--)
+        {
+            Unit unit = _units[i];
+            Skills skills = unit.SkillsNames;
+            skills.ApplyFinallyEffectsOfSkills(unit);
+        }
+
         GenerateLogs();
     }
 

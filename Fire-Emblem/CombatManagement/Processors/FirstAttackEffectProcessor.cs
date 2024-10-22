@@ -42,9 +42,9 @@ public class FirstAttackEffectProcessor : IAttackEffectProcessor
     {
         damage += attackingUnit.AppliedEffectInfo.ExtraDamageAllAttacks;
         damage += attackingUnit.AppliedEffectInfo.ExtraDamageFirstAttack;
-        double reductionAllAttacks = counteringUnit.AppliedEffectInfo.PercentDamageReductionAllAttacks;
-        double reductionFirstAttack = counteringUnit.AppliedEffectInfo.PercentDamageReductionFirstAttack;
-        double newDamage = damage * (1 - reductionAllAttacks) * (1 - reductionFirstAttack);
+        double percentReductionAllAttacks = counteringUnit.AppliedEffectInfo.PercentDamageReductionAllAttacks;
+        double percentReductionFirstAttack = counteringUnit.AppliedEffectInfo.PercentDamageReductionFirstAttack;
+        double newDamage = damage * (1 - percentReductionAllAttacks) * (1 - percentReductionFirstAttack);
         newDamage = Math.Round(newDamage, 9);
         int finalDamage = Convert.ToInt32(Math.Floor(newDamage));
         finalDamage -= counteringUnit.AppliedEffectInfo.AbsoluteDamageReduction;
