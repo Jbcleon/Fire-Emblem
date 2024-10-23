@@ -1,7 +1,6 @@
 using Fire_Emblem.CombatManagement;
 using Fire_Emblem.Enums;
 using Fire_Emblem.Exceptions;
-using Fire_Emblem.Views;
 
 namespace Fire_Emblem;
 

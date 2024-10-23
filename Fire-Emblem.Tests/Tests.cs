@@ -2,8 +2,6 @@
 
 namespace Fire_Emblem.Tests;
 
-using Fire_Emblem;
-
 public class Tests
 {
     [Theory]
