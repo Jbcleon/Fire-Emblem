@@ -22,7 +22,8 @@ public class BaseStatSkillApplier
         {
             if (skillName == BaseStatModifyingSkills.HpPlus15)
             {
-                AlterStatBaseEffect baseEffect = new AlterStatBaseEffect(_unit, 15, new List<StatType> { StatType.HP }, priority: Priority.Primary);
+                AlterStatBaseEffect baseEffect = new AlterStatBaseEffect(_unit, 15, new List<StatType> { StatType.HP },
+                    priority: Priority.Primary);
                 baseEffect.Apply();
                 _unit.SkillsNames.RemoveSkill(BaseStatModifyingSkills.HpPlus15);
             }
@@ -30,7 +31,6 @@ public class BaseStatSkillApplier
             {
                 throw new InvalidSkillNameException();
             }
-
         }
     }
 

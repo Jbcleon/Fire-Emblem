@@ -7,7 +7,8 @@ public class SpecificPercentReductionForAttackEffect : Effect
     private readonly AttackType _attackType;
     private readonly double _percent;
 
-    public SpecificPercentReductionForAttackEffect(Unit unitToApply, double percent, AttackType attackType, Priority priority) :
+    public SpecificPercentReductionForAttackEffect(Unit unitToApply, double percent, AttackType attackType,
+        Priority priority) :
         base(unitToApply, priority)
     {
         _percent = percent;

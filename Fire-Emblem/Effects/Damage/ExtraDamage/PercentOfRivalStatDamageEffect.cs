@@ -7,7 +7,8 @@ public class PercentOfRivalStatDamageEffect : Effect
     private readonly double _percent;
     private readonly StatType _statType;
 
-    public PercentOfRivalStatDamageEffect(Unit unitToApply, StatType statType, double percent, Priority priority) : base(unitToApply, priority)
+    public PercentOfRivalStatDamageEffect(Unit unitToApply, StatType statType, double percent, Priority priority) :
+        base(unitToApply, priority)
     {
         _statType = statType;
         _percent = percent;

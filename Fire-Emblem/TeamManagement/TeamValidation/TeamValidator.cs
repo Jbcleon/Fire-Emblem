@@ -2,8 +2,8 @@ namespace Fire_Emblem.TeamManagement.TeamValidation;
 
 public class TeamValidator
 {
-    private readonly ValidationRules _validationRules;
     private readonly Teams _teams;
+    private readonly ValidationRules _validationRules;
 
     public TeamValidator(Teams teams)
     {

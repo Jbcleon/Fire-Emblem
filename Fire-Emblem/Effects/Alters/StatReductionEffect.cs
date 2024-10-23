@@ -7,7 +7,8 @@ public class StatReductionEffect : Effect
     private readonly double _percent;
     private readonly List<StatType> _stats;
 
-    public StatReductionEffect(Unit unitToApply, double percent, List<StatType> stats, Priority priority) : base(unitToApply, priority)
+    public StatReductionEffect(Unit unitToApply, double percent, List<StatType> stats, Priority priority) : base(
+        unitToApply, priority)
     {
         _stats = stats;
         _percent = percent;

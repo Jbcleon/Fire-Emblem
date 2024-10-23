@@ -6,7 +6,8 @@ public class SpecificPercentReductionAllAttacks : Effect
 {
     private readonly double _percent;
 
-    public SpecificPercentReductionAllAttacks(Unit unitToApply, double percent, Priority priority) : base(unitToApply, priority)
+    public SpecificPercentReductionAllAttacks(Unit unitToApply, double percent, Priority priority) : base(unitToApply,
+        priority)
     {
         _percent = percent;
     }

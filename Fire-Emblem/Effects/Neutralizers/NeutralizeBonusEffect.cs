@@ -4,7 +4,8 @@ namespace Fire_Emblem.Effects.Neutralizers;
 
 public class NeutralizeBonusEffect : NeutralizeEffect
 {
-    public NeutralizeBonusEffect(Unit unitToApply, List<StatType> stats, Priority priority) : base(unitToApply, stats, priority)
+    public NeutralizeBonusEffect(Unit unitToApply, List<StatType> stats, Priority priority) : base(unitToApply, stats,
+        priority)
     {
     }
 

@@ -7,8 +7,8 @@ namespace Fire_Emblem.CombatManagement.RoundManagement;
 
 public class RoundEffectManager
 {
-    private readonly IEffectProcessor _generalEffectProcessor;
     private readonly EffectLogsManager _effectLogsManager;
+    private readonly IEffectProcessor _generalEffectProcessor;
     private readonly List<Unit> _units;
 
     public RoundEffectManager(Unit firstUnit, Unit secondUnit)

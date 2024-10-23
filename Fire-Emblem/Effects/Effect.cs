@@ -5,9 +5,9 @@ namespace Fire_Emblem.Effects;
 
 public abstract class Effect
 {
-    protected readonly Unit UnitToApply;
-    protected readonly EffectInfoManager EffectInfoManager;
     private readonly Priority _priority;
+    protected readonly EffectInfoManager EffectInfoManager;
+    protected readonly Unit UnitToApply;
 
     protected Effect(Unit unitToApply, Priority priority)
     {

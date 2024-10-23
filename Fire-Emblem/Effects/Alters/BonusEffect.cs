@@ -4,7 +4,8 @@ namespace Fire_Emblem.Effects.Alters;
 
 public class BonusEffect : AlterEffect
 {
-    public BonusEffect(Unit unitToApply, int change, List<StatType> stats, Priority priority) : base(unitToApply, change, stats, priority)
+    public BonusEffect(Unit unitToApply, int change, List<StatType> stats, Priority priority) : base(unitToApply,
+        change, stats, priority)
     {
     }
 

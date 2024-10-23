@@ -2,7 +2,8 @@ namespace Fire_Emblem.TeamManagement;
 
 public class TeamsComposition
 {
-    private readonly Dictionary<int, TeamUnitSkillRoster> _teamsComposition = new Dictionary<int, TeamUnitSkillRoster>();
+    private readonly Dictionary<int, TeamUnitSkillRoster>
+        _teamsComposition = new Dictionary<int, TeamUnitSkillRoster>();
 
     public void AddTeamUnitSkillRoster(int playerId, TeamUnitSkillRoster teamUnitSkillRoster)
     {

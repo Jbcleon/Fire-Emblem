@@ -31,12 +31,12 @@ public class Skills
     }
 
 
-    public void PopulateConditionEffectPairsForSkills(ConditionEffectPopulator populator, ConditionEffectPairList conditionEffectPairs)
+    public void PopulateConditionEffectPairsForSkills(ConditionEffectPopulator populator,
+        ConditionEffectPairList conditionEffectPairs)
     {
         foreach (string skillName in _skills)
         {
             populator.BuildEffectConditionPairs(skillName, conditionEffectPairs);
         }
     }
-
 }

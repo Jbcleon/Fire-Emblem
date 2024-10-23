@@ -8,7 +8,8 @@ public class PercentStatDifferenceEffect : Effect
 
     private readonly StatType _statType;
 
-    public PercentStatDifferenceEffect(Unit unitToApply, StatType statType, Priority priority) : base(unitToApply, priority)
+    public PercentStatDifferenceEffect(Unit unitToApply, StatType statType, Priority priority) : base(unitToApply,
+        priority)
     {
         _statType = statType;
     }
