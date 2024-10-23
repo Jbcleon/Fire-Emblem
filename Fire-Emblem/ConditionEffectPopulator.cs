@@ -26,21 +26,27 @@ public class ConditionEffectPopulator
         {
             int atkBonus = 6;
             ICondition condition = new UnitStartCombatCondition(_unit);
-            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, new BonusEffect(_unit, atkBonus, new List<StatType> { StatType.Atk }, priority: Priority.Primary)));
-            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, new BonusEffect(_unit.ActualRival, atkBonus, new List<StatType> { StatType.Atk }, priority: Priority.Primary)));
+            Effect bonusForUnit = new BonusEffect(_unit, atkBonus, new List<StatType> { StatType.Atk },
+                priority: Priority.Primary);
+            Effect bonusForRival =  new BonusEffect(_unit.ActualRival, atkBonus, new List<StatType> { StatType.Atk }, priority: Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusForUnit));
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusForRival));
         }
         else if (skillName == "Will to Win")
         {
             const int bonus = 8;
             const int percent = 50;
-            ICondition condition = new HpBelowPercentCondition(_unit, percent);
-            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, new BonusEffect(_unit, bonus, new List<StatType> { StatType.Atk }, priority: Priority.Primary)));
+            ICondition hpCondition = new HpBelowPercentCondition(_unit, percent);
+            Effect bonusForUnit  = new BonusEffect(_unit, bonus, new List<StatType> { StatType.Atk }, priority: Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(hpCondition, bonusForUnit));
         }
         else if (skillName == "Single-Minded")
         {
             const int change = 8;
-            ICondition condition = new MostRecentOpponentCondition(_unit);
-            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, new BonusEffect(_unit, change, new List<StatType> { StatType.Atk }, priority: Priority.Primary)));
+            ICondition mostRecentOpponentCondition = new MostRecentOpponentCondition(_unit);
+            Effect bonusForUnit = new BonusEffect(_unit, change, new List<StatType> { StatType.Atk },
+                priority: Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(mostRecentOpponentCondition, bonusForUnit));
         }
         else if (skillName == "Ignis")
         {
