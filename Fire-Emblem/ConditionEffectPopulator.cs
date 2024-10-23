@@ -51,55 +51,79 @@ public class ConditionEffectPopulator
         else if (skillName == "Ignis")
         {
             int change = (int)Math.Floor(_unit.BaseStats.GetValue(StatType.Atk) * 0.5);
-            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), new BonusEffectForAttack(_unit, change, new List<StatType> { StatType.Atk },
-                AttackType.FirstAttack, priority: Priority.Primary)));
+            ICondition condition = new TrueCondition();
+            Effect bonusFirsAttack = new BonusEffectForAttack(_unit, change, new List<StatType> { StatType.Atk },
+                AttackType.FirstAttack, priority: Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition , bonusFirsAttack));
         }
         else if (skillName == "Perceptive")
         {
             ICondition condition = new UnitStartCombatCondition(_unit);
-            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, new PerceptiveEffect(_unit, priority: Priority.Primary)));
+            Effect perceptiveEffect =  new PerceptiveEffect(_unit, priority: Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, perceptiveEffect));
         }
         else if (skillName == "Tome Precision")
         {
             const int change = 6;
             ICondition condition = new UnitWeaponCondition(_unit, WeaponType.Magic);
-            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, new BonusEffect(_unit, change, new List<StatType> { StatType.Atk, StatType.Spd }, priority: Priority.Primary)));
+            Effect bonusEffect = new BonusEffect(_unit, change, new List<StatType> { StatType.Atk, StatType.Spd },
+                priority: Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
         }
         else if (skillName == "Attack +6")
         {
             const int change = 6;
-            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), new BonusEffect(_unit, change, new List<StatType> { StatType.Atk }, priority: Priority.Primary)));
+            ICondition condition = new TrueCondition();
+            Effect bonusEffect = new BonusEffect(_unit, change, new List<StatType> { StatType.Atk },
+                priority: Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
         }
         else if (skillName == "Speed +5")
         {
             const int change = 5;
-            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), new BonusEffect(_unit, change, new List<StatType> { StatType.Spd }, priority: Priority.Primary)));
+            ICondition condition = new TrueCondition();
+            Effect bonusEffect = new BonusEffect(_unit, change, new List<StatType> { StatType.Spd },
+                priority: Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
         }
         else if (skillName == "Defense +5")
         {
             const int change = 5;
-            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), new BonusEffect(_unit, change, new List<StatType> { StatType.Def }, priority: Priority.Primary)));
+            ICondition condition = new TrueCondition();
+            Effect bonusEffect = new BonusEffect(_unit, change, new List<StatType> { StatType.Def },
+                priority: Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
         }
         else if (skillName == "Wrath")
         {
-            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), new WrathEffect(_unit, priority: Priority.Primary)));
+            ICondition condition = new TrueCondition();
+            Effect wrathEffect = new WrathEffect(_unit, priority: Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, wrathEffect));
         }
         else if (skillName == "Resolve")
         {
             int percent = 75;
             const int change = 7;
             ICondition condition = new HpBelowPercentCondition(_unit, percent);
-            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, new BonusEffect(_unit, change, new List<StatType> { StatType.Def, StatType.Res }, priority: Priority.Primary)));
+            Effect bonusEffect = new BonusEffect(_unit, change, new List<StatType> { StatType.Def, StatType.Res },
+                priority: Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
         }
         else if (skillName == "Resistance +5")
         {
             const int change = 5;
-            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), new BonusEffect(_unit, change, new List<StatType> { StatType.Res }, priority: Priority.Primary)));
+            ICondition condition = new TrueCondition();
+            Effect bonusEffect = new BonusEffect(_unit, change, new List<StatType> { StatType.Res },
+                priority: Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
         }
         else if (skillName == "Atk/Def +5")
         {
             const int change = 5;
-            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), new BonusEffect(_unit, change, new List<StatType> { StatType.Atk, StatType.Def }, priority: Priority.Primary)));
+            ICondition condition = new TrueCondition();
+            Effect bonusEffect = new BonusEffect(_unit, change, new List<StatType> { StatType.Atk, StatType.Def },
+                priority: Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
         }
         else if (skillName == "Atk/Res +5")
         {
