@@ -32,15 +32,6 @@ public class RoundEffectManager
         DisplayEffects();
     }
 
-    private void ProcessNeutralizers()
-    {
-        foreach (Unit unit in _units)
-        {
-            NeutralizerEffectProcessor neutralizerEffectProcessor = new NeutralizerEffectProcessor(unit);
-            neutralizerEffectProcessor.ProcessNeutralizedEffects();
-        }
-    }
-
     private ConditionEffectPairList GetConditionEffectPairList()
     {
         ConditionEffectPairList conditionEffectPairList = new ConditionEffectPairList();
@@ -53,14 +44,15 @@ public class RoundEffectManager
         return conditionEffectPairList;
     }
 
-    private void DisplayEffects()
+    private void ProcessNeutralizers()
     {
         foreach (Unit unit in _units)
         {
-            SkillsManagerView.ShowEffectLogs(unit);
+            NeutralizerEffectProcessor neutralizerEffectProcessor = new NeutralizerEffectProcessor(unit);
+            neutralizerEffectProcessor.ProcessNeutralizedEffects();
         }
     }
-
+    
     private void ApplyEffects()
     {
         _generalEffectProcessor.Apply();
@@ -69,5 +61,13 @@ public class RoundEffectManager
     public void RevertEffects()
     {
         _generalEffectProcessor.Revert();
+    }
+
+    private void DisplayEffects()
+    {
+        foreach (Unit unit in _units)
+        {
+            SkillsManagerView.ShowEffectLogs(unit);
+        }
     }
 }
