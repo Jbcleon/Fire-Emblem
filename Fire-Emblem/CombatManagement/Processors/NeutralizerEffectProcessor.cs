@@ -29,7 +29,7 @@ public class NeutralizerEffectProcessor
             if (_effectInfo.NeutralizedBonus.GetValue(stat))
             {
                 NeutralizeStatBonus(stat);
-                _effectInfo.NeutralizedBonusEffectsMessages.AddMessage(
+                _effectInfo.NeutralizedBonusEffectsLogs.AddMessage(
                     $"Los bonus de {stat} de {_unitName} fueron neutralizados");
             }
         }
@@ -42,7 +42,7 @@ public class NeutralizerEffectProcessor
             if (_effectInfo.NeutralizedPenalty.GetValue(stat))
             {
                 NeutralizeStatPenalty(stat);
-                _effectInfo.NeutralizedPenaltyEffectsMessages.AddMessage(
+                _effectInfo.NeutralizedPenaltyEffectsLogs.AddMessage(
                     $"Los penalty de {stat} de {_unitName} fueron neutralizados");
             }
         }

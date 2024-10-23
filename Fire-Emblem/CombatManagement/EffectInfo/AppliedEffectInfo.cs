@@ -11,9 +11,9 @@ public class AppliedEffectInfo
 
     public readonly NeutralizerEffectInfo NeutralizedBonus = new NeutralizerEffectInfo();
 
-    public readonly NeutralizedMessages NeutralizedBonusEffectsMessages = new NeutralizedMessages();
+    public readonly NeutralizedLogs NeutralizedBonusEffectsLogs = new NeutralizedLogs();
     public readonly NeutralizerEffectInfo NeutralizedPenalty = new NeutralizerEffectInfo();
-    public readonly NeutralizedMessages NeutralizedPenaltyEffectsMessages = new NeutralizedMessages();
+    public readonly NeutralizedLogs NeutralizedPenaltyEffectsLogs = new NeutralizedLogs();
     public readonly AlterEffectInfo Penalty = new AlterEffectInfo();
 
 
