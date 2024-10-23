@@ -4,18 +4,13 @@ namespace Fire_Emblem.Effects;
 
 public class StatModification
 {
-    private StatType _stat;
+    private readonly StatType _stat;
     private int _value;
 
     public StatModification(StatType stat, int value)
     {
         _stat = stat;
         _value = value;
-    }
-
-    public void ModifyValue(int amount)
-    {
-        _value += amount;
     }
 
     public void SetValue(int newValue)
@@ -28,14 +23,8 @@ public class StatModification
         return _value;
     }
 
-
     public StatType GetStat()
     {
         return _stat;
-    }
-
-    public void SetStat(StatType statType)
-    {
-        _stat = statType;
     }
 }
