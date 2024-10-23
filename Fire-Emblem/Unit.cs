@@ -20,7 +20,7 @@ public class Unit
     public bool FirstCombatCountering = false;
     public bool FirstCombatStarting = false;
     public bool IsStarterUnit;
-    public Unit LastRival = null!;
+    public Unit LastRival;
     public bool WeaponAdvantage;
 
     public Unit(Skills skillsNames, int teamId, Stats baseStats,
