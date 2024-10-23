@@ -22,13 +22,7 @@ public class ConditionEffectPopulator
 
     public void BuildEffectConditionPairs(string skillName,  ConditionEffectPairList conditionEffectPairs)
     {
-        if (skillName == "HP +15")
-        {
-            int change = 15;
-            Effect effect = new AlterStatBaseEffect(_unit, change, new List<StatType> { StatType.HP }, priority: Priority.Primary);
-            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(new TrueCondition(), effect));
-        }
-        else if (skillName == "Fair Fight")
+        if (skillName == "Fair Fight")
         {
             int atkBonus = 6;
             ICondition condition = new UnitStartCombatCondition(_unit);
