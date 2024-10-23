@@ -8,12 +8,7 @@ public class NeutralizerEffectLogsGenerator : EffectLogsGenerator
 
     public override void GenerateLogs()
     {
-        IEnumerable<string> logs = EffectInfo.NeutralizedBonusEffectsMessages.GetMessages()
-            .Concat(EffectInfo.NeutralizedPenaltyEffectsMessages.GetMessages());
-
-        foreach (string log in logs)
-        {
-            Unit.EffectLogs.AddLog($"{log}");
-        }
+        EffectInfo.NeutralizedBonusEffectsMessages.AddLogs(Unit.EffectLogs);
+        EffectInfo.NeutralizedPenaltyEffectsMessages.AddLogs(Unit.EffectLogs);
     }
 }

@@ -9,8 +9,11 @@ public class NeutralizedMessages
         _messages.Add(message);
     }
 
-    public IReadOnlyList<string> GetMessages()
+    public void AddLogs(EffectLogs effectLogs)
     {
-        return _messages.AsReadOnly();
+        foreach (string log in _messages)
+        {
+            effectLogs.AddLog(log);
+        }
     }
 }
