@@ -13,14 +13,13 @@ public class ConditionEffectPairList
 
     public void ApplyEffectsByPriority(Priority priority)
     {
-        for (int i = _conditionEffectPairs.Count - 1; i >= 0; i--)
+        foreach (ConditionEffectPair pair in _conditionEffectPairs.AsEnumerable().Reverse())
         {
-            ConditionEffectPair pair = _conditionEffectPairs[i];
-            Priority effectPriority = pair.GetEffectPriority();
-            if (effectPriority == priority)
+            if (pair.GetEffectPriority() == priority)
             {
                 pair.Apply();
             }
         }
     }
+
 }
