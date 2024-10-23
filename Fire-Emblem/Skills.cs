@@ -31,33 +31,12 @@ public class Skills
     }
 
 
-    public void ApplyPrimaryEffectsOfSkills(Unit unit)
+    public void PopulateConditionEffectPairsForSkills(ConditionEffectPopulator populator, ConditionEffectPairList conditionEffectPairs)
     {
-        SkillBuilder skillBuilder = new SkillBuilder(unit);
         foreach (string skillName in _skills)
         {
-            Skill skill = skillBuilder.CreateSkill(skillName);
-            skill.ApplyPrimaryEffects();
+            populator.BuildEffectConditionPairs(skillName, conditionEffectPairs);
         }
     }
 
-    public void ApplyDamageEffectsOfSkills(Unit unit)
-    {
-        SkillBuilder skillBuilder = new SkillBuilder(unit);
-        foreach (string skillName in _skills)
-        {
-            Skill skill = skillBuilder.CreateSkill(skillName);
-            skill.ApplyDamageEffects();
-        }
-    }
-
-    public void ApplyFinallyDamageEffectsOfSkills(Unit unit)
-    {
-        SkillBuilder skillBuilder = new SkillBuilder(unit);
-        foreach (string skillName in _skills)
-        {
-            Skill skill = skillBuilder.CreateSkill(skillName);
-            skill.ApplyFinallyDamageEffects();
-        }
-    }
 }

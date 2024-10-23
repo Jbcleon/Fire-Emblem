@@ -64,15 +64,6 @@ public class Units
         return unitsNameSet;
     }
 
-
-    public void DisplayEffects()
-    {
-        foreach (Unit unit in _units)
-        {
-            SkillsManagerView.ShowEffectLogs(unit);
-        }
-    }
-
     public void ValidateSkills()
     {
         foreach (Unit unit in _units)

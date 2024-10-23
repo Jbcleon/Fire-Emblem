@@ -3,9 +3,9 @@ using Fire_Emblem.Enums;
 
 namespace Fire_Emblem.CombatManagement.EffectLogsGenerators;
 
-public class AlterEffectLogsesGenerator : EffectLogsGenerator
+public class AlterEffectLogsGenerator : EffectLogsGenerator
 {
-    public AlterEffectLogsesGenerator(Unit unit) : base(unit)
+    public AlterEffectLogsGenerator(Unit unit) : base(unit)
     {
     }
 

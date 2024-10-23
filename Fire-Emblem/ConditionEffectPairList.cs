@@ -1,3 +1,5 @@
+using Fire_Emblem.Enums;
+
 namespace Fire_Emblem;
 
 public class ConditionEffectPairList
@@ -9,11 +11,16 @@ public class ConditionEffectPairList
         _conditionEffectPairs.Add(pair);
     }
 
-    public void ApplyAll()
+    public void ApplyEffectsByPriority(Priority priority)
     {
-        foreach (ConditionEffectPair pair in _conditionEffectPairs)
+        for (int i = _conditionEffectPairs.Count - 1; i >= 0; i--)
         {
-            pair.Apply();
+            ConditionEffectPair pair = _conditionEffectPairs[i];
+            Priority effectPriority = pair.GetEffectPriority();
+            if (effectPriority == priority)
+            {
+                pair.Apply();
+            }
         }
     }
 }

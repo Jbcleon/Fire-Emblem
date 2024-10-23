@@ -1,26 +1,67 @@
+using Fire_Emblem.CombatManagement.EffectLogsGenerators;
 using Fire_Emblem.CombatManagement.Processors;
+using Fire_Emblem.Enums;
+using Fire_Emblem.Views;
 
 namespace Fire_Emblem.CombatManagement.RoundManagement;
 
 public class RoundEffectManager
 {
     private readonly IEffectProcessor _generalEffectProcessor;
-    private readonly Units _units;
+    private readonly EffectLogsManager _effectLogsManager;
+    private readonly List<Unit> _units;
 
     public RoundEffectManager(Unit firstUnit, Unit secondUnit)
     {
-        _units = new Units();
-        _units.AddUnit(firstUnit);
-        _units.AddUnit(secondUnit);
+        _units = new List<Unit> { firstUnit, secondUnit };
         _generalEffectProcessor = new GeneralEffectProcessor(firstUnit, secondUnit);
+        _effectLogsManager = new EffectLogsManager(firstUnit, secondUnit);
     }
 
-    public void DisplayEffects()
+    public void HandleEffects()
     {
-        _units.DisplayEffects();
+        ConditionEffectPairList conditionEffectPairList = GetConditionEffectPairList();
+        conditionEffectPairList.ApplyEffectsByPriority(Priority.Primary);
+        _effectLogsManager.GenerateAlterEffectLogs();
+        ProcessNeutralizers();
+        _effectLogsManager.GenerateNeutralizerEffectLogs();
+        ApplyEffects();
+        conditionEffectPairList.ApplyEffectsByPriority(Priority.Secondary);
+        conditionEffectPairList.ApplyEffectsByPriority(Priority.Tertiary);
+        _effectLogsManager.GenerateDamageEffectLogs();
+        DisplayEffects();
     }
 
-    public void ApplyEffects()
+    private void ProcessNeutralizers()
+    {
+        foreach (Unit unit in _units)
+        {
+            NeutralizerEffectProcessor neutralizerEffectProcessor = new NeutralizerEffectProcessor(unit);
+            neutralizerEffectProcessor.ProcessNeutralizedEffects();
+        }
+    }
+
+    private ConditionEffectPairList GetConditionEffectPairList()
+    {
+        ConditionEffectPairList conditionEffectPairList = new ConditionEffectPairList();
+        foreach (Unit unit in _units)
+        {
+            ConditionEffectPopulator conditionEffectPopulator = new ConditionEffectPopulator(unit);
+            unit.SkillsNames.PopulateConditionEffectPairsForSkills(conditionEffectPopulator, conditionEffectPairList);
+        }
+
+        return conditionEffectPairList;
+    }
+
+    private void DisplayEffects()
+    {
+        foreach (Unit unit in _units)
+        {
+            SkillsManagerView.ShowEffectLogs(unit);
+        }
+    }
+
+    private void ApplyEffects()
     {
         _generalEffectProcessor.Apply();
     }

@@ -7,14 +7,19 @@ public abstract class Effect
 {
     protected readonly Unit UnitToApply;
     protected readonly EffectInfoManager EffectInfoManager;
-    protected readonly Priority Priority;
+    private readonly Priority _priority;
 
     protected Effect(Unit unitToApply, Priority priority)
     {
         UnitToApply = unitToApply;
-        Priority = priority;
+        _priority = priority;
         EffectInfoManager = new EffectInfoManager(unitToApply.AppliedEffectInfo);
     }
 
     public abstract void Apply();
+
+    public Priority GetPrority()
+    {
+        return _priority;
+    }
 }

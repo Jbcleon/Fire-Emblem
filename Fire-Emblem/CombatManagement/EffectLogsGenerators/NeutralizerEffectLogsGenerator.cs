@@ -1,8 +1,8 @@
 namespace Fire_Emblem.CombatManagement.EffectLogsGenerators;
 
-public class NeutralizerEffectLogsesGenerator : EffectLogsGenerator
+public class NeutralizerEffectLogsGenerator : EffectLogsGenerator
 {
-    public NeutralizerEffectLogsesGenerator(Unit unit) : base(unit)
+    public NeutralizerEffectLogsGenerator(Unit unit) : base(unit)
     {
     }
 

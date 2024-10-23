@@ -1,3 +1,5 @@
+using Fire_Emblem.Effects.Alters;
+using Fire_Emblem.Enums;
 using Fire_Emblem.Exceptions;
 
 namespace Fire_Emblem.CombatManagement;
@@ -16,13 +18,12 @@ public class BaseStatSkillApplier
     public void ApplyBaseStatModifyingSkills()
     {
         List<string> baseStatModifyingSkills = GetBaseStatModifyingSkills();
-        SkillBuilder skillBuilder = new SkillBuilder(_unit);
         foreach (string skillName in baseStatModifyingSkills)
         {
-            Skill skill;
             if (skillName == BaseStatModifyingSkills.HpPlus15)
             {
-                skill = skillBuilder.CreateSkill(BaseStatModifyingSkills.HpPlus15);
+                AlterStatBaseEffect baseEffect = new AlterStatBaseEffect(_unit, 15, new List<StatType> { StatType.HP }, priority: Priority.Primary);
+                baseEffect.Apply();
                 _unit.SkillsNames.RemoveSkill(BaseStatModifyingSkills.HpPlus15);
             }
             else
@@ -30,7 +31,6 @@ public class BaseStatSkillApplier
                 throw new InvalidSkillNameException();
             }
 
-            skill.ApplyPrimaryEffects();
         }
     }
 

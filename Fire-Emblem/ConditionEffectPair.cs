@@ -1,24 +1,30 @@
 using Fire_Emblem.Conditions;
 using Fire_Emblem.Effects;
+using Fire_Emblem.Enums;
 
 namespace Fire_Emblem;
 
 public class ConditionEffectPair
 {
     private readonly ICondition _condition;
-    private readonly EffectCollection _effects;
+    private readonly Effect _effect;
 
-    public ConditionEffectPair(ICondition condition, EffectCollection effects)
+    public ConditionEffectPair(ICondition condition, Effect effect)
     {
         _condition = condition;
-        _effects = effects;
+        _effect = effect;
     }
 
     public void Apply()
     {
         if (_condition.IsMet())
         {
-            _effects.ApplyEffects();
+            _effect.Apply();
         }
+    }
+
+    public Priority GetEffectPriority()
+    {
+        return _effect.GetPrority();
     }
 }
