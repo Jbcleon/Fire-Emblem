@@ -6,7 +6,7 @@ public class BonusEffectForAttack : BonusEffect
 {
     private readonly AttackType _attackType;
 
-    public BonusEffectForAttack(Unit unitToApply, int change, List<StatType> stats, AttackType attackType,
+    public BonusEffectForAttack(Unit unitToApply, int change, StatType[] stats, AttackType attackType,
         Priority priority) : base(
         unitToApply, change, stats, priority)
     {

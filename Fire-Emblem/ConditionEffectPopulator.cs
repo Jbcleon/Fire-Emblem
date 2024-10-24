@@ -26,9 +26,9 @@ public class ConditionEffectPopulator
         {
             const int atkBonus = 6;
             ICondition condition = new UnitStartCombatCondition(_unit);
-            Effect bonusForUnit = new BonusEffect(_unit, atkBonus, new List<StatType> { StatType.Atk },
+            Effect bonusForUnit = new BonusEffect(_unit, atkBonus, new StatType[] { StatType.Atk },
                 priority: Priority.Primary);
-            Effect bonusForRival = new BonusEffect(_unit.ActualRival, atkBonus, new List<StatType> { StatType.Atk },
+            Effect bonusForRival = new BonusEffect(_unit.ActualRival, atkBonus, new StatType[] { StatType.Atk },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusForUnit));
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusForRival));
@@ -38,7 +38,7 @@ public class ConditionEffectPopulator
             const int bonus = 8;
             const int percent = 50;
             ICondition hpCondition = new HpBelowPercentCondition(_unit, percent);
-            Effect bonusForUnit = new BonusEffect(_unit, bonus, new List<StatType> { StatType.Atk },
+            Effect bonusForUnit = new BonusEffect(_unit, bonus, new StatType[] { StatType.Atk },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(hpCondition, bonusForUnit));
         }
@@ -46,7 +46,7 @@ public class ConditionEffectPopulator
         {
             const int change = 8;
             ICondition mostRecentOpponentCondition = new MostRecentOpponentCondition(_unit);
-            Effect bonusForUnit = new BonusEffect(_unit, change, new List<StatType> { StatType.Atk },
+            Effect bonusForUnit = new BonusEffect(_unit, change, new StatType[] { StatType.Atk },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(mostRecentOpponentCondition,
                 bonusForUnit));
@@ -55,7 +55,7 @@ public class ConditionEffectPopulator
         {
             int change = (int)Math.Floor(_unit.BaseStats.GetValue(StatType.Atk) * 0.5);
             ICondition condition = new TrueCondition();
-            Effect bonusFirsAttack = new BonusEffectForAttack(_unit, change, new List<StatType> { StatType.Atk },
+            Effect bonusFirsAttack = new BonusEffectForAttack(_unit, change, new StatType[] { StatType.Atk },
                 AttackType.FirstAttack, priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusFirsAttack));
         }
@@ -69,7 +69,7 @@ public class ConditionEffectPopulator
         {
             const int change = 6;
             ICondition condition = new UnitWeaponCondition(_unit, WeaponType.Magic);
-            Effect bonusEffect = new BonusEffect(_unit, change, new List<StatType> { StatType.Atk, StatType.Spd },
+            Effect bonusEffect = new BonusEffect(_unit, change, new StatType[] { StatType.Atk, StatType.Spd },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
         }
@@ -77,7 +77,7 @@ public class ConditionEffectPopulator
         {
             const int change = 6;
             ICondition condition = new TrueCondition();
-            Effect bonusEffect = new BonusEffect(_unit, change, new List<StatType> { StatType.Atk },
+            Effect bonusEffect = new BonusEffect(_unit, change, new StatType[] { StatType.Atk },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
         }
@@ -85,7 +85,7 @@ public class ConditionEffectPopulator
         {
             const int change = 5;
             ICondition condition = new TrueCondition();
-            Effect bonusEffect = new BonusEffect(_unit, change, new List<StatType> { StatType.Spd },
+            Effect bonusEffect = new BonusEffect(_unit, change, new StatType[] { StatType.Spd },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
         }
@@ -93,7 +93,7 @@ public class ConditionEffectPopulator
         {
             const int change = 5;
             ICondition condition = new TrueCondition();
-            Effect bonusEffect = new BonusEffect(_unit, change, new List<StatType> { StatType.Def },
+            Effect bonusEffect = new BonusEffect(_unit, change, new StatType[] { StatType.Def },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
         }
@@ -108,7 +108,7 @@ public class ConditionEffectPopulator
             int percent = 75;
             const int change = 7;
             ICondition condition = new HpBelowPercentCondition(_unit, percent);
-            Effect bonusEffect = new BonusEffect(_unit, change, new List<StatType> { StatType.Def, StatType.Res },
+            Effect bonusEffect = new BonusEffect(_unit, change, new StatType[] { StatType.Def, StatType.Res },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
         }
@@ -116,7 +116,7 @@ public class ConditionEffectPopulator
         {
             const int change = 5;
             ICondition condition = new TrueCondition();
-            Effect bonusEffect = new BonusEffect(_unit, change, new List<StatType> { StatType.Res },
+            Effect bonusEffect = new BonusEffect(_unit, change, new StatType[] { StatType.Res },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
         }
@@ -124,7 +124,7 @@ public class ConditionEffectPopulator
         {
             const int change = 5;
             ICondition condition = new TrueCondition();
-            Effect bonusEffect = new BonusEffect(_unit, change, new List<StatType> { StatType.Atk, StatType.Def },
+            Effect bonusEffect = new BonusEffect(_unit, change, new StatType[] { StatType.Atk, StatType.Def },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
         }
@@ -132,7 +132,7 @@ public class ConditionEffectPopulator
         {
             const int change = 5;
             ICondition condition = new TrueCondition();
-            Effect bonusEffect = new BonusEffect(_unit, change, new List<StatType> { StatType.Atk, StatType.Res },
+            Effect bonusEffect = new BonusEffect(_unit, change, new StatType[] { StatType.Atk, StatType.Res },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
         }
@@ -140,7 +140,7 @@ public class ConditionEffectPopulator
         {
             const int change = 5;
             ICondition condition = new TrueCondition();
-            Effect bonusEffect = new BonusEffect(_unit, change, new List<StatType> { StatType.Spd, StatType.Res },
+            Effect bonusEffect = new BonusEffect(_unit, change, new StatType[] { StatType.Spd, StatType.Res },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
         }
@@ -152,7 +152,7 @@ public class ConditionEffectPopulator
                 new UnitStartCombatCondition(_unit),
                 new UnitWeaponCondition(_unit, WeaponType.Sword)
             });
-            Effect bonusEffect = new BonusEffect(_unit, change, new List<StatType> { StatType.Atk, StatType.Spd },
+            Effect bonusEffect = new BonusEffect(_unit, change, new StatType[] { StatType.Atk, StatType.Spd },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
         }
@@ -161,7 +161,7 @@ public class ConditionEffectPopulator
         {
             const int change = 8;
             ICondition condition = new UnitStartCombatCondition(_unit);
-            Effect bonusEffect = new BonusEffect(_unit, change, new List<StatType> { StatType.Atk },
+            Effect bonusEffect = new BonusEffect(_unit, change, new StatType[] { StatType.Atk },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
         }
@@ -170,7 +170,7 @@ public class ConditionEffectPopulator
         {
             const int change = 8;
             ICondition condition = new UnitStartCombatCondition(_unit);
-            Effect bonusEffect = new BonusEffect(_unit, change, new List<StatType> { StatType.Def },
+            Effect bonusEffect = new BonusEffect(_unit, change, new StatType[] { StatType.Def },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
         }
@@ -179,7 +179,7 @@ public class ConditionEffectPopulator
         {
             const int change = 8;
             ICondition condition = new UnitStartCombatCondition(_unit);
-            Effect bonusEffect = new BonusEffect(_unit, change, new List<StatType> { StatType.Spd },
+            Effect bonusEffect = new BonusEffect(_unit, change, new StatType[] { StatType.Spd },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
         }
@@ -188,7 +188,7 @@ public class ConditionEffectPopulator
         {
             const int change = 8;
             ICondition condition = new UnitStartCombatCondition(_unit);
-            Effect bonusEffect = new BonusEffect(_unit, change, new List<StatType> { StatType.Res },
+            Effect bonusEffect = new BonusEffect(_unit, change, new StatType[] { StatType.Res },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
         }
@@ -197,7 +197,7 @@ public class ConditionEffectPopulator
         {
             const int change = 6;
             ICondition condition = new UnitStartCombatCondition(_unit);
-            Effect bonusEffect = new BonusEffect(_unit, change, new List<StatType> { StatType.Atk, StatType.Spd },
+            Effect bonusEffect = new BonusEffect(_unit, change, new StatType[] { StatType.Atk, StatType.Spd },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
         }
@@ -206,7 +206,7 @@ public class ConditionEffectPopulator
         {
             const int change = 6;
             ICondition condition = new UnitStartCombatCondition(_unit);
-            Effect bonusEffect = new BonusEffect(_unit, change, new List<StatType> { StatType.Atk, StatType.Def },
+            Effect bonusEffect = new BonusEffect(_unit, change, new StatType[] { StatType.Atk, StatType.Def },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
         }
@@ -215,7 +215,7 @@ public class ConditionEffectPopulator
         {
             const int change = 6;
             ICondition condition = new UnitStartCombatCondition(_unit);
-            Effect bonusEffect = new BonusEffect(_unit, change, new List<StatType> { StatType.Atk, StatType.Res },
+            Effect bonusEffect = new BonusEffect(_unit, change, new StatType[] { StatType.Atk, StatType.Res },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
         }
@@ -224,7 +224,7 @@ public class ConditionEffectPopulator
         {
             const int change = 6;
             ICondition condition = new UnitStartCombatCondition(_unit);
-            Effect bonusEffect = new BonusEffect(_unit, change, new List<StatType> { StatType.Spd, StatType.Def },
+            Effect bonusEffect = new BonusEffect(_unit, change, new StatType[] { StatType.Spd, StatType.Def },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
         }
@@ -232,7 +232,7 @@ public class ConditionEffectPopulator
         {
             const int change = 6;
             ICondition condition = new UnitStartCombatCondition(_unit);
-            Effect bonusEffect = new BonusEffect(_unit, change, new List<StatType> { StatType.Spd, StatType.Res },
+            Effect bonusEffect = new BonusEffect(_unit, change, new StatType[] { StatType.Spd, StatType.Res },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
         }
@@ -240,7 +240,7 @@ public class ConditionEffectPopulator
         {
             const int change = 6;
             ICondition condition = new UnitStartCombatCondition(_unit);
-            Effect bonusEffect = new BonusEffect(_unit, change, new List<StatType> { StatType.Def, StatType.Res },
+            Effect bonusEffect = new BonusEffect(_unit, change, new StatType[] { StatType.Def, StatType.Res },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
         }
@@ -249,31 +249,34 @@ public class ConditionEffectPopulator
         {
             const int change = 10;
             const int percent = 80;
-            List<StatType> statTypes = new List<StatType>();
-
+            StatType[] statTypes;
             if (skillName == "Brazen Atk/Spd")
             {
-                statTypes.AddRange(new[] { StatType.Atk, StatType.Spd });
+                statTypes = new StatType[]{ StatType.Atk, StatType.Spd };
             }
             else if (skillName == "Brazen Atk/Def")
             {
-                statTypes.AddRange(new[] { StatType.Atk, StatType.Def });
+                statTypes = new StatType[]{ StatType.Atk, StatType.Def };
             }
             else if (skillName == "Brazen Atk/Res")
             {
-                statTypes.AddRange(new[] { StatType.Atk, StatType.Res });
+                statTypes = new StatType[]{ StatType.Atk, StatType.Res };
             }
             else if (skillName == "Brazen Spd/Def")
             {
-                statTypes.AddRange(new[] { StatType.Spd, StatType.Def });
+                statTypes = new StatType[]{ StatType.Spd, StatType.Def };
             }
             else if (skillName == "Brazen Spd/Res")
             {
-                statTypes.AddRange(new[] { StatType.Spd, StatType.Res });
+                statTypes = new StatType[]{ StatType.Spd, StatType.Res };
             }
             else if (skillName == "Brazen Def/Res")
             {
-                statTypes.AddRange(new[] { StatType.Def, StatType.Res });
+                statTypes = new StatType[]{ StatType.Def, StatType.Res };
+            }
+            else
+            {
+                throw new InvalidSkillNameException();
             }
 
             ICondition condition = new HpBelowPercentCondition(_unit, percent);
@@ -285,23 +288,27 @@ public class ConditionEffectPopulator
         {
             const int change = 6;
             const int advantage = 3;
-            List<StatType> statTypes = new List<StatType>();
+            StatType[] statTypes;
 
             if (skillName == "Fire Boost")
             {
-                statTypes.Add(StatType.Atk);
+                statTypes = new StatType[]{StatType.Atk};
             }
             else if (skillName == "Wind Boost")
             {
-                statTypes.Add(StatType.Spd);
+                statTypes = new StatType[]{StatType.Spd};
             }
             else if (skillName == "Earth Boost")
             {
-                statTypes.Add(StatType.Def);
+                statTypes = new StatType[] { StatType.Def };
             }
             else if (skillName == "Water Boost")
             {
-                statTypes.Add(StatType.Res);
+                statTypes = new StatType[]{StatType.Res};
+            }
+            else
+            {
+                throw new InvalidSkillNameException();
             }
 
             ICondition condition = new HpAdvantageCondition(_unit, _unit.ActualRival, advantage);
@@ -317,7 +324,7 @@ public class ConditionEffectPopulator
                 new ChaosStyleCondition(_unit, _unit.ActualRival),
                 new UnitStartCombatCondition(_unit)
             });
-            Effect bonusEffect = new BonusEffect(_unit, change, new List<StatType> { StatType.Spd },
+            Effect bonusEffect = new BonusEffect(_unit, change, new StatType[] { StatType.Spd },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
         }
@@ -326,7 +333,7 @@ public class ConditionEffectPopulator
         {
             const int change = 4;
             ICondition condition = new UnitStartCombatCondition(_unit);
-            Effect penaltyEffect = new PenaltyEffect(_unit.ActualRival, change, new List<StatType> { StatType.Spd },
+            Effect penaltyEffect = new PenaltyEffect(_unit.ActualRival, change, new StatType[] { StatType.Spd },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, penaltyEffect));
         }
@@ -334,7 +341,7 @@ public class ConditionEffectPopulator
         {
             const int change = 4;
             ICondition condition = new UnitStartCombatCondition(_unit.ActualRival);
-            Effect penaltyEffect = new PenaltyEffect(_unit.ActualRival, change, new List<StatType> { StatType.Atk },
+            Effect penaltyEffect = new PenaltyEffect(_unit.ActualRival, change, new StatType[] { StatType.Atk },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, penaltyEffect));
         }
@@ -342,7 +349,7 @@ public class ConditionEffectPopulator
         {
             const int change = 8;
             ICondition condition = new GenderCondition(_unit.ActualRival, GenderType.Male);
-            Effect penaltyEffect = new PenaltyEffect(_unit.ActualRival, change, new List<StatType> { StatType.Spd },
+            Effect penaltyEffect = new PenaltyEffect(_unit.ActualRival, change, new StatType[] { StatType.Spd },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, penaltyEffect));
         }
@@ -350,7 +357,7 @@ public class ConditionEffectPopulator
         {
             const int change = 8;
             ICondition condition = new GenderCondition(_unit.ActualRival, GenderType.Male);
-            Effect penaltyEffect = new PenaltyEffect(_unit.ActualRival, change, new List<StatType> { StatType.Atk },
+            Effect penaltyEffect = new PenaltyEffect(_unit.ActualRival, change, new StatType[] { StatType.Atk },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, penaltyEffect));
         }
@@ -360,7 +367,7 @@ public class ConditionEffectPopulator
             const int change = 3;
             ICondition condition = new MostRecentOpponentCondition(_unit);
             Effect penaltyEffect = new PenaltyEffect(_unit.ActualRival, change,
-                new List<StatType> { StatType.Atk, StatType.Spd }, priority: Priority.Primary);
+                new StatType[] { StatType.Atk, StatType.Spd }, priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, penaltyEffect));
         }
         else if (skillName == "Luna")
@@ -375,14 +382,14 @@ public class ConditionEffectPopulator
             ICondition condition = new OrCondition(new List<ICondition>
                 { new UnitStartCombatCondition(_unit.ActualRival), new HpFullCondition(_unit.ActualRival) });
             Effect penaltyEffect = new PenaltyEffect(_unit.ActualRival, change,
-                new List<StatType> { StatType.Atk, StatType.Def }, priority: Priority.Primary);
+                new StatType[] { StatType.Atk, StatType.Def }, priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, penaltyEffect));
         }
         else if (skillName == "Beorc's Blessing")
         {
             ICondition condition = new TrueCondition();
             Effect neutralizeBonusEffect = new NeutralizeBonusEffect(_unit.ActualRival,
-                new List<StatType> { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res },
+                new StatType[] { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, neutralizeBonusEffect));
         }
@@ -390,7 +397,7 @@ public class ConditionEffectPopulator
         {
             ICondition condition = new TrueCondition();
             Effect neutralizePenaltyEffect = new NeutralizePenaltyEffect(_unit,
-                new List<StatType> { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res },
+                new StatType[] { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, neutralizePenaltyEffect));
         }
@@ -421,9 +428,9 @@ public class ConditionEffectPopulator
                 weaponType = WeaponType.Bow;
 
             ICondition condition = new UnitWeaponCondition(_unit, weaponType);
-            Effect bonusEffect = new BonusEffect(_unit, spdChange, new List<StatType> { StatType.Spd },
+            Effect bonusEffect = new BonusEffect(_unit, spdChange, new StatType[] { StatType.Spd },
                 priority: Priority.Primary);
-            Effect penaltyEffect = new PenaltyEffect(_unit, atkPenalty, new List<StatType> { StatType.Atk },
+            Effect penaltyEffect = new PenaltyEffect(_unit, atkPenalty, new StatType[] { StatType.Atk },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, penaltyEffect));
@@ -442,9 +449,9 @@ public class ConditionEffectPopulator
                 weaponType = WeaponType.Axe;
 
             ICondition condition = new UnitWeaponCondition(_unit, weaponType);
-            Effect bonusEffect = new BonusEffect(_unit, atkChange, new List<StatType> { StatType.Atk },
+            Effect bonusEffect = new BonusEffect(_unit, atkChange, new StatType[] { StatType.Atk },
                 priority: Priority.Primary);
-            Effect penaltyEffect = new PenaltyEffect(_unit, defPenalty, new List<StatType> { StatType.Def },
+            Effect penaltyEffect = new PenaltyEffect(_unit, defPenalty, new StatType[] { StatType.Def },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, penaltyEffect));
@@ -461,9 +468,9 @@ public class ConditionEffectPopulator
                 weaponType = WeaponType.Bow;
 
             ICondition condition = new UnitWeaponCondition(_unit, weaponType);
-            Effect bonusEffect = new BonusEffect(_unit, atkChange, new List<StatType> { StatType.Atk },
+            Effect bonusEffect = new BonusEffect(_unit, atkChange, new StatType[] { StatType.Atk },
                 priority: Priority.Primary);
-            Effect penaltyEffect = new PenaltyEffect(_unit, resPenalty, new List<StatType> { StatType.Res },
+            Effect penaltyEffect = new PenaltyEffect(_unit, resPenalty, new StatType[] { StatType.Res },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, penaltyEffect));
@@ -481,10 +488,10 @@ public class ConditionEffectPopulator
                     new UnitWeaponCondition(_unit.ActualRival, WeaponType.Axe)
                 })
             });
-            Effect bonusEffect = new BonusEffect(_unit, change, new List<StatType> { StatType.Def, StatType.Res },
+            Effect bonusEffect = new BonusEffect(_unit, change, new StatType[] { StatType.Def, StatType.Res },
                 priority: Priority.Primary);
             Effect neutralizeBonusEffect = new NeutralizeBonusEffect(_unit.ActualRival,
-                new List<StatType> { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res },
+                new StatType[] { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, neutralizeBonusEffect));
@@ -501,10 +508,10 @@ public class ConditionEffectPopulator
                     new UnitWeaponCondition(_unit.ActualRival, WeaponType.Bow)
                 })
             });
-            Effect bonusEffect = new BonusEffect(_unit, change, new List<StatType> { StatType.Def, StatType.Res },
+            Effect bonusEffect = new BonusEffect(_unit, change, new StatType[] { StatType.Def, StatType.Res },
                 priority: Priority.Primary);
             Effect neutralizeBonusEffect = new NeutralizeBonusEffect(_unit.ActualRival,
-                new List<StatType> { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res },
+                new StatType[] { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, neutralizeBonusEffect));
@@ -514,9 +521,9 @@ public class ConditionEffectPopulator
             int change = 3;
             ICondition condition = new TrueCondition();
             Effect penaltyEffect = new PenaltyEffect(_unit.ActualRival, change,
-                new List<StatType> { StatType.Atk, StatType.Spd }, priority: Priority.Primary);
+                new StatType[] { StatType.Atk, StatType.Spd }, priority: Priority.Primary);
             Effect neutralizeBonusEffect = new NeutralizeBonusEffect(_unit.ActualRival,
-                new List<StatType> { StatType.Atk, StatType.Spd }, priority: Priority.Primary);
+                new StatType[] { StatType.Atk, StatType.Spd }, priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, penaltyEffect));
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, neutralizeBonusEffect));
         }
@@ -525,9 +532,9 @@ public class ConditionEffectPopulator
             int change = 3;
             ICondition condition = new TrueCondition();
             Effect penaltyEffect = new PenaltyEffect(_unit.ActualRival, change,
-                new List<StatType> { StatType.Atk, StatType.Def }, priority: Priority.Primary);
+                new StatType[] { StatType.Atk, StatType.Def }, priority: Priority.Primary);
             Effect neutralizeBonusEffect = new NeutralizeBonusEffect(_unit.ActualRival,
-                new List<StatType> { StatType.Atk, StatType.Def }, priority: Priority.Primary);
+                new StatType[] { StatType.Atk, StatType.Def }, priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, penaltyEffect));
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, neutralizeBonusEffect));
         }
@@ -536,9 +543,9 @@ public class ConditionEffectPopulator
             int change = 3;
             ICondition condition = new TrueCondition();
             Effect penaltyEffect = new PenaltyEffect(_unit.ActualRival, change,
-                new List<StatType> { StatType.Atk, StatType.Res }, priority: Priority.Primary);
+                new StatType[] { StatType.Atk, StatType.Res }, priority: Priority.Primary);
             Effect neutralizeBonusEffect = new NeutralizeBonusEffect(_unit.ActualRival,
-                new List<StatType> { StatType.Atk, StatType.Res }, priority: Priority.Primary);
+                new StatType[] { StatType.Atk, StatType.Res }, priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, penaltyEffect));
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, neutralizeBonusEffect));
         }
@@ -547,9 +554,9 @@ public class ConditionEffectPopulator
             int change = 3;
             ICondition condition = new TrueCondition();
             Effect penaltyEffect = new PenaltyEffect(_unit.ActualRival, change,
-                new List<StatType> { StatType.Spd, StatType.Def }, priority: Priority.Primary);
+                new StatType[] { StatType.Spd, StatType.Def }, priority: Priority.Primary);
             Effect neutralizeBonusEffect = new NeutralizeBonusEffect(_unit.ActualRival,
-                new List<StatType> { StatType.Spd, StatType.Def }, priority: Priority.Primary);
+                new StatType[] { StatType.Spd, StatType.Def }, priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, penaltyEffect));
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, neutralizeBonusEffect));
         }
@@ -558,9 +565,9 @@ public class ConditionEffectPopulator
             int change = 3;
             ICondition condition = new TrueCondition();
             Effect penaltyEffect = new PenaltyEffect(_unit.ActualRival, change,
-                new List<StatType> { StatType.Spd, StatType.Res }, priority: Priority.Primary);
+                new StatType[] { StatType.Spd, StatType.Res }, priority: Priority.Primary);
             Effect neutralizeBonusEffect = new NeutralizeBonusEffect(_unit.ActualRival,
-                new List<StatType> { StatType.Spd, StatType.Res }, priority: Priority.Primary);
+                new StatType[] { StatType.Spd, StatType.Res }, priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, penaltyEffect));
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, neutralizeBonusEffect));
         }
@@ -569,9 +576,9 @@ public class ConditionEffectPopulator
             int change = 3;
             ICondition condition = new TrueCondition();
             Effect penaltyEffect = new PenaltyEffect(_unit.ActualRival, change,
-                new List<StatType> { StatType.Def, StatType.Res }, priority: Priority.Primary);
+                new StatType[] { StatType.Def, StatType.Res }, priority: Priority.Primary);
             Effect neutralizeBonusEffect = new NeutralizeBonusEffect(_unit.ActualRival,
-                new List<StatType> { StatType.Def, StatType.Res }, priority: Priority.Primary);
+                new StatType[] { StatType.Def, StatType.Res }, priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, penaltyEffect));
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, neutralizeBonusEffect));
         }
@@ -580,9 +587,9 @@ public class ConditionEffectPopulator
             int bonusChange = 6;
             int penaltyChange = 2;
             ICondition condition = new TrueCondition();
-            Effect bonusEffect = new BonusEffect(_unit, bonusChange, new List<StatType> { StatType.Def, StatType.Res },
+            Effect bonusEffect = new BonusEffect(_unit, bonusChange, new StatType[] { StatType.Def, StatType.Res },
                 priority: Priority.Primary);
-            Effect penaltyEffect = new PenaltyEffect(_unit, penaltyChange, new List<StatType> { StatType.Atk },
+            Effect penaltyEffect = new PenaltyEffect(_unit, penaltyChange, new StatType[] { StatType.Atk },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, penaltyEffect));
@@ -592,10 +599,10 @@ public class ConditionEffectPopulator
             int bonusChange = 6;
             int penaltyChange = 5;
             ICondition condition = new TrueCondition();
-            Effect bonusEffect = new BonusEffect(_unit, bonusChange, new List<StatType> { StatType.Atk, StatType.Spd },
+            Effect bonusEffect = new BonusEffect(_unit, bonusChange, new StatType[] { StatType.Atk, StatType.Spd },
                 priority: Priority.Primary);
             Effect penaltyEffect = new PenaltyEffect(_unit, penaltyChange,
-                new List<StatType> { StatType.Def, StatType.Res }, priority: Priority.Primary);
+                new StatType[] { StatType.Def, StatType.Res }, priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, penaltyEffect));
         }
@@ -604,9 +611,9 @@ public class ConditionEffectPopulator
             int bonusChange = 6;
             int penaltyChange = 5;
             ICondition condition = new TrueCondition();
-            Effect bonusEffect = new BonusEffect(_unit, bonusChange, new List<StatType> { StatType.Atk, StatType.Def },
+            Effect bonusEffect = new BonusEffect(_unit, bonusChange, new StatType[] { StatType.Atk, StatType.Def },
                 priority: Priority.Primary);
-            Effect penaltyEffect = new PenaltyEffect(_unit, penaltyChange, new List<StatType> { StatType.Res },
+            Effect penaltyEffect = new PenaltyEffect(_unit, penaltyChange, new StatType[] { StatType.Res },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, penaltyEffect));
@@ -616,9 +623,9 @@ public class ConditionEffectPopulator
             int bonusChange = 6;
             int penaltyChange = 5;
             ICondition condition = new TrueCondition();
-            Effect bonusEffect = new BonusEffect(_unit, bonusChange, new List<StatType> { StatType.Atk, StatType.Res },
+            Effect bonusEffect = new BonusEffect(_unit, bonusChange, new StatType[] { StatType.Atk, StatType.Res },
                 priority: Priority.Primary);
-            Effect penaltyEffect = new PenaltyEffect(_unit, penaltyChange, new List<StatType> { StatType.Def },
+            Effect penaltyEffect = new PenaltyEffect(_unit, penaltyChange, new StatType[] { StatType.Def },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, penaltyEffect));
@@ -632,10 +639,10 @@ public class ConditionEffectPopulator
                 new HpAbovePercentCondition(_unit.ActualRival, 75)
             });
             Effect bonusEffect = new BonusEffect(_unit, change,
-                new List<StatType> { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res },
+                new StatType[] { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res },
                 priority: Priority.Primary);
             Effect neutralizeBonusEffect = new NeutralizeBonusEffect(_unit.ActualRival,
-                new List<StatType> { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res },
+                new StatType[] { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res },
                 priority: Priority.Primary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, bonusEffect));
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, neutralizeBonusEffect));
@@ -646,13 +653,13 @@ public class ConditionEffectPopulator
             int penaltyChange = 5;
             ICondition condition = new TrueCondition();
             Effect penaltyEffect = new PenaltyEffect(_unit.ActualRival, penaltyChange,
-                new List<StatType> { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res },
+                new StatType[] { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res },
                 priority: Priority.Primary);
             Effect neutralizePenaltyEffect = new NeutralizePenaltyEffect(_unit,
-                new List<StatType> { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res },
+                new StatType[] { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res },
                 priority: Priority.Primary);
             Effect neutralizeBonusEffect = new NeutralizeBonusEffect(_unit.ActualRival,
-                new List<StatType> { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res },
+                new StatType[] { StatType.Atk, StatType.Spd, StatType.Def, StatType.Res },
                 priority: Priority.Primary);
 
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, penaltyEffect));
@@ -783,7 +790,7 @@ public class ConditionEffectPopulator
             ICondition andCondition = new AndCondition(new List<ICondition> { hpCondition, spdAdvantageCondition });
 
             Effect penaltyEffect = new PenaltyEffect(_unit.ActualRival, atkSpdPenalty,
-                new List<StatType> { StatType.Atk, StatType.Spd }, priority: Priority.Primary);
+                new StatType[] { StatType.Atk, StatType.Spd }, priority: Priority.Primary);
             Effect percentStatDifferenceEffect =
                 new PercentStatDifferenceEffect(_unit, StatType.Spd, priority: Priority.Secondary);
 
@@ -813,9 +820,9 @@ public class ConditionEffectPopulator
             const double firstAttackDamageReduction = 0.5;
 
             ICondition condition = new TrueCondition();
-            Effect defBonusEffect = new BonusEffect(_unit, defBonus, new List<StatType> { StatType.Def },
+            Effect defBonusEffect = new BonusEffect(_unit, defBonus, new StatType[] { StatType.Def },
                 priority: Priority.Primary);
-            Effect resBonusEffect = new BonusEffect(_unit, resBonus, new List<StatType> { StatType.Res },
+            Effect resBonusEffect = new BonusEffect(_unit, resBonus, new StatType[] { StatType.Res },
                 priority: Priority.Primary);
             Effect damageReductionEffect = new SpecificPercentReductionForAttackEffect(_unit,
                 firstAttackDamageReduction, AttackType.FirstAttack, priority: Priority.Secondary);
@@ -831,7 +838,7 @@ public class ConditionEffectPopulator
 
             ICondition condition = new UnitStartCombatCondition(_unit);
             Effect atkSpdBonusEffect = new BonusEffect(_unit, atkSpdBonus,
-                new List<StatType> { StatType.Atk, StatType.Spd }, priority: Priority.Primary);
+                new StatType[] { StatType.Atk, StatType.Spd }, priority: Priority.Primary);
             Effect damageReductionEffect = new SpecificPercentReductionForAttackEffect(_unit,
                 firstAttackDamageReduction, AttackType.FirstAttack, priority: Priority.Secondary);
 
@@ -845,9 +852,9 @@ public class ConditionEffectPopulator
             const double firstAttackDamageReduction = 0.3;
 
             ICondition condition = new UnitStartCombatCondition(_unit);
-            Effect atkBonusEffect = new BonusEffect(_unit, atkBonus, new List<StatType> { StatType.Atk },
+            Effect atkBonusEffect = new BonusEffect(_unit, atkBonus, new StatType[] { StatType.Atk },
                 priority: Priority.Primary);
-            Effect resBonusEffect = new BonusEffect(_unit, resBonus, new List<StatType> { StatType.Res },
+            Effect resBonusEffect = new BonusEffect(_unit, resBonus, new StatType[] { StatType.Res },
                 priority: Priority.Primary);
             Effect damageReductionEffect = new SpecificPercentReductionForAttackEffect(_unit,
                 firstAttackDamageReduction, AttackType.FirstAttack, priority: Priority.Secondary);
@@ -863,9 +870,9 @@ public class ConditionEffectPopulator
             const double firstAttackDamageReduction = 0.3;
 
             ICondition condition = new UnitStartCombatCondition(_unit);
-            Effect atkBonusEffect = new BonusEffect(_unit, atkBonus, new List<StatType> { StatType.Atk },
+            Effect atkBonusEffect = new BonusEffect(_unit, atkBonus, new StatType[] { StatType.Atk },
                 priority: Priority.Primary);
-            Effect defBonusEffect = new BonusEffect(_unit, defBonus, new List<StatType> { StatType.Def },
+            Effect defBonusEffect = new BonusEffect(_unit, defBonus, new StatType[] { StatType.Def },
                 priority: Priority.Primary);
             Effect damageReductionEffect = new SpecificPercentReductionForAttackEffect(_unit,
                 firstAttackDamageReduction, AttackType.FirstAttack, priority: Priority.Secondary);
@@ -881,7 +888,7 @@ public class ConditionEffectPopulator
             const double followUpDamageReduction = 0.1;
 
             ICondition rivalStart = new UnitStartCombatCondition(_unit.ActualRival);
-            Effect bonusEffect = new BonusEffect(_unit, atkBonus, new List<StatType> { StatType.Atk },
+            Effect bonusEffect = new BonusEffect(_unit, atkBonus, new StatType[] { StatType.Atk },
                 priority: Priority.Primary);
             Effect damageReductionEffect = new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction,
                 AttackType.FollowUp, priority: Priority.Secondary);
@@ -895,7 +902,7 @@ public class ConditionEffectPopulator
             const double followUpDamageReduction = 0.1;
 
             ICondition rivalStart = new UnitStartCombatCondition(_unit.ActualRival);
-            Effect bonusEffect = new BonusEffect(_unit, spdBonus, new List<StatType> { StatType.Spd },
+            Effect bonusEffect = new BonusEffect(_unit, spdBonus, new StatType[] { StatType.Spd },
                 priority: Priority.Primary);
             Effect damageReductionEffect = new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction,
                 AttackType.FollowUp, priority: Priority.Secondary);
@@ -909,7 +916,7 @@ public class ConditionEffectPopulator
             const double followUpDamageReduction = 0.1;
 
             ICondition rivalStart = new UnitStartCombatCondition(_unit.ActualRival);
-            Effect bonusEffect = new BonusEffect(_unit, defBonus, new List<StatType> { StatType.Def },
+            Effect bonusEffect = new BonusEffect(_unit, defBonus, new StatType[] { StatType.Def },
                 priority: Priority.Primary);
             Effect damageReductionEffect = new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction,
                 AttackType.FollowUp, priority: Priority.Secondary);
@@ -923,7 +930,7 @@ public class ConditionEffectPopulator
             const double followUpDamageReduction = 0.1;
 
             ICondition rivalStart = new UnitStartCombatCondition(_unit.ActualRival);
-            Effect bonusEffect = new BonusEffect(_unit, resBonus, new List<StatType> { StatType.Res },
+            Effect bonusEffect = new BonusEffect(_unit, resBonus, new StatType[] { StatType.Res },
                 priority: Priority.Primary);
             Effect damageReductionEffect = new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction,
                 AttackType.FollowUp, priority: Priority.Secondary);
@@ -937,7 +944,7 @@ public class ConditionEffectPopulator
             const double followUpDamageReduction = 0.1;
 
             ICondition rivalStart = new UnitStartCombatCondition(_unit.ActualRival);
-            Effect bonusEffect = new BonusEffect(_unit, atkSpdBonus, new List<StatType> { StatType.Atk, StatType.Spd },
+            Effect bonusEffect = new BonusEffect(_unit, atkSpdBonus, new StatType[] { StatType.Atk, StatType.Spd },
                 priority: Priority.Primary);
             Effect damageReductionEffect = new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction,
                 AttackType.FollowUp, priority: Priority.Secondary);
@@ -951,7 +958,7 @@ public class ConditionEffectPopulator
             const double followUpDamageReduction = 0.1;
 
             ICondition rivalStart = new UnitStartCombatCondition(_unit.ActualRival);
-            Effect bonusEffect = new BonusEffect(_unit, atkDefBonus, new List<StatType> { StatType.Atk, StatType.Def },
+            Effect bonusEffect = new BonusEffect(_unit, atkDefBonus, new StatType[] { StatType.Atk, StatType.Def },
                 priority: Priority.Primary);
             Effect damageReductionEffect = new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction,
                 AttackType.FollowUp, priority: Priority.Secondary);
@@ -965,7 +972,7 @@ public class ConditionEffectPopulator
             const double followUpDamageReduction = 0.1;
 
             ICondition rivalStart = new UnitStartCombatCondition(_unit.ActualRival);
-            Effect bonusEffect = new BonusEffect(_unit, atkResBonus, new List<StatType> { StatType.Atk, StatType.Res },
+            Effect bonusEffect = new BonusEffect(_unit, atkResBonus, new StatType[] { StatType.Atk, StatType.Res },
                 priority: Priority.Primary);
             Effect damageReductionEffect = new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction,
                 AttackType.FollowUp, priority: Priority.Secondary);
@@ -979,7 +986,7 @@ public class ConditionEffectPopulator
             const double followUpDamageReduction = 0.1;
 
             ICondition rivalStart = new UnitStartCombatCondition(_unit.ActualRival);
-            Effect bonusEffect = new BonusEffect(_unit, spdDefBonus, new List<StatType> { StatType.Spd, StatType.Def },
+            Effect bonusEffect = new BonusEffect(_unit, spdDefBonus, new StatType[] { StatType.Spd, StatType.Def },
                 priority: Priority.Primary);
             Effect damageReductionEffect = new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction,
                 AttackType.FollowUp, priority: Priority.Secondary);
@@ -993,7 +1000,7 @@ public class ConditionEffectPopulator
             const double followUpDamageReduction = 0.1;
 
             ICondition rivalStart = new UnitStartCombatCondition(_unit.ActualRival);
-            Effect bonusEffect = new BonusEffect(_unit, spdResBonus, new List<StatType> { StatType.Spd, StatType.Res },
+            Effect bonusEffect = new BonusEffect(_unit, spdResBonus, new StatType[] { StatType.Spd, StatType.Res },
                 priority: Priority.Primary);
             Effect damageReductionEffect = new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction,
                 AttackType.FollowUp, priority: Priority.Secondary);
@@ -1007,7 +1014,7 @@ public class ConditionEffectPopulator
             const double followUpDamageReduction = 0.1;
 
             ICondition rivalStart = new UnitStartCombatCondition(_unit.ActualRival);
-            Effect bonusEffect = new BonusEffect(_unit, defResBonus, new List<StatType> { StatType.Def, StatType.Res },
+            Effect bonusEffect = new BonusEffect(_unit, defResBonus, new StatType[] { StatType.Def, StatType.Res },
                 priority: Priority.Primary);
             Effect damageReductionEffect = new SpecificPercentReductionForAttackEffect(_unit, followUpDamageReduction,
                 AttackType.FollowUp, priority: Priority.Secondary);
@@ -1021,7 +1028,7 @@ public class ConditionEffectPopulator
             const double extraDamagePercent = 0.15;
 
             ICondition condition = new TrueCondition();
-            Effect penaltyEffect = new PenaltyEffect(_unit.ActualRival, spdPenalty, new List<StatType> { StatType.Spd },
+            Effect penaltyEffect = new PenaltyEffect(_unit.ActualRival, spdPenalty, new StatType[] { StatType.Spd },
                 priority: Priority.Primary);
             Effect extraDamageEffect = new PercentOfRivalStatDamageEffect(_unit, StatType.Atk, extraDamagePercent,
                 priority: Priority.Secondary);
@@ -1036,9 +1043,9 @@ public class ConditionEffectPopulator
 
             ICondition condition = new TrueCondition();
             Effect neutralizeBonusEffect = new NeutralizeBonusEffect(_unit,
-                new List<StatType> { StatType.Def, StatType.Res }, priority: Priority.Primary);
+                new StatType[] { StatType.Def, StatType.Res }, priority: Priority.Primary);
             Effect statReductionEffect = new StatReductionEffect(_unit, statPenaltyPercentage,
-                new List<StatType> { StatType.Def, StatType.Res }, priority: Priority.Primary);
+                new StatType[] { StatType.Def, StatType.Res }, priority: Priority.Primary);
             Effect percentReductionEffect =
                 new SpecificPercentReductionAllAttacks(_unit, percentReduction, priority: Priority.Secondary);
 
@@ -1086,7 +1093,7 @@ public class ConditionEffectPopulator
 
             ICondition condition = new TrueCondition();
             Effect penaltyEffect = new PenaltyEffect(_unit.ActualRival, atkResPenalty,
-                new List<StatType> { StatType.Atk, StatType.Res }, priority: Priority.Primary);
+                new StatType[] { StatType.Atk, StatType.Res }, priority: Priority.Primary);
             ICondition unitStart = new UnitStartCombatCondition(_unit);
             ICondition rivalUsesMagicOrBow = new OrCondition(new List<ICondition>
             {
@@ -1108,7 +1115,7 @@ public class ConditionEffectPopulator
 
             ICondition hpCondition = new HpAbovePercentCondition(_unit.ActualRival, hpPercent);
             Effect penaltyEffect = new PenaltyEffect(_unit.ActualRival, change,
-                new List<StatType> { StatType.Atk, StatType.Spd, StatType.Def }, priority: Priority.Primary);
+                new StatType[] { StatType.Atk, StatType.Spd, StatType.Def }, priority: Priority.Primary);
             Effect damageReductionEffect = new HpPercentDamageReductionEffect(_unit, priority: Priority.Secondary);
 
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(hpCondition, penaltyEffect));
@@ -1121,7 +1128,7 @@ public class ConditionEffectPopulator
 
             ICondition condition = new TrueCondition();
             Effect penaltyEffect = new PenaltyEffect(_unit.ActualRival, penalty,
-                new List<StatType> { StatType.Spd, StatType.Def }, priority: Priority.Primary);
+                new StatType[] { StatType.Spd, StatType.Def }, priority: Priority.Primary);
             ICondition firstCombatCondition = new FirstCombatCondition(_unit);
             Effect firstCombatReductionEffect =
                 new SpecificPercentReductionAllAttacks(_unit, 0.6, priority: Priority.Secondary);
@@ -1139,7 +1146,7 @@ public class ConditionEffectPopulator
         {
             ICondition hpRivalCondition = new HpAbovePercentCondition(_unit.ActualRival, 50);
             Effect penaltyEffect = new PenaltyEffect(_unit.ActualRival, 4,
-                new List<StatType> { StatType.Atk, StatType.Def, StatType.Res, StatType.Spd },
+                new StatType[] { StatType.Atk, StatType.Def, StatType.Res, StatType.Spd },
                 priority: Priority.Primary);
             Effect damageReductionEffect =
                 new SpecificPercentReductionForAttackEffect(_unit, 0.3, AttackType.FirstAttack,

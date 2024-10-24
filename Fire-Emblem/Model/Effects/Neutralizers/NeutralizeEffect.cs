@@ -4,9 +4,9 @@ namespace Fire_Emblem.Effects.Neutralizers;
 
 public abstract class NeutralizeEffect : Effect
 {
-    protected readonly List<StatType> StatstoNeutralize;
+    protected readonly StatType[] StatstoNeutralize;
 
-    protected NeutralizeEffect(Unit unitToApply, List<StatType> stats, Priority priority) : base(unitToApply, priority)
+    protected NeutralizeEffect(Unit unitToApply, StatType[] stats, Priority priority) : base(unitToApply, priority)
     {
         StatstoNeutralize = stats;
     }

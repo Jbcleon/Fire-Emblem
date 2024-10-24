@@ -4,7 +4,7 @@ namespace Fire_Emblem.Effects.Alters;
 
 public class LunaEffect : PenaltyEffect
 {
-    public LunaEffect(Unit unit, Priority priority) : base(unit, 0, new List<StatType> { StatType.Def, StatType.Res },
+    public LunaEffect(Unit unit, Priority priority) : base(unit, 0, new StatType[] { StatType.Def, StatType.Res },
         priority)
     {
     }
