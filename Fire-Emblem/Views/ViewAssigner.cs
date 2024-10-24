@@ -1,7 +1,6 @@
 using Fire_Emblem_View;
-using Fire_Emblem.Views;
 
-namespace Fire_Emblem;
+namespace Fire_Emblem.Views;
 
 public class ViewAssigner
 {
