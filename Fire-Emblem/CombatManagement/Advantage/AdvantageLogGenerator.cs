@@ -6,16 +6,22 @@ public class AdvantageLogGenerator
 {
     public string GenerateMessage(double wtb, Unit firstUnit, Unit secondUnit)
     {
+        string nameFirstUnit = firstUnit.UnitInfo.GetAttribute(UnitStringAtribute.Name);
+        string weaponFirstUnit = firstUnit.UnitInfo.GetAttribute(UnitStringAtribute.Weapon);
+
+        string nameSecondUnit = secondUnit.UnitInfo.GetAttribute(UnitStringAtribute.Name);
+        string weaponSecondUnit = secondUnit.UnitInfo.GetAttribute(UnitStringAtribute.Weapon);
         Dictionary<double, string> advantageMessage = new Dictionary<double, string>()
         {
+
             { 1.0, "Ninguna unidad tiene ventaja con respecto a la otra" },
             {
                 1.2,
-                $"{firstUnit.UnitInfo.GetAttribute(UnitStringAtribute.Name)} ({firstUnit.UnitInfo.GetAttribute(UnitStringAtribute.Weapon)}) tiene ventaja con respecto a {secondUnit.UnitInfo.GetAttribute(UnitStringAtribute.Name)} ({secondUnit.UnitInfo.GetAttribute(UnitStringAtribute.Weapon)})"
+                $"{nameFirstUnit} ({weaponFirstUnit}) tiene ventaja con respecto a {nameSecondUnit} ({weaponSecondUnit})"
             },
             {
                 0.8,
-                $"{secondUnit.UnitInfo.GetAttribute(UnitStringAtribute.Name)} ({secondUnit.UnitInfo.GetAttribute(UnitStringAtribute.Weapon)}) tiene ventaja con respecto a {firstUnit.UnitInfo.GetAttribute(UnitStringAtribute.Name)} ({firstUnit.UnitInfo.GetAttribute(UnitStringAtribute.Weapon)})"
+                $"{nameSecondUnit} ({weaponSecondUnit}) tiene ventaja con respecto a {nameFirstUnit} ({weaponFirstUnit})"
             }
         };
 
