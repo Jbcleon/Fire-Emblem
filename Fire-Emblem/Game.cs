@@ -9,7 +9,7 @@ namespace Fire_Emblem;
 
 public class Game
 {
-    private readonly CombatController _combatController;
+    private readonly CombatManager _combatManager;
     private readonly TeamInitializer _teamInitializer;
 
     public Game(View view, string teamsFolder)
@@ -17,7 +17,7 @@ public class Game
         _teamInitializer = new TeamInitializer(teamsFolder);
         ViewAssigner viewAssigner = new ViewAssigner();
         viewAssigner.Assign(view);
-        _combatController = new CombatController(new CombatBuilder());
+        _combatManager = new CombatManager(new CombatBuilder());
     }
 
     public void Play()
@@ -41,6 +41,6 @@ public class Game
         Team firstTeam = teams.GetTeamByIndex(indexFirstTeam);
         Team secondTeam = teams.GetTeamByIndex(indexSecondTeam);
 
-        _combatController.StartCombat(firstTeam, secondTeam);
+        _combatManager.StartCombat(firstTeam, secondTeam);
     }
 }

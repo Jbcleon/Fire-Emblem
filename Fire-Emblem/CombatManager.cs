@@ -3,11 +3,11 @@ using Fire_Emblem.TeamManagement;
 
 namespace Fire_Emblem;
 
-public class CombatController
+public class CombatManager
 {
     private readonly CombatBuilder _combatBuilder;
 
-    public CombatController(CombatBuilder combatBuilder)
+    public CombatManager(CombatBuilder combatBuilder)
     {
         _combatBuilder = combatBuilder;
     }
