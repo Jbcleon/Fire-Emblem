@@ -23,7 +23,7 @@ public class AdvantageManager
     {
         double wtb = _weaponTriangle.GetWtbFromWeaponTriangle();
 
-        string advantageMessage = _messageGenerator.GenerateMessage(wtb, _firstUnit, _secondUnit);
+        string advantageMessage = _messageGenerator.GenerateLog(wtb, _firstUnit, _secondUnit);
 
         RoundInfoView.ShowAdvantageMessage(advantageMessage);
 

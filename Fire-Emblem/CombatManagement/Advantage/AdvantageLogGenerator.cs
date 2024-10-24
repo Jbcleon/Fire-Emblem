@@ -4,7 +4,7 @@ namespace Fire_Emblem.CombatManagement.Advantage;
 
 public class AdvantageLogGenerator
 {
-    public string GenerateMessage(double wtb, Unit firstUnit, Unit secondUnit)
+    public string GenerateLog(double wtb, Unit firstUnit, Unit secondUnit)
     {
         string nameFirstUnit = firstUnit.UnitInfo.GetAttribute(UnitStringAtribute.Name);
         string weaponFirstUnit = firstUnit.UnitInfo.GetAttribute(UnitStringAtribute.Weapon);
