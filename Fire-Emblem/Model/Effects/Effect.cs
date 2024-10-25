@@ -1,4 +1,4 @@
-using Fire_Emblem.CombatManagement.EffectInfo;
+using Fire_Emblem.EffectInfo;
 using Fire_Emblem.Enums;
 
 namespace Fire_Emblem.Effects;

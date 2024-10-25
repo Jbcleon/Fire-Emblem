@@ -1,0 +1,61 @@
+using Fire_Emblem.TeamManagement;
+using Fire_Emblem.Views;
+
+namespace Fire_Emblem.Controller;
+
+public class RoundHandler
+{
+    private readonly RoundBuilder _roundBuilder;
+    private int _numberOfRounds = 1;
+
+    public RoundHandler(RoundBuilder roundBuilder)
+    {
+        _roundBuilder = roundBuilder;
+    }
+
+    public void ExecuteRounds(Team firstTeam, Team secondTeam)
+    {
+        while (AreAliveTeams(firstTeam, secondTeam))
+        {
+            HandleRound(firstTeam, secondTeam);
+        }
+    }
+
+    private void HandleRound(Team firstTeam, Team secondTeam)
+    {
+        (Team startingTeam, Team counteringTeam) = GetTurnOfRound(firstTeam, secondTeam);
+        RemoveDeadUnitsFromTeams(firstTeam, secondTeam);
+        Unit startingUnit = GetSelectedUnit(startingTeam);
+        Unit counteringUnit = GetSelectedUnit(counteringTeam);
+        Round round = _roundBuilder.Create(_numberOfRounds, startingUnit, counteringUnit);
+        round.ExecuteRound();
+        _numberOfRounds++;
+    }
+
+    private (Team, Team) GetTurnOfRound(Team firstTeam, Team secondTeam)
+    {
+        return _numberOfRounds % 2 == 1 ? (firstTeam, secondTeam) : (secondTeam, firstTeam);
+    }
+
+    private bool AreAliveTeams(Team firstTeam, Team secondTeam)
+    {
+        return IsAliveTeam(firstTeam) && IsAliveTeam(secondTeam);
+    }
+
+    private bool IsAliveTeam(Team team)
+    {
+        return team.Units.AnyUnitAlive();
+    }
+
+    private void RemoveDeadUnitsFromTeams(Team firstTeam, Team secondTeam)
+    {
+        firstTeam.Units.RemoveUnitsWithZeroHp();
+        secondTeam.Units.RemoveUnitsWithZeroHp();
+    }
+
+    private Unit GetSelectedUnit(Team team)
+    {
+        int chosenUnitIndex = TeamCombatView.GetSelectedUnitForRound(team);
+        return team.Units.GetUnit(chosenUnitIndex);
+    }
+}

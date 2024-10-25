@@ -1,0 +1,80 @@
+using Fire_Emblem.CombatManagement;
+using Fire_Emblem.EffectInfo;
+using Fire_Emblem.Views;
+
+namespace Fire_Emblem.Controller;
+
+public class RoundInitializer
+{
+    private readonly AdvantageController _advantageController;
+    private readonly Unit _counteringUnit;
+    private readonly int _roundNumber;
+    private readonly Unit _startingUnit;
+
+    public RoundInitializer(Unit firstUnit, Unit secondUnit, int roundNumber, AdvantageController advantageController)
+    {
+        _startingUnit = firstUnit;
+        _counteringUnit = secondUnit;
+        _roundNumber = roundNumber;
+        _advantageController = advantageController;
+    }
+
+    public void Initialize()
+    {
+        InitializeEffectLogs();
+        InitializeAppliedEffectInfo();
+        InitializeWeaponAdvantage();
+        IncreaseCombatCount();
+        SetFirstCombatBoolsForUnits();
+        AssignRivals();
+        SetStartingUnit();
+        RoundInfoView.ShowStartOfRound(_roundNumber, _startingUnit);
+        _advantageController.HandleAdvantage();
+    }
+
+    private void InitializeEffectLogs()
+    {
+        _startingUnit.EffectLogs = new EffectLogs();
+        _counteringUnit.EffectLogs = new EffectLogs();
+    }
+
+    private void InitializeAppliedEffectInfo()
+    {
+        _startingUnit.AppliedEffectInfo = new AppliedEffectInfo();
+        _counteringUnit.AppliedEffectInfo = new AppliedEffectInfo();
+    }
+
+    private void InitializeWeaponAdvantage()
+    {
+        _startingUnit.WeaponAdvantage = false;
+        _counteringUnit.WeaponAdvantage = false;
+    }
+
+    private void IncreaseCombatCount()
+    {
+        _startingUnit.CombatAsStartingCount += 1;
+        _counteringUnit.CombatAsCounteringCount += 1;
+    }
+
+    private void SetFirstCombatBoolsForUnits()
+    {
+        _startingUnit.FirstCombatStarting = _startingUnit.CombatAsStartingCount == 1;
+
+        _startingUnit.FirstCombatCountering = false;
+
+        _counteringUnit.FirstCombatCountering = _counteringUnit.CombatAsCounteringCount == 1;
+        _counteringUnit.FirstCombatStarting = false;
+    }
+
+    private void AssignRivals()
+    {
+        _startingUnit.ActualRival = _counteringUnit;
+        _counteringUnit.ActualRival = _startingUnit;
+    }
+
+    private void SetStartingUnit()
+    {
+        _startingUnit.IsStarterUnit = true;
+        _counteringUnit.IsStarterUnit = false;
+    }
+}

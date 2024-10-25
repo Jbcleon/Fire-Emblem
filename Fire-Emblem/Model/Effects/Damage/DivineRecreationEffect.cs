@@ -1,6 +1,6 @@
 using Fire_Emblem.CombatManagement;
-using Fire_Emblem.CombatManagement.Processors;
 using Fire_Emblem.Enums;
+using Fire_Emblem.Processors;
 
 namespace Fire_Emblem.Effects.Damage;
 
