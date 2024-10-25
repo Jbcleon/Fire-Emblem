@@ -58,16 +58,16 @@ public class RoundEffectController
         _generalEffectProcessor.Apply();
     }
 
-    public void RevertEffects()
-    {
-        _generalEffectProcessor.Revert();
-    }
-
     private void DisplayEffects()
     {
         foreach (Unit unit in _units)
         {
             SkillsManagerView.ShowEffectLogs(unit);
         }
+    }
+
+    public void RevertEffects()
+    {
+        _generalEffectProcessor.Revert();
     }
 }
