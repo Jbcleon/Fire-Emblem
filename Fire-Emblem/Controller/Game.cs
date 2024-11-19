@@ -24,17 +24,31 @@ public class Game
     {
         int selectedFile = TeamSelectionView.GetSelectedFile(_teamInitializer.GetTeamPaths());
         Teams teams = _teamInitializer.InitializeTeams(selectedFile);
+
+        if (!ValidateTeams(teams))
+        {
+            return;
+        }
+        StartCombat(teams);
+    }
+
+    private bool ValidateTeams(Teams teams)
+    {
         try
         {
             TeamValidator teamValidator = new TeamValidator(teams);
             teamValidator.ValidateTeams();
+            return true;
         }
         catch (GameException error)
         {
             TeamSelectionView.ShowMessage(error.Message);
-            return;
+            return false;
         }
+    }
 
+    private void StartCombat(Teams teams)
+    {
         const int indexFirstTeam = 0;
         const int indexSecondTeam = 1;
 
