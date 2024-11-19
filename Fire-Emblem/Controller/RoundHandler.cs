@@ -23,7 +23,7 @@ public class RoundHandler
 
     private void HandleRound(Team firstTeam, Team secondTeam)
     {
-        (Team startingTeam, Team counteringTeam) = GetTurnOfRound(firstTeam, secondTeam);
+        (Team startingTeam, Team counteringTeam) = GetTeamsOrderForRound(firstTeam, secondTeam);
         RemoveDeadUnitsFromTeams(firstTeam, secondTeam);
         Unit startingUnit = GetSelectedUnit(startingTeam);
         Unit counteringUnit = GetSelectedUnit(counteringTeam);
@@ -32,7 +32,7 @@ public class RoundHandler
         _numberOfRounds++;
     }
 
-    private (Team, Team) GetTurnOfRound(Team firstTeam, Team secondTeam)
+    private (Team, Team) GetTeamsOrderForRound(Team firstTeam, Team secondTeam)
     {
         return _numberOfRounds % 2 == 1 ? (firstTeam, secondTeam) : (secondTeam, firstTeam);
     }
