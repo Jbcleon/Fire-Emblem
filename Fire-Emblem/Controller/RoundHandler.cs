@@ -15,7 +15,7 @@ public class RoundHandler
 
     public void ExecuteRounds(Team firstTeam, Team secondTeam)
     {
-        while (AreAliveTeams(firstTeam, secondTeam))
+        while (AreTeamsAlive(firstTeam, secondTeam))
         {
             HandleRound(firstTeam, secondTeam);
         }
@@ -37,12 +37,12 @@ public class RoundHandler
         return _numberOfRounds % 2 == 1 ? (firstTeam, secondTeam) : (secondTeam, firstTeam);
     }
 
-    private bool AreAliveTeams(Team firstTeam, Team secondTeam)
+    private bool AreTeamsAlive(Team firstTeam, Team secondTeam)
     {
-        return IsAliveTeam(firstTeam) && IsAliveTeam(secondTeam);
+        return IsTeamAlive(firstTeam) && IsTeamAlive(secondTeam);
     }
 
-    private bool IsAliveTeam(Team team)
+    private bool IsTeamAlive(Team team)
     {
         return team.Units.AnyUnitAlive();
     }

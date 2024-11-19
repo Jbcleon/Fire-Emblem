@@ -7,11 +7,11 @@ public class WinnerDeterminer
 {
     public void DeclareWinner(Team firstTeam, Team secondTeam)
     {
-        Team winner = AreAliveTeam(firstTeam) ? firstTeam : secondTeam;
+        Team winner = AreTeamAlive(firstTeam) ? firstTeam : secondTeam;
         TeamCombatView.ShowWinner(winner);
     }
 
-    private bool AreAliveTeam(Team team)
+    private bool AreTeamAlive(Team team)
     {
         return team.Units.AnyUnitAlive();
     }
