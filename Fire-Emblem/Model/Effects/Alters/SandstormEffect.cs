@@ -13,12 +13,20 @@ public class SandstormEffect : Effect
         int defBase = UnitToApply.BaseStats.GetValue(StatType.Def);
         int atkBase = UnitToApply.BaseStats.GetValue(StatType.Atk);
 
-        int followUpDamage = (int)Math.Floor(1.5 * defBase);
-
+        int followUpDamage = CalculateFollowUpDamage(defBase);
         int atkChange = followUpDamage - atkBase;
 
         StatModification statModification = new StatModification(StatType.Atk, atkChange);
+        ApplyStatModification(statModification, atkChange);
+    }
 
+    private int CalculateFollowUpDamage(int defBase)
+    {
+        return (int)Math.Floor(1.5 * defBase);
+    }
+
+    private void ApplyStatModification(StatModification statModification, int atkChange)
+    {
         if (atkChange > 0)
         {
             EffectInfoManager.AddAttackBonusEffect(statModification, AttackType.FollowUp);
