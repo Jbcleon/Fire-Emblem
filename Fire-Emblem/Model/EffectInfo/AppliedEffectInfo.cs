@@ -1,3 +1,5 @@
+using Fire_Emblem.Model.EffectInfo;
+
 namespace Fire_Emblem.EffectInfo;
 
 public class AppliedEffectInfo

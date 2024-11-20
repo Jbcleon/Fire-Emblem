@@ -21,14 +21,14 @@ public class RoundEffectController
     public void HandleEffects()
     {
         ConditionEffectPairList conditionEffectPairList = GetConditionEffectPairList();
-        conditionEffectPairList.ApplyEffectsByPriority(Priority.Primary);
-        _effectLogsManager.GenerateAlterEffectLogs();
+        ApplyPrimaryEffects(conditionEffectPairList);
+        GenerateAlterEffectLogs();
         ProcessNeutralizers();
-        _effectLogsManager.GenerateNeutralizerEffectLogs();
-        ApplyEffects();
-        conditionEffectPairList.ApplyEffectsByPriority(Priority.Secondary);
-        conditionEffectPairList.ApplyEffectsByPriority(Priority.Tertiary);
-        _effectLogsManager.GenerateDamageEffectLogs();
+        GenerateNeutralizerEffectLogs();
+        ApplyGeneralEffects();
+        ApplySecondaryEffects(conditionEffectPairList);
+        ApplyTertiaryEffects(conditionEffectPairList);
+        GenerateDamageEffectLogs();
         DisplayEffects();
     }
 
@@ -43,6 +43,41 @@ public class RoundEffectController
 
         return conditionEffectPairList;
     }
+    private void ApplyPrimaryEffects(ConditionEffectPairList conditionEffectPairList)
+    {
+        conditionEffectPairList.ApplyEffectsByPriority(Priority.Primary);
+    }
+
+    private void GenerateAlterEffectLogs()
+    {
+        _effectLogsManager.GenerateAlterEffectLogs();
+    }
+
+    private void GenerateNeutralizerEffectLogs()
+    {
+        _effectLogsManager.GenerateNeutralizerEffectLogs();
+    }
+
+    private void ApplyGeneralEffects()
+    {
+        ApplyEffects();
+    }
+
+    private void ApplySecondaryEffects(ConditionEffectPairList conditionEffectPairList)
+    {
+        conditionEffectPairList.ApplyEffectsByPriority(Priority.Secondary);
+    }
+
+    private void ApplyTertiaryEffects(ConditionEffectPairList conditionEffectPairList)
+    {
+        conditionEffectPairList.ApplyEffectsByPriority(Priority.Tertiary);
+    }
+
+    private void GenerateDamageEffectLogs()
+    {
+        _effectLogsManager.GenerateDamageEffectLogs();
+    }
+
 
     private void ProcessNeutralizers()
     {

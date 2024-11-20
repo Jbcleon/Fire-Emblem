@@ -1,6 +1,6 @@
 using Fire_Emblem.Enums;
 
-namespace Fire_Emblem.EffectInfo;
+namespace Fire_Emblem.Model.EffectInfo;
 
 public class AlterEffectInfo
 {
