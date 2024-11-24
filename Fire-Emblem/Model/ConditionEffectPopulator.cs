@@ -8,6 +8,7 @@ using Fire_Emblem.Effects.Damage.PercentDamageReduction;
 using Fire_Emblem.Effects.Neutralizers;
 using Fire_Emblem.Enums;
 using Fire_Emblem.Exceptions;
+using Fire_Emblem.Model.Effects.Alters;
 
 namespace Fire_Emblem;
 

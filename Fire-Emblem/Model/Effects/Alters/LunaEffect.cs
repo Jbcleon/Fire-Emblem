@@ -1,6 +1,8 @@
+using Fire_Emblem.Effects;
+using Fire_Emblem.Effects.Alters;
 using Fire_Emblem.Enums;
 
-namespace Fire_Emblem.Effects.Alters;
+namespace Fire_Emblem.Model.Effects.Alters;
 
 public class LunaEffect : PenaltyEffect
 {
@@ -11,15 +13,14 @@ public class LunaEffect : PenaltyEffect
 
     public override void Apply()
     {
-        int defPenalty = UnitToApply.BaseStats.GetValue(StatType.Def) / 2;
-        int resPenalty = UnitToApply.BaseStats.GetValue(StatType.Res) / 2;
+        ApplyPenalty(StatType.Def);
+        ApplyPenalty(StatType.Res);
+    }
 
-
-        StatModification firstStatModification = new StatModification(StatType.Def, defPenalty);
-        EffectInfoManager.AddAttackPenaltyEffect(firstStatModification, AttackType.FirstAttack);
-
-
-        StatModification secondStatModification = new StatModification(StatType.Res, resPenalty);
-        EffectInfoManager.AddAttackPenaltyEffect(secondStatModification, AttackType.FirstAttack);
+    private void ApplyPenalty(StatType statType)
+    {
+        int penalty = UnitToApply.BaseStats.GetValue(statType) / 2;
+        StatModification statModification = new StatModification(statType, penalty);
+        EffectInfoManager.AddAttackPenaltyEffect(statModification, AttackType.FirstAttack);
     }
 }
