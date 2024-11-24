@@ -13,7 +13,18 @@ public static class TeamCombatView
         _view = view;
     }
 
+    public static void ShowWinner(Team team)
+    {
+        _view.WriteLine($"Player {team.PlayerId} ganó");
+    }
+
     public static int GetSelectedUnitForRound(Team team)
+    {
+        DisplayUnitOptions(team);
+        return ReadSelectedUnit();
+    }
+
+    private static void DisplayUnitOptions(Team team)
     {
         _view.WriteLine($"Player {team.PlayerId} selecciona una opción");
         for (int i = 0; i < team.Units.GetCount(); i++)
@@ -24,13 +35,11 @@ public static class TeamCombatView
                 _view.WriteLine($"{i}: {unit.UnitInfo.GetAttribute(UnitStringAtribute.Name)}");
             }
         }
-
-        int selectedUnit = Convert.ToInt32(_view.ReadLine());
-        return selectedUnit;
     }
 
-    public static void ShowWinner(Team team)
+    private static int ReadSelectedUnit()
     {
-        _view.WriteLine($"Player {team.PlayerId} ganó");
+        int selectedUnit = Convert.ToInt32(_view.ReadLine());
+        return selectedUnit;
     }
 }
