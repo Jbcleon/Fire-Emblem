@@ -1,4 +1,5 @@
 using Fire_Emblem.CombatManagement;
+using Fire_Emblem.Model.CombatManagement;
 using Fire_Emblem.TeamManagement;
 
 namespace Fire_Emblem.Controller;
