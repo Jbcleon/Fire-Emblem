@@ -1,15 +1,16 @@
 using Fire_Emblem.EffectInfo;
 using Fire_Emblem.Enums;
+using Fire_Emblem.Processors;
 
-namespace Fire_Emblem.Processors;
+namespace Fire_Emblem.Model.Processors;
 
 public class GeneralEffectProcessor : IEffectProcessor
 {
-    private readonly List<Unit> _units;
+    private readonly Unit[] _units;
 
     public GeneralEffectProcessor(Unit firstUnit, Unit secondUnit)
     {
-        _units = new List<Unit> { firstUnit, secondUnit };
+        _units = new Unit[] { firstUnit, secondUnit };
     }
 
 
