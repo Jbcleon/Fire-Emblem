@@ -1,4 +1,6 @@
-namespace Fire_Emblem.Processors;
+using Fire_Emblem.Processors;
+
+namespace Fire_Emblem.Model.Processors;
 
 public interface IAttackEffectProcessor : IEffectProcessor
 {

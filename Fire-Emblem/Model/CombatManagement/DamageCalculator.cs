@@ -17,9 +17,9 @@ public class DamageCalculator
     {
         int defensiveStat = GetDefensiveStat();
         WeaponTriangle weaponTriangle = new WeaponTriangle(_attackingUnit, _defensiveUnit);
-        int damage = (int)Math.Floor(_attackingUnit.CombatStats.GetValue(StatType.Atk) *
-                                     weaponTriangle.GetWtbFromWeaponTriangle()) -
-                     defensiveStat;
+        double attackValue = _attackingUnit.CombatStats.GetValue(StatType.Atk);
+        double weaponTriangleBonus = weaponTriangle.GetWtbFromWeaponTriangle();
+        int damage = (int)Math.Floor(attackValue * weaponTriangleBonus) - defensiveStat;
         return Math.Max(damage, 0);
     }
 
