@@ -15,13 +15,17 @@ public static class RoundInfoView
     public static void ShowStartOfRound(int numberOfRound, Unit startingUnit)
     {
         _view.WriteLine(
-            $"Round {numberOfRound}: {startingUnit.UnitInfo.GetAttribute(UnitStringAtribute.Name)} (Player {startingUnit.TeamId}) comienza");
+            $"Round {numberOfRound}: {startingUnit.UnitInfo.GetAttribute(UnitStringAtribute.Name)} " +
+            $"(Player {startingUnit.TeamId}) comienza");
     }
 
     public static void ShowReaminingHpOfUnits(Unit startingUnit, Unit counteringUnit)
     {
         _view.WriteLine(
-            $"{startingUnit.UnitInfo.GetAttribute(UnitStringAtribute.Name)} ({startingUnit.CombatStats.GetValue(StatType.HP)}) : {counteringUnit.UnitInfo.GetAttribute(UnitStringAtribute.Name)} ({counteringUnit.CombatStats.GetValue(StatType.HP)})");
+            $"{startingUnit.UnitInfo.GetAttribute(UnitStringAtribute.Name)} " +
+            $"({startingUnit.CombatStats.GetValue(StatType.HP)}) : " +
+            $"{counteringUnit.UnitInfo.GetAttribute(UnitStringAtribute.Name)} " +
+            $"({counteringUnit.CombatStats.GetValue(StatType.HP)})");
     }
 
     public static void ShowNoFollowUpMessage()
@@ -32,7 +36,8 @@ public static class RoundInfoView
     public static void ShowAttackDamage(int damage, Unit attackingUnit, Unit defensiveUnit)
     {
         _view.WriteLine(
-            $"{attackingUnit.UnitInfo.GetAttribute(UnitStringAtribute.Name)} ataca a {defensiveUnit.UnitInfo.GetAttribute(UnitStringAtribute.Name)} con {damage} de daño");
+            $"{attackingUnit.UnitInfo.GetAttribute(UnitStringAtribute.Name)} ataca a " +
+            $"{defensiveUnit.UnitInfo.GetAttribute(UnitStringAtribute.Name)} con {damage} de daño");
     }
 
     public static void ShowAdvantageMessage(string message)

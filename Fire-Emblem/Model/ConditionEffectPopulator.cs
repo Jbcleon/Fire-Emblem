@@ -692,8 +692,8 @@ public class ConditionEffectPopulator
         {
             const double percentReduction = 0.5;
             ICondition damageCondition = new PhysicalWeaponCondition(_unit.ActualRival);
-            Effect specificPercentReductionEffect = new SpecificPercentReductionForAttackEffect(_unit, percentReduction,
-                AttackType.FirstAttack, priority: Priority.Secondary);
+            Effect specificPercentReductionEffect = new SpecificPercentReductionForAttackEffect(_unit,
+                percentReduction, AttackType.FirstAttack, priority: Priority.Secondary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(damageCondition,
                 specificPercentReductionEffect));
         }
@@ -774,7 +774,8 @@ public class ConditionEffectPopulator
         {
             ICondition spdAdvantageCondition =
                 new StatAdvantageCondition(_unit, _unit.ActualRival, StatType.Spd, StatType.Spd);
-            Effect specificExtraDamageEffect = new SpecificExtraDamageEffect(_unit, 7, priority: Priority.Secondary);
+            Effect specificExtraDamageEffect = new SpecificExtraDamageEffect(_unit, 7,
+                priority: Priority.Secondary);
             Effect percentStatDifferenceEffect =
                 new PercentStatDifferenceEffect(_unit, StatType.Spd, priority: Priority.Secondary);
 
@@ -791,7 +792,8 @@ public class ConditionEffectPopulator
             ICondition hpCondition = new HpAbovePercentCondition(_unit, percentHp);
             ICondition spdAdvantageCondition =
                 new StatAdvantageCondition(_unit, _unit.ActualRival, StatType.Spd, StatType.Spd);
-            ICondition andCondition = new AndCondition(new List<ICondition> { hpCondition, spdAdvantageCondition });
+            ICondition andCondition = new AndCondition(new List<ICondition> { hpCondition,
+                spdAdvantageCondition });
 
             Effect penaltyEffect = new PenaltyEffect(_unit.ActualRival, atkSpdPenalty,
                 new StatType[] { StatType.Atk, StatType.Spd }, priority: Priority.Primary);
@@ -1032,7 +1034,8 @@ public class ConditionEffectPopulator
             const double extraDamagePercent = 0.15;
 
             ICondition condition = new TrueCondition();
-            Effect penaltyEffect = new PenaltyEffect(_unit.ActualRival, spdPenalty, new StatType[] { StatType.Spd },
+            Effect penaltyEffect = new PenaltyEffect(_unit.ActualRival, spdPenalty,
+                new StatType[] { StatType.Spd },
                 priority: Priority.Primary);
             Effect extraDamageEffect = new PercentOfRivalStatDamageEffect(_unit, StatType.Atk, extraDamagePercent,
                 priority: Priority.Secondary);
@@ -1104,7 +1107,8 @@ public class ConditionEffectPopulator
                 new UnitWeaponCondition(_unit.ActualRival, WeaponType.Magic),
                 new UnitWeaponCondition(_unit.ActualRival, WeaponType.Bow)
             });
-            ICondition combinedCondition = new OrCondition(new List<ICondition> { unitStart, rivalUsesMagicOrBow });
+            ICondition combinedCondition = new OrCondition(new List<ICondition> { unitStart,
+                rivalUsesMagicOrBow });
             Effect damageReductionEffect = new SpecificPercentReductionForAttackEffect(_unit, firstAttackReduction,
                 AttackType.FirstAttack, priority: Priority.Secondary);
 
