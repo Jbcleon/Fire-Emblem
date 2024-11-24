@@ -9,11 +9,11 @@ public class RoundEffectController
 {
     private readonly EffectLogsManager _effectLogsManager;
     private readonly IEffectProcessor _generalEffectProcessor;
-    private readonly List<Unit> _units;
+    private readonly Unit[] _units;
 
     public RoundEffectController(Unit firstUnit, Unit secondUnit)
     {
-        _units = new List<Unit> { firstUnit, secondUnit };
+        _units = new Unit[] { firstUnit, secondUnit };
         _generalEffectProcessor = new GeneralEffectProcessor(firstUnit, secondUnit);
         _effectLogsManager = new EffectLogsManager(firstUnit, secondUnit);
     }
