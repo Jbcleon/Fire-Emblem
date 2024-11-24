@@ -1,8 +1,9 @@
 using Fire_Emblem.CombatManagement;
+using Fire_Emblem.Effects;
 using Fire_Emblem.Enums;
 using Fire_Emblem.Processors;
 
-namespace Fire_Emblem.Effects.Damage;
+namespace Fire_Emblem.Model.Effects.Damage;
 
 public class DivineRecreationEffect : Effect
 {
@@ -12,21 +13,33 @@ public class DivineRecreationEffect : Effect
 
     public override void Apply()
     {
+        ApplyFirstAttackEffect();
+        int finalDamage = CalculateFinalDamage();
+        AddExtraDamage(finalDamage);
+    }
+
+    private void ApplyFirstAttackEffect()
+    {
         IAttackEffectProcessor firstAttack = new FirstAttackEffectProcessor(UnitToApply.ActualRival, UnitToApply);
         firstAttack.Apply();
+        firstAttack.Revert();
+    }
 
-
+    private int CalculateFinalDamage()
+    {
         DamageCalculator damageCalculator = new DamageCalculator(UnitToApply.ActualRival, UnitToApply);
         int rivalDamage = damageCalculator.GetDamageOfUnit();
-
+        IAttackEffectProcessor firstAttack = new FirstAttackEffectProcessor(UnitToApply.ActualRival, UnitToApply);
         int reducedDamage = firstAttack.GetAdjustedDamageByEffects(UnitToApply.ActualRival, UnitToApply, rivalDamage);
         int rivalExtraDamageAllAttacks = UnitToApply.ActualRival.AppliedEffectInfo.ExtraDamageAllAttacks;
         int rivalExtraDamageFirstAttack = UnitToApply.ActualRival.AppliedEffectInfo.ExtraDamageFirstAttack;
         int finalDamage = rivalDamage + rivalExtraDamageAllAttacks + rivalExtraDamageFirstAttack - reducedDamage;
-        int damageTotalReduction = Math.Max(0, finalDamage);
+        return Math.Max(0, finalDamage);
+    }
 
-        EffectInfoManager.AddAttackExtraDamage(damageTotalReduction,
+    private void AddExtraDamage(int finalDamage)
+    {
+        EffectInfoManager.AddAttackExtraDamage(finalDamage,
             UnitToApply.IsStarterUnit ? AttackType.FollowUp : AttackType.FirstAttack);
-        firstAttack.Revert();
     }
 }

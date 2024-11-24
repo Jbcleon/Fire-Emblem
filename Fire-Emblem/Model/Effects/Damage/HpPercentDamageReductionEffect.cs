@@ -10,20 +10,18 @@ public class HpPercentDamageReductionEffect : Effect
 
     public override void Apply()
     {
+        double finalDamageReduction = CalculateDamageReduction();
+        EffectInfoManager.AddPercentDamageReduction(finalDamageReduction);
+    }
+
+    private double CalculateDamageReduction()
+    {
         int currentHpRival = UnitToApply.ActualRival.CombatStats.GetValue(StatType.HP);
         int maxHpRival = UnitToApply.ActualRival.BaseStats.GetValue(StatType.HP);
 
         double hpRivalPercent = (double)currentHpRival / maxHpRival * 100;
-
-
         int hpRivalPercentTruncated = (int)Math.Floor(hpRivalPercent);
-
-
         double damageReductionPercentage = hpRivalPercentTruncated / 2;
-
-        double finalDamageReduction = Convert.ToInt32(Math.Floor(damageReductionPercentage)) / 100.0;
-
-
-        EffectInfoManager.AddPercentDamageReduction(finalDamageReduction);
+        return Convert.ToInt32(Math.Floor(damageReductionPercentage)) / 100.0;
     }
 }

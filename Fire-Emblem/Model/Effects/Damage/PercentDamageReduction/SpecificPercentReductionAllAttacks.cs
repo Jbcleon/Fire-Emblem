@@ -1,6 +1,7 @@
+using Fire_Emblem.Effects;
 using Fire_Emblem.Enums;
 
-namespace Fire_Emblem.Effects.Damage.PercentDamageReduction;
+namespace Fire_Emblem.Model.Effects.Damage.PercentDamageReduction;
 
 public class SpecificPercentReductionAllAttacks : Effect
 {

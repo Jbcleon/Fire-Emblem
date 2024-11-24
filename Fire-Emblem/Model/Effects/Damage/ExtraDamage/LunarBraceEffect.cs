@@ -1,8 +1,8 @@
 using Fire_Emblem.Enums;
 
-namespace Fire_Emblem.Effects.Damage.ExtraDamage;
+namespace Fire_Emblem.Model.Effects.Damage.ExtraDamage;
 
-public class LunarBraceEffect : ExtraDamage
+public class LunarBraceEffect : Fire_Emblem.Effects.Damage.ExtraDamage.ExtraDamage
 {
     private readonly double _damagePercent = 0.3;
 
@@ -12,10 +12,13 @@ public class LunarBraceEffect : ExtraDamage
 
     public override void Apply()
     {
-        int rivalDef = UnitToApply.ActualRival.CombatStats.GetValue(StatType.Def);
-
-        int extraDamage = (int)(rivalDef * _damagePercent);
-
+        int extraDamage = CalculateExtraDamage();
         EffectInfoManager.AddExtraDamage(extraDamage);
+    }
+
+    private int CalculateExtraDamage()
+    {
+        int rivalDef = UnitToApply.ActualRival.CombatStats.GetValue(StatType.Def);
+        return (int)(rivalDef * _damagePercent);
     }
 }

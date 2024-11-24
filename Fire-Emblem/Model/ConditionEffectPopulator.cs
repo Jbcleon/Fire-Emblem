@@ -2,13 +2,15 @@ using Fire_Emblem.Conditions;
 using Fire_Emblem.Effects;
 using Fire_Emblem.Effects.Alters;
 using Fire_Emblem.Effects.Damage;
-using Fire_Emblem.Effects.Damage.AbsoluteDamageReduction;
 using Fire_Emblem.Effects.Damage.ExtraDamage;
-using Fire_Emblem.Effects.Damage.PercentDamageReduction;
 using Fire_Emblem.Effects.Neutralizers;
 using Fire_Emblem.Enums;
 using Fire_Emblem.Exceptions;
 using Fire_Emblem.Model.Effects.Alters;
+using Fire_Emblem.Model.Effects.Damage;
+using Fire_Emblem.Model.Effects.Damage.AbsoluteDamageReduction;
+using Fire_Emblem.Model.Effects.Damage.ExtraDamage;
+using Fire_Emblem.Model.Effects.Damage.PercentDamageReduction;
 
 namespace Fire_Emblem;
 

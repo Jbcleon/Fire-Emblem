@@ -1,8 +1,8 @@
 using Fire_Emblem.Enums;
 
-namespace Fire_Emblem.Effects.Damage.ExtraDamage;
+namespace Fire_Emblem.Model.Effects.Damage.ExtraDamage;
 
-public class SpecificExtraDamageEffect : ExtraDamage
+public class SpecificExtraDamageEffect : Fire_Emblem.Effects.Damage.ExtraDamage.ExtraDamage
 {
     private readonly int _damageExtra;
 

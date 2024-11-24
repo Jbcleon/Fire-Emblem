@@ -1,6 +1,7 @@
+using Fire_Emblem.Effects;
 using Fire_Emblem.Enums;
 
-namespace Fire_Emblem.Effects.Damage;
+namespace Fire_Emblem.Model.Effects.Damage;
 
 public class DragonsWrathEffect : Effect
 {
@@ -19,14 +20,23 @@ public class DragonsWrathEffect : Effect
 
     public override void Apply()
     {
+        int extraDamage = CalculateExtraDamage();
+        if (extraDamage > 0)
+        {
+            EffectInfoManager.AddAttackExtraDamage(extraDamage, AttackType.FirstAttack);
+        }
+    }
+
+    private int CalculateExtraDamage()
+    {
         int unitStatValue = UnitToApply.CombatStats.GetValue(_unitStat);
         int rivalStatValue = UnitToApply.ActualRival.CombatStats.GetValue(_rivalStat);
         int difference = unitStatValue - rivalStatValue;
 
         if (difference > 0)
         {
-            int extraDamage = (int)(difference * _percentage);
-            EffectInfoManager.AddAttackExtraDamage(extraDamage, AttackType.FirstAttack);
+            return (int)(difference * _percentage);
         }
+        return 0;
     }
 }

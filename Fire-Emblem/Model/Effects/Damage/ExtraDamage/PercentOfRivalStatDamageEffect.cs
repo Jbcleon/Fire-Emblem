@@ -1,6 +1,7 @@
+using Fire_Emblem.Effects;
 using Fire_Emblem.Enums;
 
-namespace Fire_Emblem.Effects.Damage.ExtraDamage;
+namespace Fire_Emblem.Model.Effects.Damage.ExtraDamage;
 
 public class PercentOfRivalStatDamageEffect : Effect
 {
@@ -16,8 +17,13 @@ public class PercentOfRivalStatDamageEffect : Effect
 
     public override void Apply()
     {
-        int rivalStatValue = UnitToApply.ActualRival.CombatStats.GetValue(_statType);
-        int extraDamage = (int)Math.Floor(rivalStatValue * _percent);
+        int extraDamage = CalculateExtraDamage();
         EffectInfoManager.AddExtraDamage(extraDamage);
+    }
+
+    private int CalculateExtraDamage()
+    {
+        int rivalStatValue = UnitToApply.ActualRival.CombatStats.GetValue(_statType);
+        return (int)Math.Floor(rivalStatValue * _percent);
     }
 }

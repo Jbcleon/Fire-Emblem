@@ -1,6 +1,7 @@
+using Fire_Emblem.Effects;
 using Fire_Emblem.Enums;
 
-namespace Fire_Emblem.Effects.Alters;
+namespace Fire_Emblem.Model.Effects.Alters;
 
 public class StatReductionEffect : Effect
 {
@@ -18,10 +19,15 @@ public class StatReductionEffect : Effect
     {
         foreach (StatType stat in _stats)
         {
-            int baseStatValue = UnitToApply.BaseStats.GetValue(stat);
-            int penalty = Convert.ToInt32(Math.Floor(Math.Round(baseStatValue * _percent, 9)));
-            StatModification statModification = new StatModification(stat, penalty);
-            EffectInfoManager.AddPenalty(statModification);
+            ApplyStatReduction(stat);
         }
+    }
+
+    private void ApplyStatReduction(StatType stat)
+    {
+        int baseStatValue = UnitToApply.BaseStats.GetValue(stat);
+        int penalty = Convert.ToInt32(Math.Floor(Math.Round(baseStatValue * _percent, 9)));
+        StatModification statModification = new StatModification(stat, penalty);
+        EffectInfoManager.AddPenalty(statModification);
     }
 }
