@@ -1,6 +1,8 @@
+using Fire_Emblem.Effects;
+using Fire_Emblem.Effects.Alters;
 using Fire_Emblem.Enums;
 
-namespace Fire_Emblem.Effects.Alters;
+namespace Fire_Emblem.Model.Effects.Alters;
 
 public class PerceptiveEffect : BonusEffect
 {
@@ -12,9 +14,14 @@ public class PerceptiveEffect : BonusEffect
     public override void Apply()
     {
         base.Apply();
+        AddSpeedBonus();
+    }
+
+    private void AddSpeedBonus()
+    {
         int spdBase = UnitToApply.BaseStats.GetValue(StatType.Spd);
-        int aditionalBonus = spdBase / 4;
-        StatModification statModification = new StatModification(Stats[0], aditionalBonus);
+        int additionalBonus = spdBase / 4;
+        StatModification statModification = new StatModification(Stats[0], additionalBonus);
         EffectInfoManager.AddBonus(statModification);
     }
 }
