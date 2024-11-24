@@ -1,16 +1,17 @@
 using System.Text.Json;
+using Fire_Emblem.GameData;
 
-namespace Fire_Emblem.GameData;
+namespace Fire_Emblem.Model.GameData;
 
 public static class CharacterDictionaryBuilder
 {
-    public static Dictionary<string, CharacterDataDto> GetCharacterDictionary()
+    public static Characters GetCharacterDictionary()
     {
         var characters = JsonSerializer.Deserialize<List<CharacterDataDto>>(File.ReadAllText("characters.json"))!;
-        Dictionary<string, CharacterDataDto> charactersDictionary = new Dictionary<string, CharacterDataDto>();
+        Characters charactersDictionary = new Characters();
         foreach (var character in characters!)
         {
-            charactersDictionary[character.Name] = character;
+            charactersDictionary.AddCharacter(character.Name, character);
         }
 
         return charactersDictionary;

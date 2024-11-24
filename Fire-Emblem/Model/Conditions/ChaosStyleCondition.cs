@@ -1,10 +1,11 @@
+using Fire_Emblem.Conditions;
 using Fire_Emblem.Enums;
 
-namespace Fire_Emblem.Conditions;
+namespace Fire_Emblem.Model.Conditions;
 
 public class ChaosStyleCondition : ICondition
 {
-    private readonly List<WeaponType> _physicalWeapons = new List<WeaponType>
+    private readonly WeaponType[] _physicalWeapons = new WeaponType[]
     {
         WeaponType.Sword,
         WeaponType.Lance,

@@ -6,6 +6,7 @@ using Fire_Emblem.Effects.Damage.ExtraDamage;
 using Fire_Emblem.Effects.Neutralizers;
 using Fire_Emblem.Enums;
 using Fire_Emblem.Exceptions;
+using Fire_Emblem.Model.Conditions;
 using Fire_Emblem.Model.Effects;
 using Fire_Emblem.Model.Effects.Alters;
 using Fire_Emblem.Model.Effects.Damage;

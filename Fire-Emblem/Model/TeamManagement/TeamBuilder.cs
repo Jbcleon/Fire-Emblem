@@ -1,3 +1,5 @@
+using Fire_Emblem.Model.TeamManagement;
+
 namespace Fire_Emblem.TeamManagement;
 
 public static class TeamBuilder
