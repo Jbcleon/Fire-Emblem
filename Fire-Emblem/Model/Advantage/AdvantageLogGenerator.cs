@@ -11,20 +11,14 @@ public class AdvantageLogGenerator
 
         string nameSecondUnit = secondUnit.UnitInfo.GetAttribute(UnitStringAtribute.Name);
         string weaponSecondUnit = secondUnit.UnitInfo.GetAttribute(UnitStringAtribute.Weapon);
-        Dictionary<double, string> advantageMessage = new Dictionary<double, string>()
+        string advantageMessage = wtb switch
         {
-
-            { 1.0, "Ninguna unidad tiene ventaja con respecto a la otra" },
-            {
-                1.2,
-                $"{nameFirstUnit} ({weaponFirstUnit}) tiene ventaja con respecto a {nameSecondUnit} ({weaponSecondUnit})"
-            },
-            {
-                0.8,
-                $"{nameSecondUnit} ({weaponSecondUnit}) tiene ventaja con respecto a {nameFirstUnit} ({weaponFirstUnit})"
-            }
+            1.0 => "Ninguna unidad tiene ventaja con respecto a la otra",
+            1.2 => $"{nameFirstUnit} ({weaponFirstUnit}) tiene ventaja con respecto a {nameSecondUnit} ({weaponSecondUnit})",
+            0.8 => $"{nameSecondUnit} ({weaponSecondUnit}) tiene ventaja con respecto a {nameFirstUnit} ({weaponFirstUnit})",
+            _ => throw new ArgumentOutOfRangeException(nameof(wtb), "Valor de ventaja no soportado")
         };
 
-        return advantageMessage[wtb];
+        return advantageMessage;
     }
 }
