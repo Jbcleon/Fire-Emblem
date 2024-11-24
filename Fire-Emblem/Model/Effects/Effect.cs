@@ -1,7 +1,7 @@
 using Fire_Emblem.EffectInfo;
 using Fire_Emblem.Enums;
 
-namespace Fire_Emblem.Effects;
+namespace Fire_Emblem.Model.Effects;
 
 public abstract class Effect
 {

@@ -40,12 +40,28 @@ public class FollowUpEffectProcessor : IAttackEffectProcessor
 
     public int GetAdjustedDamageByEffects(Unit attackingUnit, Unit counteringUnit, int damage)
     {
+        damage = ApplyExtraDamage(attackingUnit, damage);
+        double newDamage = CalculateDamageAfterReductions(damage, counteringUnit);
+        return ApplyAbsoluteDamageReduction(newDamage, counteringUnit);
+    }
+
+    private int ApplyExtraDamage(Unit attackingUnit, int damage)
+    {
         damage += attackingUnit.AppliedEffectInfo.ExtraDamageAllAttacks;
         damage += attackingUnit.AppliedEffectInfo.ExtraDamageFollowUp;
+        return damage;
+    }
+
+    private double CalculateDamageAfterReductions(int damage, Unit counteringUnit)
+    {
         double reductionAllAttacks = counteringUnit.AppliedEffectInfo.PercentDamageReductionAllAttacks;
         double reductionFollowUp = counteringUnit.AppliedEffectInfo.PercentDamageReductionFollowUp;
         double newDamage = damage * (1 - reductionAllAttacks) * (1 - reductionFollowUp);
-        newDamage = Math.Round(newDamage, 9);
+        return Math.Round(newDamage, 9);
+    }
+
+    private int ApplyAbsoluteDamageReduction(double newDamage, Unit counteringUnit)
+    {
         int finalDamage = Convert.ToInt32(Math.Floor(newDamage));
         finalDamage -= counteringUnit.AppliedEffectInfo.AbsoluteDamageReduction;
         return finalDamage;

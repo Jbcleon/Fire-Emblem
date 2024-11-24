@@ -1,6 +1,7 @@
 using Fire_Emblem.Effects;
 using Fire_Emblem.Enums;
 using Fire_Emblem.Model.EffectInfo;
+using Fire_Emblem.Model.Effects;
 
 namespace Fire_Emblem.EffectInfo;
 

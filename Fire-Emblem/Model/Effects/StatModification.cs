@@ -1,6 +1,6 @@
 using Fire_Emblem.Enums;
 
-namespace Fire_Emblem.Effects;
+namespace Fire_Emblem.Model.Effects;
 
 public class StatModification
 {
