@@ -1,8 +1,8 @@
-using Fire_Emblem.EffectInfo;
+using Fire_Emblem.EffectLogsGenerators;
 using Fire_Emblem.Enums;
 using Fire_Emblem.Model.EffectInfo;
 
-namespace Fire_Emblem.EffectLogsGenerators;
+namespace Fire_Emblem.Model.EffectLogsGenerators;
 
 public class AlterEffectLogsGenerator : EffectLogsGenerator
 {

@@ -1,3 +1,5 @@
+using Fire_Emblem.Model;
+
 namespace Fire_Emblem.Controller;
 
 public class RoundBuilder

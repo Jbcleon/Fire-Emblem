@@ -1,4 +1,5 @@
 using Fire_Emblem.Enums;
+using Fire_Emblem.Model;
 using Fire_Emblem.Model.CombatManagement;
 
 namespace Fire_Emblem.CombatManagement;

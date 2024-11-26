@@ -1,6 +1,7 @@
 using Fire_Emblem.Effects.Alters;
 using Fire_Emblem.Enums;
 using Fire_Emblem.Exceptions;
+using Fire_Emblem.Model;
 
 namespace Fire_Emblem.CombatManagement;
 

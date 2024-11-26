@@ -1,3 +1,4 @@
+using Fire_Emblem.Model;
 using Fire_Emblem.Views;
 
 namespace Fire_Emblem.Controller;

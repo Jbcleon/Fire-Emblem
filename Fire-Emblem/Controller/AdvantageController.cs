@@ -1,5 +1,6 @@
 using Fire_Emblem.Advantage;
 using Fire_Emblem.CombatManagement;
+using Fire_Emblem.Model;
 using Fire_Emblem.Model.CombatManagement;
 using Fire_Emblem.Views;
 

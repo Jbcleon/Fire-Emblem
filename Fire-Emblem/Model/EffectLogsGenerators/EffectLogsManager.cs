@@ -1,3 +1,6 @@
+using Fire_Emblem.Model;
+using Fire_Emblem.Model.EffectLogsGenerators;
+
 namespace Fire_Emblem.EffectLogsGenerators;
 
 public class EffectLogsManager

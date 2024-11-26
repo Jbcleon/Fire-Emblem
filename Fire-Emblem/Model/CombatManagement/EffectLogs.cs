@@ -1,4 +1,4 @@
-namespace Fire_Emblem.CombatManagement;
+namespace Fire_Emblem.Model.CombatManagement;
 
 public class EffectLogs
 {

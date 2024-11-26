@@ -1,4 +1,5 @@
 using Fire_Emblem.Enums;
+using Fire_Emblem.Model;
 
 namespace Fire_Emblem.Effects.Alters;
 

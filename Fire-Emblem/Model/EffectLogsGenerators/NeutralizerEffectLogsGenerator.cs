@@ -1,3 +1,5 @@
+using Fire_Emblem.Model;
+
 namespace Fire_Emblem.EffectLogsGenerators;
 
 public class NeutralizerEffectLogsGenerator : EffectLogsGenerator

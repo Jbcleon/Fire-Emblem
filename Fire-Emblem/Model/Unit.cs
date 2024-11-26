@@ -1,7 +1,8 @@
 using Fire_Emblem.CombatManagement;
 using Fire_Emblem.EffectInfo;
+using Fire_Emblem.Model.CombatManagement;
 
-namespace Fire_Emblem;
+namespace Fire_Emblem.Model;
 
 public class Unit
 {
@@ -22,6 +23,9 @@ public class Unit
     public bool IsStarterUnit;
     public Unit LastRival;
     public bool WeaponAdvantage;
+
+    public int GuaranteedFollowUpCount = 0;
+    public int NegationFollowUpCount = 0;
 
     public Unit(Skills skillsNames, int teamId, Stats baseStats,
         UnitAttributes unitInfo)

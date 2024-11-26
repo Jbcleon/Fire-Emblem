@@ -1,5 +1,6 @@
 using Fire_Emblem_View;
 using Fire_Emblem.Enums;
+using Fire_Emblem.Model;
 using Fire_Emblem.TeamManagement;
 
 namespace Fire_Emblem.Views;
