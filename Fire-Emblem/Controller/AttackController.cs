@@ -44,7 +44,12 @@ public class AttackController
         if (ShouldHeal(attackingUnit))
         {
             int hpRecovered = CalculateHpRecovered(attackingUnit, finalDamage);
-            ApplyHealing(attackingUnit, hpRecovered);
+            if (hpRecovered > 0)
+            {
+                ApplyHealing(attackingUnit, hpRecovered);
+                RoundInfoView.ShowRecoveredHp(attackingUnit, hpRecovered,
+                    attackingUnit.CombatStats.GetValue(StatType.HP));
+            }
         }
     }
 
@@ -65,10 +70,5 @@ public class AttackController
         {
             attackingUnit.CombatStats.SetValue(StatType.HP, attackingUnit.BaseStats.GetValue(StatType.HP));
         }
-        if (hpRecovered > 0)
-        {
-            RoundInfoView.ShowRecoveredHp(attackingUnit, hpRecovered, attackingUnit.CombatStats.GetValue(StatType.HP));
-        }
     }
-
 }
