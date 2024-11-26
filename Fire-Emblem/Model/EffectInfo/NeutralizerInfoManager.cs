@@ -1,4 +1,5 @@
 using Fire_Emblem.Enums;
+using Fire_Emblem.Model.EffectInfo;
 
 namespace Fire_Emblem.EffectInfo;
 

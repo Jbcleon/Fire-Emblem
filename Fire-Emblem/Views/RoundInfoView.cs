@@ -41,6 +41,13 @@ public static class RoundInfoView
             $"{defensiveUnit.UnitInfo.GetAttribute(UnitStringAtribute.Name)} con {damage} de daño");
     }
 
+
+    public static void ShowRecoveredHp(Unit attackingUnit, int recoveredHp, int remainingHp)
+    {
+        _view.WriteLine(
+            $"{attackingUnit.UnitInfo.GetAttribute(UnitStringAtribute.Name)} recupera {recoveredHp} HP luego de atacar y queda con {remainingHp} HP.");
+    }
+
     public static void ShowAdvantageMessage(string message)
     {
         _view.WriteLine(message);

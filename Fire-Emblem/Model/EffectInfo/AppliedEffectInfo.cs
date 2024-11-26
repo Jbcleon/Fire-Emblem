@@ -1,6 +1,6 @@
-using Fire_Emblem.Model.EffectInfo;
+using Fire_Emblem.EffectInfo;
 
-namespace Fire_Emblem.EffectInfo;
+namespace Fire_Emblem.Model.EffectInfo;
 
 public class AppliedEffectInfo
 {
@@ -28,4 +28,10 @@ public class AppliedEffectInfo
     public double PercentDamageReductionAllAttacks = 0;
     public double PercentDamageReductionFirstAttack = 0;
     public double PercentDamageReductionFollowUp = 0;
+
+    public int GuaranteedFollowUpCount = 0;
+    public int NegationFollowUpCount = 0;
+
+    public double PercentOfHealing = 0;
+
 }

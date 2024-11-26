@@ -31,6 +31,7 @@ public class RoundEffectController
         ApplySecondaryEffects(conditionEffectPairList);
         ApplyTertiaryEffects(conditionEffectPairList);
         GenerateDamageEffectLogs();
+        GenerateHealingEffectLogs();
         DisplayEffects();
     }
 
@@ -59,7 +60,6 @@ public class RoundEffectController
     {
         _effectLogsManager.GenerateNeutralizerEffectLogs();
     }
-
     private void ApplyGeneralEffects()
     {
         ApplyEffects();
@@ -78,6 +78,11 @@ public class RoundEffectController
     private void GenerateDamageEffectLogs()
     {
         _effectLogsManager.GenerateDamageEffectLogs();
+    }
+
+    private void GenerateHealingEffectLogs()
+    {
+        _effectLogsManager.GenerateHealingEffectLogs();
     }
 
 

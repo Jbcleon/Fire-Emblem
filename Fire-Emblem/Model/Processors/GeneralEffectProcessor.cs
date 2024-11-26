@@ -1,5 +1,6 @@
 using Fire_Emblem.EffectInfo;
 using Fire_Emblem.Enums;
+using Fire_Emblem.Model.EffectInfo;
 using Fire_Emblem.Processors;
 
 namespace Fire_Emblem.Model.Processors;

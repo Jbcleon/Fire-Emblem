@@ -39,4 +39,13 @@ public class EffectLogsManager
             damageEffectLogsGenerator.GenerateLogs();
         }
     }
+
+    public void GenerateHealingEffectLogs()
+    {
+        foreach (Unit unit in _units)
+        {
+            HealingEffectLogsGenerator healingEffectLogsGenerator = new HealingEffectLogsGenerator(unit);
+            healingEffectLogsGenerator.GenerateLogs();
+        }
+    }
 }

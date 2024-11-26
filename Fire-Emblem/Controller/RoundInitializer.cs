@@ -2,6 +2,7 @@ using Fire_Emblem.CombatManagement;
 using Fire_Emblem.EffectInfo;
 using Fire_Emblem.Model;
 using Fire_Emblem.Model.CombatManagement;
+using Fire_Emblem.Model.EffectInfo;
 using Fire_Emblem.Views;
 
 namespace Fire_Emblem.Controller;

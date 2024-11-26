@@ -11,6 +11,7 @@ using Fire_Emblem.Model.Effects.Damage;
 using Fire_Emblem.Model.Effects.Damage.AbsoluteDamageReduction;
 using Fire_Emblem.Model.Effects.Damage.ExtraDamage;
 using Fire_Emblem.Model.Effects.Damage.PercentDamageReduction;
+using Fire_Emblem.Model.Effects.Healings;
 
 namespace Fire_Emblem.Model;
 
@@ -1165,6 +1166,14 @@ public class ConditionEffectPopulator
                 new ConditionEffectPair(hpRivalCondition, damageReductionEffect));
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(hpRivalCondition,
                 divineRecreationEffect));
+        }
+        else if (skillName == "Sol")
+        {
+            const double percent = 0.25;
+            ICondition noCondition = new TrueCondition();
+            Effect healingEffect = new HealingEffect(_unit, Priority.Primary, percent);
+
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(noCondition, healingEffect));
         }
         else
         {
