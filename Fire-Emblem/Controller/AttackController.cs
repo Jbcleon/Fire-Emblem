@@ -41,20 +41,34 @@ public class AttackController
 
     private void HandleHealing(Unit attackingUnit, int finalDamage)
     {
-        if (attackingUnit.AppliedEffectInfo.PercentOfHealing > 0)
+        if (ShouldHeal(attackingUnit))
         {
-            int hpRecovered = Convert.ToInt32(Math.Round(attackingUnit.AppliedEffectInfo.PercentOfHealing *
-                                                         finalDamage));
-            attackingUnit.CombatStats.AddAmountToValue(StatType.HP, hpRecovered);
-            if (attackingUnit.CombatStats.GetValue(StatType.HP) > attackingUnit.BaseStats.GetValue(StatType.HP))
-            {
-                attackingUnit.CombatStats.SetValue(StatType.HP, attackingUnit.BaseStats.GetValue(StatType.HP));
-            }
-            RoundInfoView.ShowRecoveredHp(attackingUnit, hpRecovered, attackingUnit.CombatStats.GetValue(
-                StatType.HP));
+            int hpRecovered = CalculateHpRecovered(attackingUnit, finalDamage);
+            ApplyHealing(attackingUnit, hpRecovered);
         }
     }
 
+    private bool ShouldHeal(Unit attackingUnit)
+    {
+        return attackingUnit.AppliedEffectInfo.PercentOfHealing > 0;
+    }
 
+    private int CalculateHpRecovered(Unit attackingUnit, int finalDamage)
+    {
+        return Convert.ToInt32(Math.Round(attackingUnit.AppliedEffectInfo.PercentOfHealing * finalDamage));
+    }
+
+    private void ApplyHealing(Unit attackingUnit, int hpRecovered)
+    {
+        attackingUnit.CombatStats.AddAmountToValue(StatType.HP, hpRecovered);
+        if (attackingUnit.CombatStats.GetValue(StatType.HP) > attackingUnit.BaseStats.GetValue(StatType.HP))
+        {
+            attackingUnit.CombatStats.SetValue(StatType.HP, attackingUnit.BaseStats.GetValue(StatType.HP));
+        }
+        if (hpRecovered > 0)
+        {
+            RoundInfoView.ShowRecoveredHp(attackingUnit, hpRecovered, attackingUnit.CombatStats.GetValue(StatType.HP));
+        }
+    }
 
 }
