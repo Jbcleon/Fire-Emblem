@@ -387,7 +387,7 @@ public class ConditionEffectPopulator
         else if (skillName == "Belief in Love")
         {
             const int change = 5;
-            ICondition condition = new OrCondition(new List<ICondition>
+            ICondition condition = new OrCondition(new ICondition[]
                 { new UnitStartCombatCondition(_unit.ActualRival), new HpFullCondition(_unit.ActualRival) });
             Effect penaltyEffect = new PenaltyEffect(_unit.ActualRival, change,
                 new StatType[] { StatType.Atk, StatType.Def }, priority: Priority.Primary);
@@ -489,7 +489,7 @@ public class ConditionEffectPopulator
             ICondition condition = new AndCondition(new ICondition[]
             {
                 new UnitStartCombatCondition(_unit.ActualRival),
-                new OrCondition(new List<ICondition>
+                new OrCondition(new ICondition[]
                 {
                     new UnitWeaponCondition(_unit.ActualRival, WeaponType.Sword),
                     new UnitWeaponCondition(_unit.ActualRival, WeaponType.Lance),
@@ -510,7 +510,7 @@ public class ConditionEffectPopulator
             ICondition condition = new AndCondition(new ICondition[]
             {
                 new UnitStartCombatCondition(_unit.ActualRival),
-                new OrCondition(new List<ICondition>
+                new OrCondition(new ICondition[]
                 {
                     new UnitWeaponCondition(_unit.ActualRival, WeaponType.Magic),
                     new UnitWeaponCondition(_unit.ActualRival, WeaponType.Bow)
@@ -641,7 +641,7 @@ public class ConditionEffectPopulator
         else if (skillName == "Dragonskin")
         {
             const int change = 6;
-            ICondition condition = new OrCondition(new List<ICondition>
+            ICondition condition = new OrCondition(new ICondition[]
             {
                 new UnitStartCombatCondition(_unit.ActualRival),
                 new HpAbovePercentCondition(_unit.ActualRival, 75)
@@ -1106,12 +1106,12 @@ public class ConditionEffectPopulator
             Effect penaltyEffect = new PenaltyEffect(_unit.ActualRival, atkResPenalty,
                 new StatType[] { StatType.Atk, StatType.Res }, priority: Priority.Primary);
             ICondition unitStart = new UnitStartCombatCondition(_unit);
-            ICondition rivalUsesMagicOrBow = new OrCondition(new List<ICondition>
+            ICondition rivalUsesMagicOrBow = new OrCondition(new ICondition[]
             {
                 new UnitWeaponCondition(_unit.ActualRival, WeaponType.Magic),
                 new UnitWeaponCondition(_unit.ActualRival, WeaponType.Bow)
             });
-            ICondition combinedCondition = new OrCondition(new List<ICondition> { unitStart,
+            ICondition combinedCondition = new OrCondition(new ICondition[] { unitStart,
                 rivalUsesMagicOrBow });
             Effect damageReductionEffect = new SpecificPercentReductionForAttackEffect(_unit, firstAttackReduction,
                 AttackType.FirstAttack, priority: Priority.Secondary);
@@ -1199,7 +1199,8 @@ public class ConditionEffectPopulator
             ICondition weaponCondition = new UnitWeaponCondition(_unit, WeaponType.Sword);
             ICondition rivalWeaponCondition = new UnitWeaponCondition(_unit.ActualRival, WeaponType.Sword);
 
-            ICondition andCondition = new AndCondition(new ICondition[] {unitStart, weaponCondition, rivalWeaponCondition});
+            ICondition andCondition = new AndCondition(new ICondition[] {unitStart, weaponCondition,
+                rivalWeaponCondition});
 
             Effect negationCounterAttack = new NegationCounterAttackEffect(_unit.ActualRival, Priority.Tertiary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, negationCounterAttack));
@@ -1211,7 +1212,8 @@ public class ConditionEffectPopulator
             ICondition weaponCondition = new UnitWeaponCondition(_unit, WeaponType.Bow);
             ICondition rivalWeaponCondition = new UnitWeaponCondition(_unit.ActualRival, WeaponType.Bow);
 
-            ICondition andCondition = new AndCondition(new ICondition[] {unitStart, weaponCondition, rivalWeaponCondition});
+            ICondition andCondition = new AndCondition(new ICondition[] {unitStart, weaponCondition,
+                rivalWeaponCondition});
 
             Effect negationCounterAttack = new NegationCounterAttackEffect(_unit.ActualRival, Priority.Tertiary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, negationCounterAttack));
@@ -1222,7 +1224,8 @@ public class ConditionEffectPopulator
             ICondition weaponCondition = new UnitWeaponCondition(_unit, WeaponType.Magic);
             ICondition rivalWeaponCondition = new UnitWeaponCondition(_unit.ActualRival, WeaponType.Magic);
 
-            ICondition andCondition = new AndCondition(new ICondition[] {unitStart, weaponCondition, rivalWeaponCondition});
+            ICondition andCondition = new AndCondition(new ICondition[] {unitStart, weaponCondition,
+                rivalWeaponCondition});
 
             Effect negationCounterAttack = new NegationCounterAttackEffect(_unit.ActualRival, Priority.Tertiary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, negationCounterAttack));
@@ -1230,11 +1233,30 @@ public class ConditionEffectPopulator
         else if (skillName == "Null C-Disrupt")
         {
             ICondition trueCondition = new TrueCondition();
-            Effect neutralizeNegationCounterAttack = new NeutralizeNegationCounterAttackEffect(_unit, Priority.Quaternary);
-            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(trueCondition, neutralizeNegationCounterAttack));
+            Effect neutralizeNegationCounterAttack = new NeutralizeNegationCounterAttackEffect(_unit,
+                Priority.Quaternary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(trueCondition,
+                neutralizeNegationCounterAttack));
         }
-        else if (skillName == "")
+        else if (skillName == "Laws of Sacae")
         {
+            int bonus = 6;
+            ICondition unitStart = new UnitStartCombatCondition(_unit);
+            Effect bonusEffect = new BonusEffect(_unit, bonus, new StatType[] {StatType.Atk, StatType.Spd,
+                    StatType.Def, StatType.Res }, priority: Priority.Primary);
+
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitStart, bonusEffect));
+
+            ICondition rivalUseSword = new UnitWeaponCondition(_unit.ActualRival, WeaponType.Sword);
+            ICondition rivalUseLance = new UnitWeaponCondition(_unit.ActualRival, WeaponType.Lance);
+            ICondition rivalUseAxe= new UnitWeaponCondition(_unit.ActualRival, WeaponType.Axe);
+            ICondition rivalWeapon = new OrCondition(new ICondition[]{rivalUseSword, rivalUseLance, rivalUseAxe});
+            ICondition spdAdvantage = new SpdAdvantageCondition(_unit, _unit.ActualRival);
+
+            ICondition andCondition = new AndCondition(new[] { rivalWeapon, spdAdvantage });
+            Effect negationCounterAttack = new NegationCounterAttackEffect(_unit.ActualRival, Priority.Tertiary);
+
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, negationCounterAttack));
 
         }
         else if (skillName == "")
