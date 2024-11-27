@@ -24,6 +24,7 @@ public class Unit
     public bool IsStarterUnit;
     public Unit LastRival;
     public bool WeaponAdvantage;
+    public bool HasAttacked;
 
 
 

@@ -27,6 +27,7 @@ public class RoundInitializer
         InitializeEffectLogs();
         InitializeAppliedEffectInfo();
         InitializeWeaponAdvantage();
+        InitializeBoolHasAttacked();
         IncreaseCombatCount();
         SetFirstCombatBoolsForUnits();
         AssignRivals();
@@ -51,6 +52,12 @@ public class RoundInitializer
     {
         _startingUnit.WeaponAdvantage = false;
         _counteringUnit.WeaponAdvantage = false;
+    }
+
+    private void InitializeBoolHasAttacked()
+    {
+        _startingUnit.HasAttacked = false;
+        _counteringUnit.HasAttacked = false;
     }
 
     private void IncreaseCombatCount()

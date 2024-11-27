@@ -1259,9 +1259,16 @@ public class ConditionEffectPopulator
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, negationCounterAttack));
 
         }
-        else if (skillName == "")
+        else if (skillName == "Eclipse Brace")
         {
+            double percentOfDef = 0.3;
+            ICondition unitStart = new UnitStartCombatCondition(_unit);
+            Effect extraDamage = new PercentOfRivalStatDamageEffect(_unit, StatType.Def, percentOfDef, Priority.Secondary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitStart, extraDamage));
 
+            double percentOfHealing = 0.5;
+            Effect healing = new HealingEffect(_unit, Priority.Primary, percentOfHealing);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitStart, healing));
         }
         else if (skillName == "")
         {

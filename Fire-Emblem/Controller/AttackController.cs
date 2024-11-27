@@ -25,6 +25,7 @@ public class AttackController
         HandleHealing(attackingUnit, finalDamage);
         UnitCombatStatsManager.HandleHpChange(defensiveUnit, -finalDamage);
         _effectProcessor.Revert();
+        attackingUnit.HasAttacked = true;
     }
 
     private int CalculateFinalDamage(Unit attackingUnit, Unit defensiveUnit)
