@@ -27,7 +27,7 @@ public class RoundEffectController
         GenerateAlterEffectLogs();
         ProcessNeutralizers();
         GenerateNeutralizerEffectLogs();
-        ApplyGeneralEffects();
+        _generalEffectProcessor.Apply();
         ApplySecondaryEffects(conditionEffectPairList);
         ApplyTertiaryEffects(conditionEffectPairList);
         GenerateDamageEffectLogs();
@@ -60,10 +60,6 @@ public class RoundEffectController
     {
         _effectLogsManager.GenerateNeutralizerEffectLogs();
     }
-    private void ApplyGeneralEffects()
-    {
-        ApplyEffects();
-    }
 
     private void ApplySecondaryEffects(ConditionEffectPairList conditionEffectPairList)
     {
@@ -94,11 +90,7 @@ public class RoundEffectController
             neutralizerEffectProcessor.ProcessNeutralizedEffects();
         }
     }
-    
-    private void ApplyEffects()
-    {
-        _generalEffectProcessor.Apply();
-    }
+
 
     private void DisplayEffects()
     {

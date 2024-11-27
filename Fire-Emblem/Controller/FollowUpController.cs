@@ -28,14 +28,19 @@ public class FollowUpController
         if (_followUpCondition.CanStartingUnitFollowUp())
         {
             attackController.ExecuteAttack(_startingUnit, _counteringUnit);
+            return;
         }
-        else if (_followUpCondition.CanCounteringUnitFollowUp())
+        if (_counteringUnit.AppliedEffectInfo.DeniedCounterAttack)
+        {
+            RoundInfoView.ShowNoFollowUpByUnit(_startingUnit);
+            return;
+        }
+
+        if (_followUpCondition.CanCounteringUnitFollowUp())
         {
             attackController.ExecuteAttack(_counteringUnit, _startingUnit);
+            return;
         }
-        else
-        {
-            RoundInfoView.ShowNoFollowUpMessage();
-        }
+        RoundInfoView.ShowNoFollowUpMessage();
     }
 }

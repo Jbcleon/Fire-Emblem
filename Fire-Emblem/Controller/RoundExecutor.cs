@@ -26,9 +26,11 @@ public class RoundExecutor
         attackController.ExecuteAttack(_startingUnit, _counteringUnit);
         if (IsUnitDefeated(_counteringUnit)) return;
 
-        attackController.ExecuteAttack(_counteringUnit, _startingUnit);
+        if (!_counteringUnit.AppliedEffectInfo.DeniedCounterAttack)
+        {
+            attackController.ExecuteAttack(_counteringUnit, _startingUnit);
+        }
         if (IsUnitDefeated(_startingUnit)) return;
-
 
         _followUpController.ExecuteFollowUp();
 

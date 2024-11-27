@@ -48,6 +48,11 @@ public static class RoundInfoView
             $"{attackingUnit.UnitInfo.GetAttribute(UnitStringAtribute.Name)} recupera {recoveredHp} HP luego de atacar y queda con {remainingHp} HP.");
     }
 
+    public static void ShowDamageBeforeCombat(Unit unit, int damage)
+    {
+        _view.WriteLine($"{unit.UnitInfo.GetAttribute(UnitStringAtribute.Name)} recibe {damage} de daño antes de iniciar el combate y queda con {unit.CombatStats.GetValue(StatType.HP)} HP");
+    }
+
     public static void ShowUpdateInHp(Unit unit, int hpChange)
     {
         _view.WriteLine(hpChange < 0
@@ -58,5 +63,15 @@ public static class RoundInfoView
     public static void ShowAdvantageMessage(string message)
     {
         _view.WriteLine(message);
+    }
+
+    public static void ShowDeniedCounterAttack(Unit unit)
+    {
+        _view.WriteLine($"{unit.UnitInfo.GetAttribute(UnitStringAtribute.Name)} no podrá contraatacar");
+    }
+
+    public static void ShowNoFollowUpByUnit(Unit unit)
+    {
+        _view.WriteLine($"{unit.UnitInfo.GetAttribute(UnitStringAtribute.Name)} no puede hacer un follow up");
     }
 }

@@ -35,4 +35,8 @@ public class AppliedEffectInfo
     public double PercentOfHealing = 0;
 
     public int HpChangeAfterCombat = 0;
+
+    public int DamageBeforeCombat = 0;
+
+    public bool DeniedCounterAttack = false;
 }
