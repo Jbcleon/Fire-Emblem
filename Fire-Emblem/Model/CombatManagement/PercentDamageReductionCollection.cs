@@ -12,14 +12,13 @@ public class PercentDamageReductionCollection
 
     public double CalculateTotalPercentDamageReduction(double reductionOfDamageReductionPercent)
     {
+        reductionOfDamageReductionPercent = reductionOfDamageReductionPercent == 0 ? 1 : reductionOfDamageReductionPercent;
         double totalPercentDamageReduction = 0;
         foreach (double percentDamageReduction in _percentDamageReductions)
         {
             double adjustedPercentDamageReduction = percentDamageReduction * reductionOfDamageReductionPercent;
-            totalPercentDamageReduction += adjustedPercentDamageReduction -
-                                           (totalPercentDamageReduction * adjustedPercentDamageReduction);
+            totalPercentDamageReduction += adjustedPercentDamageReduction * (1 - totalPercentDamageReduction);
         }
-
         return totalPercentDamageReduction;
     }
 

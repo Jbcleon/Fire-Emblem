@@ -51,5 +51,5 @@ public class AppliedEffectInfo
 
     public bool NeutralizeDeniedCounterAttack = false;
 
-    public double ReductionOfDamageReductionPercent = 1;
+    public double ReductionOfDamageReductionPercent = 0;
 }
