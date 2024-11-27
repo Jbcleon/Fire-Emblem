@@ -1,8 +1,10 @@
-namespace Fire_Emblem.Enums;
+namespace Fire_Emblem.Model.Enums;
 
 public enum Priority
 {
     Primary,
     Secondary,
-    Tertiary
+    Tertiary,
+    Quaternary,
+    Quinary
 }

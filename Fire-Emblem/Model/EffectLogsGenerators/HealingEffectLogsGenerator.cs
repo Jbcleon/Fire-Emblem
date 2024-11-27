@@ -14,11 +14,4 @@ public class HealingEffectLogsGenerator : EffectLogsGenerator
             $"{UnitName} recuperará HP igual al {Math.Round(EffectInfo.PercentOfHealing * 100)}% del daño realizado en cada ataque");
     }
 
-    private void LogIfNonZero(double value, string message)
-    {
-        if (value != 0)
-        {
-            Unit.EffectLogs.AddLog(message);
-        }
-    }
 }

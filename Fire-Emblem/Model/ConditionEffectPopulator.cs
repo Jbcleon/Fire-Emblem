@@ -12,6 +12,7 @@ using Fire_Emblem.Model.Effects.Damage.AbsoluteDamageReduction;
 using Fire_Emblem.Model.Effects.Damage.ExtraDamage;
 using Fire_Emblem.Model.Effects.Damage.PercentDamageReduction;
 using Fire_Emblem.Model.Effects.Healings;
+using Fire_Emblem.Model.Enums;
 
 namespace Fire_Emblem.Model;
 

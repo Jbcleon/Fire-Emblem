@@ -30,7 +30,12 @@ public class AppliedEffectInfo
     public double PercentDamageReductionFollowUp = 0;
 
     public int GuaranteedFollowUpCount = 0;
+
     public int NegationFollowUpCount = 0;
+
+    public bool NeutralizeGuaranteedFollowUp = false;
+
+    public bool NeutralizeNegationFollowUp = false;
 
     public double PercentOfHealing = 0;
 
@@ -39,4 +44,8 @@ public class AppliedEffectInfo
     public int DamageBeforeCombat = 0;
 
     public bool DeniedCounterAttack = false;
+
+    public bool NeutralizeDeniedCounterAttack = false;
+
+    public double ReductionOfDamageReductionPercent = 1;
 }

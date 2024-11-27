@@ -1,4 +1,5 @@
 using Fire_Emblem.Model;
+using Fire_Emblem.Model.EffectLogsGenerators;
 
 namespace Fire_Emblem.EffectLogsGenerators;
 
@@ -28,7 +29,7 @@ public class DamageEffectLogsGenerator : EffectLogsGenerator
     private void GeneratePercentDamageReductionLogs()
     {
         LogIfNonZero(EffectInfo.PercentDamageReductionAllAttacks,
-            $"{UnitName} reducirá el daño de los ataques del rival en un {Math.Round(EffectInfo.PercentDamageReductionAllAttacks * 100)}%");
+            $"{UnitName} reducirá el daño de los ataques del rival en un {Math.Round(EffectInfo.PercentDamageReductionAllAttacks * EffectInfo.ReductionOfDamageReductionPercent* 100)}%");
         LogIfNonZero(EffectInfo.PercentDamageReductionFirstAttack,
             $"{UnitName} reducirá el daño del primer ataque del rival en un {Math.Round(EffectInfo.PercentDamageReductionFirstAttack * 100)}%");
         LogIfNonZero(EffectInfo.PercentDamageReductionFollowUp,
@@ -41,11 +42,4 @@ public class DamageEffectLogsGenerator : EffectLogsGenerator
             $"{UnitName} recibirá -{EffectInfo.AbsoluteDamageReduction} daño en cada ataque");
     }
 
-    private void LogIfNonZero(double value, string message)
-    {
-        if (value != 0)
-        {
-            Unit.EffectLogs.AddLog(message);
-        }
-    }
 }

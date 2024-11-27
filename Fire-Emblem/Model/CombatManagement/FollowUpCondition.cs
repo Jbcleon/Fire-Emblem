@@ -16,13 +16,39 @@ public class FollowUpCondition
 
     public bool CanStartingUnitFollowUp()
     {
-        return _startingUnit.CombatStats.GetValue(StatType.Spd) >=
-               _counteringUnit.CombatStats.GetValue(StatType.Spd) + FollowUpSpeedRequirement;
+        return CanUnitFollowUp(_startingUnit, _counteringUnit);
     }
 
     public bool CanCounteringUnitFollowUp()
     {
-        return _counteringUnit.CombatStats.GetValue(StatType.Spd) >=
-               _startingUnit.CombatStats.GetValue(StatType.Spd) + FollowUpSpeedRequirement;
+        return CanUnitFollowUp(_counteringUnit, _startingUnit);
+    }
+
+    private bool CanUnitFollowUp(Unit unit, Unit opponent)
+    {
+        int countFollowUp = 0;
+        if (unit.CombatStats.GetValue(StatType.Spd) >=
+            opponent.CombatStats.GetValue(StatType.Spd) + FollowUpSpeedRequirement)
+        {
+            countFollowUp++;
+        }
+
+        int guaranteedFollowUpCount = unit.AppliedEffectInfo.GuaranteedFollowUpCount;
+        int negationFollowUpCount = unit.AppliedEffectInfo.NegationFollowUpCount;
+
+        if (unit.AppliedEffectInfo.NeutralizeGuaranteedFollowUp)
+        {
+            guaranteedFollowUpCount = 0;
+        }
+
+        if (unit.AppliedEffectInfo.NeutralizeNegationFollowUp)
+        {
+            negationFollowUpCount = 0;
+        }
+
+        countFollowUp += guaranteedFollowUpCount;
+        countFollowUp -= negationFollowUpCount;
+
+        return countFollowUp > 0;
     }
 }

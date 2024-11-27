@@ -48,4 +48,48 @@ public class EffectLogsManager
             healingEffectLogsGenerator.GenerateLogs();
         }
     }
+
+    public void GenerateCounterAttackEffectLogs()
+    {
+        int indexCounteringUnit = 1;
+        Unit counteringUnit = _units[indexCounteringUnit];
+        CounterAttackEffectLogsGenerator counterAttackEffectLogsGenerator = new CounterAttackEffectLogsGenerator(counteringUnit);
+        counterAttackEffectLogsGenerator.GenerateLogs();
+
+    }
+    public void GenerateGuaranteedFollowUpEffectLogs()
+    {
+        foreach (Unit unit in _units)
+        {
+            GuaranteedFollowUpLogsGenerator guaranteedFollowUpLogsGenerator = new GuaranteedFollowUpLogsGenerator(unit);
+            guaranteedFollowUpLogsGenerator.GenerateLogs();
+        }
+    }
+    public void GenerateNegationFollowUpEffectLogs()
+    {
+        foreach (Unit unit in _units)
+        {
+            NegationFollowUpLogsGenerator negationFollowUpLogsGenerator = new NegationFollowUpLogsGenerator(unit);
+            negationFollowUpLogsGenerator.GenerateLogs();
+        }
+    }
+    public void GenerateNeutralizeGuaranteedFollowUpEffectLogs()
+    {
+        foreach (Unit unit in _units)
+        {
+            NeutralizeGuaranteedFollowUpLogsGenerator guaranteedFollowUpLogsGenerator =
+                new NeutralizeGuaranteedFollowUpLogsGenerator(unit);
+            guaranteedFollowUpLogsGenerator.GenerateLogs();
+        }
+    }
+
+    public void GenerateNeutralizeNegationFollowUpEffectLogs()
+    {
+        foreach (Unit unit in _units)
+        {
+            NeutralizeNegationFollowUpLogsGenerator negationFollowUpLogsGenerator =
+                new NeutralizeNegationFollowUpLogsGenerator(unit);
+            negationFollowUpLogsGenerator.GenerateLogs();
+        }
+    }
 }

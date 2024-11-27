@@ -1,9 +1,7 @@
-using Fire_Emblem.EffectInfo;
 using Fire_Emblem.Enums;
-using Fire_Emblem.Model;
 using Fire_Emblem.Model.EffectInfo;
 
-namespace Fire_Emblem.EffectLogsGenerators;
+namespace Fire_Emblem.Model.EffectLogsGenerators;
 
 public abstract class EffectLogsGenerator
 {
@@ -19,4 +17,12 @@ public abstract class EffectLogsGenerator
     }
 
     public abstract void GenerateLogs();
+
+    protected void LogIfNonZero(double value, string message)
+    {
+        if (value != 0)
+        {
+            Unit.EffectLogs.AddLog(message);
+        }
+    }
 }

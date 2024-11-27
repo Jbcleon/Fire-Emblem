@@ -1,4 +1,5 @@
 using Fire_Emblem.Enums;
+using Fire_Emblem.Model.Enums;
 
 namespace Fire_Emblem.Model.Effects.Damage.ExtraDamage;
 

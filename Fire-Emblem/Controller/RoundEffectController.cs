@@ -1,6 +1,7 @@
 using Fire_Emblem.EffectLogsGenerators;
 using Fire_Emblem.Enums;
 using Fire_Emblem.Model;
+using Fire_Emblem.Model.Enums;
 using Fire_Emblem.Model.Processors;
 using Fire_Emblem.Processors;
 using Fire_Emblem.Views;
@@ -30,8 +31,16 @@ public class RoundEffectController
         _generalEffectProcessor.Apply();
         ApplySecondaryEffects(conditionEffectPairList);
         ApplyTertiaryEffects(conditionEffectPairList);
+        ApplyQuaternaryEffects(conditionEffectPairList);
+        ApplyQuinaryEffects(conditionEffectPairList);
         GenerateDamageEffectLogs();
         GenerateHealingEffectLogs();
+        GenerateCounterAttackEffectLogs();
+        GenerateGuaranteedFollowUpEffectLogs();
+        GenerateNegationFollowUpEffectLogs();
+        GenerateNeutralizeGuaranteedFollowUpEffectLogs();
+        GenerateNeutralizeNegationFollowUpEffectLogs();
+
         DisplayEffects();
     }
 
@@ -71,6 +80,16 @@ public class RoundEffectController
         conditionEffectPairList.ApplyEffectsByPriority(Priority.Tertiary);
     }
 
+    private void ApplyQuaternaryEffects(ConditionEffectPairList conditionEffectPairList)
+    {
+        conditionEffectPairList.ApplyEffectsByPriority(Priority.Quaternary);
+    }
+
+    private void ApplyQuinaryEffects(ConditionEffectPairList conditionEffectPairList)
+    {
+        conditionEffectPairList.ApplyEffectsByPriority(Priority.Quinary);
+    }
+
     private void GenerateDamageEffectLogs()
     {
         _effectLogsManager.GenerateDamageEffectLogs();
@@ -79,6 +98,31 @@ public class RoundEffectController
     private void GenerateHealingEffectLogs()
     {
         _effectLogsManager.GenerateHealingEffectLogs();
+    }
+
+    private void GenerateCounterAttackEffectLogs()
+    {
+        _effectLogsManager.GenerateCounterAttackEffectLogs();
+    }
+
+    private void GenerateGuaranteedFollowUpEffectLogs()
+    {
+        _effectLogsManager.GenerateGuaranteedFollowUpEffectLogs();
+    }
+
+    private void GenerateNegationFollowUpEffectLogs()
+    {
+        _effectLogsManager.GenerateNegationFollowUpEffectLogs();
+    }
+
+    private void GenerateNeutralizeGuaranteedFollowUpEffectLogs()
+    {
+        _effectLogsManager.GenerateNeutralizeGuaranteedFollowUpEffectLogs();
+    }
+
+    private void GenerateNeutralizeNegationFollowUpEffectLogs()
+    {
+        _effectLogsManager.GenerateNeutralizeNegationFollowUpEffectLogs();
     }
 
 

@@ -1,6 +1,7 @@
 using Fire_Emblem.CombatManagement;
 using Fire_Emblem.Effects;
 using Fire_Emblem.Enums;
+using Fire_Emblem.Model.Enums;
 using Fire_Emblem.Model.Processors;
 using Fire_Emblem.Processors;
 
