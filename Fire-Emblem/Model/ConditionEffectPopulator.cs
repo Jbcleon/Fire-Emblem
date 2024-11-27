@@ -10,6 +10,7 @@ using Fire_Emblem.Model.Effects;
 using Fire_Emblem.Model.Effects.Alters;
 using Fire_Emblem.Model.Effects.Damage;
 using Fire_Emblem.Model.Effects.Damage.AbsoluteDamageReduction;
+using Fire_Emblem.Model.Effects.Damage.BeforeCombat;
 using Fire_Emblem.Model.Effects.Damage.ExtraDamage;
 using Fire_Emblem.Model.Effects.Damage.PercentDamageReduction;
 using Fire_Emblem.Model.Effects.Healings;
@@ -1263,20 +1264,41 @@ public class ConditionEffectPopulator
         {
             double percentOfDef = 0.3;
             ICondition unitStart = new UnitStartCombatCondition(_unit);
+            ICondition physicalWeapon = new PhysicalWeaponCondition(_unit);
             Effect extraDamage = new PercentOfRivalStatDamageEffect(_unit, StatType.Def, percentOfDef, Priority.Secondary);
-            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitStart, extraDamage));
+            ICondition andCondition = new AndCondition(new[] { unitStart, physicalWeapon });
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, extraDamage));
 
             double percentOfHealing = 0.5;
             Effect healing = new HealingEffect(_unit, Priority.Primary, percentOfHealing);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitStart, healing));
         }
-        else if (skillName == "")
+        else if (skillName == "Resonance")
         {
+            int amountOfHp = 2;
+            ICondition unitWeapon = new UnitWeaponCondition(_unit, WeaponType.Magic);
+            ICondition unitHp = new HpAboveAmountCondition(_unit, amountOfHp);
+            ICondition andCondition = new AndCondition(new[] { unitWeapon, unitHp });
+            int damageAmount = 1;
+            Effect damageBeforeCombat = new DamageBeforeCombatEffect(_unit, Priority.Primary, damageAmount);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, damageBeforeCombat));
+
+            int extraDamageAmount = 3;
+            Effect extraDamage = new SpecificExtraDamageEffect(_unit, extraDamageAmount, Priority.Secondary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, extraDamage));
 
         }
-        else if (skillName == "")
+        else if (skillName == "Flare")
         {
+            ICondition unitWeapon = new UnitWeaponCondition(_unit, WeaponType.Magic);
+            int percentInt = 20;
+            Effect percentStatPenalty = new PercentStatPenaltyEffect(_unit.ActualRival, percentInt, new[]
+                { StatType.Res }, Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitWeapon, percentStatPenalty));
 
+            double percentOfHealing = 0.5;
+            Effect healing = new HealingEffect(_unit, Priority.Primary, percentOfHealing);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitWeapon, healing));
         }
         else if (skillName == "")
         {
