@@ -1176,6 +1176,68 @@ public class ConditionEffectPopulator
 
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(noCondition, healingEffect));
         }
+        else if (skillName == "Nosferatu")
+        {
+            const double percent = 0.5;
+            ICondition weaponCondition = new UnitWeaponCondition(_unit, WeaponType.Magic);
+            Effect healingEffect = new HealingEffect(_unit, Priority.Primary, percent);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(weaponCondition, healingEffect));
+        }
+        else if (skillName == "Solar Brace")
+        {
+            ICondition unitStart = new UnitStartCombatCondition(_unit);
+            const double percent = 0.5;
+            Effect healingEffect = new HealingEffect(_unit, Priority.Primary, percent);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitStart, healingEffect));
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
         else
         {
             throw new InvalidSkillNameException();
