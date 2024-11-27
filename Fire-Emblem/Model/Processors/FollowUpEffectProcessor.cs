@@ -55,8 +55,10 @@ public class FollowUpEffectProcessor : IAttackEffectProcessor
 
     private double CalculateDamageAfterReductions(int damage, Unit counteringUnit)
     {
-        double reductionAllAttacks =counteringUnit.AppliedEffectInfo.PercentDamageReductionAllAttacks;
-        double reductionFollowUp = counteringUnit.AppliedEffectInfo.PercentDamageReductionFollowUp;
+        double reductionAllAttacks =counteringUnit.AppliedEffectInfo.PercentDamageReductionAllAttacks.
+            CalculateTotalPercentDamageReduction(counteringUnit.AppliedEffectInfo.ReductionOfDamageReductionPercent);
+        double reductionFollowUp = counteringUnit.AppliedEffectInfo.PercentDamageReductionFollowUp.
+            CalculateTotalPercentDamageReduction(counteringUnit.AppliedEffectInfo.ReductionOfDamageReductionPercent);
         double newDamage = damage * (1 - reductionAllAttacks) * (1 - reductionFollowUp);
         return Math.Round(newDamage, 9);
     }

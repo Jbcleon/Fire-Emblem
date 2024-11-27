@@ -20,8 +20,7 @@ public class DamageInfoManager
 
     public void AddPercentDamageReduction(double percentDamageReduction)
     {
-        _appliedEffectInfo.PercentDamageReductionAllAttacks = CalculateNewReduction(
-            _appliedEffectInfo.PercentDamageReductionAllAttacks, percentDamageReduction);
+        _appliedEffectInfo.PercentDamageReductionAllAttacks.AddPercentDamageReduction(percentDamageReduction);
     }
 
     public void AddAbsoluteDamageReduction(int absoluteDamage)
@@ -33,19 +32,12 @@ public class DamageInfoManager
     {
         if (attackType == AttackType.FirstAttack)
         {
-            _appliedEffectInfo.PercentDamageReductionFirstAttack = CalculateNewReduction(
-                _appliedEffectInfo.PercentDamageReductionFirstAttack, percentDamageReduction);
+            _appliedEffectInfo.PercentDamageReductionFirstAttack.AddPercentDamageReduction(percentDamageReduction);
         }
         else
         {
-            _appliedEffectInfo.PercentDamageReductionFollowUp = CalculateNewReduction(
-                _appliedEffectInfo.PercentDamageReductionFollowUp, percentDamageReduction);
+            _appliedEffectInfo.PercentDamageReductionFollowUp.AddPercentDamageReduction(percentDamageReduction);
         }
-    }
-
-    private double CalculateNewReduction(double currentReduction, double newReduction)
-    {
-        return currentReduction + newReduction - (currentReduction * newReduction);
     }
 
 

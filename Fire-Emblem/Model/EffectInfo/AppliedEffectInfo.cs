@@ -1,4 +1,5 @@
 using Fire_Emblem.EffectInfo;
+using Fire_Emblem.Model.CombatManagement;
 
 namespace Fire_Emblem.Model.EffectInfo;
 
@@ -25,9 +26,12 @@ public class AppliedEffectInfo
     public int ExtraDamageFirstAttack = 0;
     public int ExtraDamageFollowUp = 0;
 
-    public double PercentDamageReductionAllAttacks = 0;
-    public double PercentDamageReductionFirstAttack = 0;
-    public double PercentDamageReductionFollowUp = 0;
+    public readonly PercentDamageReductionCollection PercentDamageReductionAllAttacks =
+        new PercentDamageReductionCollection();
+    public readonly PercentDamageReductionCollection PercentDamageReductionFirstAttack =
+        new PercentDamageReductionCollection();
+    public readonly PercentDamageReductionCollection PercentDamageReductionFollowUp =
+        new PercentDamageReductionCollection();
 
     public int GuaranteedFollowUpCount = 0;
 
@@ -47,5 +51,5 @@ public class AppliedEffectInfo
 
     public bool NeutralizeDeniedCounterAttack = false;
 
-    public double ReductionOfDamageReductionPercent = 0;
+    public double ReductionOfDamageReductionPercent = 1;
 }
