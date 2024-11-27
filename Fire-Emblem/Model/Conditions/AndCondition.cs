@@ -2,9 +2,9 @@ namespace Fire_Emblem.Conditions;
 
 public class AndCondition : ICondition
 {
-    private readonly List<ICondition> _conditions;
+    private readonly ICondition[] _conditions;
 
-    public AndCondition(List<ICondition> conditions)
+    public AndCondition(ICondition[] conditions)
     {
         _conditions = conditions;
     }
