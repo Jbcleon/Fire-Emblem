@@ -60,7 +60,7 @@ public class AttackController
 
     private int CalculateHpRecovered(Unit attackingUnit, int finalDamage)
     {
-        return Convert.ToInt32(Math.Round(attackingUnit.AppliedEffectInfo.PercentOfHealing * finalDamage));
+        return Convert.ToInt32(Math.Floor(attackingUnit.AppliedEffectInfo.PercentOfHealing * finalDamage));
     }
 
     private void ApplyHealing(Unit attackingUnit, int hpRecovered)
