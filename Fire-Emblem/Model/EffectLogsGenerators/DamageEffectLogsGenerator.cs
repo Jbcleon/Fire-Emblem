@@ -29,7 +29,7 @@ public class DamageEffectLogsGenerator : EffectLogsGenerator
     private void GeneratePercentDamageReductionLogs()
     {
         LogIfNonZero(EffectInfo.PercentDamageReductionAllAttacks,
-            $"{UnitName} reducirá el daño de los ataques del rival en un {Math.Round(EffectInfo.PercentDamageReductionAllAttacks * EffectInfo.ReductionOfDamageReductionPercent* 100)}%");
+            $"{UnitName} reducirá el daño de los ataques del rival en un {Math.Round(EffectInfo.PercentDamageReductionAllAttacks * 100)}%");
         LogIfNonZero(EffectInfo.PercentDamageReductionFirstAttack,
             $"{UnitName} reducirá el daño del primer ataque del rival en un {Math.Round(EffectInfo.PercentDamageReductionFirstAttack * 100)}%");
         LogIfNonZero(EffectInfo.PercentDamageReductionFollowUp,
