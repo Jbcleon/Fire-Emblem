@@ -14,6 +14,7 @@ using Fire_Emblem.Model.Effects.Damage.ExtraDamage;
 using Fire_Emblem.Model.Effects.Damage.PercentDamageReduction;
 using Fire_Emblem.Model.Effects.Healings;
 using Fire_Emblem.Model.Effects.NegationCounterAttack;
+using Fire_Emblem.Model.Effects.NeutralizeNegationCounterAttack;
 using Fire_Emblem.Model.Enums;
 
 namespace Fire_Emblem.Model;
@@ -1228,7 +1229,9 @@ public class ConditionEffectPopulator
         }
         else if (skillName == "Null C-Disrupt")
         {
-
+            ICondition trueCondition = new TrueCondition();
+            Effect neutralizeNegationCounterAttack = new NeutralizeNegationCounterAttackEffect(_unit, Priority.Quaternary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(trueCondition, neutralizeNegationCounterAttack));
         }
         else if (skillName == "")
         {

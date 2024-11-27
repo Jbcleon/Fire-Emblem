@@ -25,22 +25,40 @@ public class FollowUpController
         IAttackEffectProcessor followUp = new FollowUpEffectProcessor(_startingUnit, _counteringUnit);
         AttackController attackController = new AttackController(followUp);
 
-        if (_followUpCondition.CanStartingUnitFollowUp())
+        if (CanStartingUnitFollowUp())
         {
             attackController.ExecuteAttack(_startingUnit, _counteringUnit);
             return;
         }
-        if (_counteringUnit.AppliedEffectInfo.DeniedCounterAttack)
+
+        if (IsCounterAttackDenied())
         {
             RoundInfoView.ShowNoFollowUpByUnit(_startingUnit);
             return;
         }
 
-        if (_followUpCondition.CanCounteringUnitFollowUp())
+        if (CanCounteringUnitFollowUp())
         {
             attackController.ExecuteAttack(_counteringUnit, _startingUnit);
             return;
         }
+
         RoundInfoView.ShowNoFollowUpMessage();
     }
+
+    private bool CanStartingUnitFollowUp()
+    {
+        return _followUpCondition.CanStartingUnitFollowUp();
+    }
+
+    private bool IsCounterAttackDenied()
+    {
+        return _counteringUnit.AppliedEffectInfo is { DeniedCounterAttack: true, NeutralizeDeniedCounterAttack: false };
+    }
+
+    private bool CanCounteringUnitFollowUp()
+    {
+        return _followUpCondition.CanCounteringUnitFollowUp();
+    }
+
 }
