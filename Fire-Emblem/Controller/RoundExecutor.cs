@@ -11,7 +11,6 @@ public class RoundExecutor
     private readonly FollowUpController _followUpController;
 
     private readonly Unit _startingUnit;
-
     public RoundExecutor(Unit firstUnit, Unit secondUnit, FollowUpController followUpController)
     {
         _startingUnit = firstUnit;
@@ -32,6 +31,7 @@ public class RoundExecutor
 
 
         _followUpController.ExecuteFollowUp();
+
     }
 
     private bool IsUnitDefeated(Unit unit)

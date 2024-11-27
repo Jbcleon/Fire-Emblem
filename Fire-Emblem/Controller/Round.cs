@@ -10,6 +10,7 @@ public class Round
     private readonly RoundExecutor _roundExecutor;
     private readonly RoundInitializer _roundInitializer;
     private readonly Unit _startingUnit;
+    private readonly HpAfterCombatController _hpAfterCombatController;
 
     public Round(Unit startingUnit, Unit counteringUnit, RoundInitializer roundInitializer,
         RoundExecutor roundExecutor, RoundEffectController roundEffectController)
@@ -19,6 +20,7 @@ public class Round
         _roundInitializer = roundInitializer;
         _roundExecutor = roundExecutor;
         _roundEffectController = roundEffectController;
+        _hpAfterCombatController = new HpAfterCombatController(startingUnit, counteringUnit);
     }
 
     public void ExecuteRound()
@@ -26,6 +28,7 @@ public class Round
         _roundInitializer.Initialize();
         _roundEffectController.HandleEffects();
         _roundExecutor.Execute();
+        _hpAfterCombatController.UpdateHpAfterCombat();
         SetLastRivals();
         _roundEffectController.RevertEffects();
         ShowRemainingHp();

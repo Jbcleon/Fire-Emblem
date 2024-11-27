@@ -23,7 +23,7 @@ public class AttackController
         int finalDamage = CalculateFinalDamage(attackingUnit, defensiveUnit);
         RoundInfoView.ShowAttackDamage(finalDamage, attackingUnit, defensiveUnit);
         HandleHealing(attackingUnit, finalDamage);
-        UnitCombatStatsManager.HandleDamage(defensiveUnit, finalDamage);
+        UnitCombatStatsManager.HandleHpChange(defensiveUnit, -finalDamage);
         _effectProcessor.Revert();
     }
 

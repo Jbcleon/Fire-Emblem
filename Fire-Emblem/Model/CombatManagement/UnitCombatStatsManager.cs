@@ -10,12 +10,18 @@ public static class UnitCombatStatsManager
         unit.CombatStats = unit.BaseStats.Clone();
     }
 
-    public static void HandleDamage(Unit defensiveUnit, int damage)
+    public static void HandleHpChange(Unit unit, int change)
     {
-        defensiveUnit.CombatStats.SubtractAmountToValue(StatType.HP, damage);
-        if (defensiveUnit.CombatStats.GetValue(StatType.HP) < 0)
+        unit.CombatStats.AddAmountToValue(StatType.HP, change);
+        EnsureHpIsNonNegative(unit);
+    }
+
+    private static void EnsureHpIsNonNegative(Unit unit)
+    {
+        if (unit.CombatStats.GetValue(StatType.HP) < 0)
         {
-            defensiveUnit.CombatStats.SetValue(StatType.HP, 0);
+            unit.CombatStats.SetValue(StatType.HP, 0);
         }
     }
+
 }
