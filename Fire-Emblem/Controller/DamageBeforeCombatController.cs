@@ -1,4 +1,5 @@
 using Fire_Emblem.CombatManagement;
+using Fire_Emblem.Enums;
 using Fire_Emblem.Model;
 using Fire_Emblem.Views;
 
@@ -22,6 +23,7 @@ public class DamageBeforeCombatController
             {
                 int damage = unit.AppliedEffectInfo.DamageBeforeCombat;
                 UnitCombatStatsManager.HandleHpChange(unit, -damage);
+                EnsurePositiveHp(unit);
                 RoundInfoView.ShowDamageBeforeCombat(unit, damage);
             }
         }
@@ -32,4 +34,11 @@ public class DamageBeforeCombatController
         return unit.AppliedEffectInfo.DamageBeforeCombat != 0;
     }
 
+    private static void EnsurePositiveHp(Unit unit)
+    {
+        if (unit.CombatStats.GetValue(StatType.HP) <= 0)
+        {
+            unit.CombatStats.SetValue(StatType.HP, 1);
+        }
+    }
 }

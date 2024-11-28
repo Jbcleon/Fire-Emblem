@@ -1454,7 +1454,41 @@ public class ConditionEffectPopulator
             Effect mastermind = new MastermindEffect(_unit, Priority.Secondary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitStart, mastermind));
         }
+        else if (skillName == "Bewitching Tome")
+        {
+            ICondition unitStart = new UnitStartCombatCondition(_unit);
+            ICondition rivalBowWeapon = new UnitWeaponCondition(_unit.ActualRival, WeaponType.Bow);
+            ICondition rivalMagicWeapon = new UnitWeaponCondition(_unit.ActualRival, WeaponType.Magic);
+            ICondition orWeaponCondition = new OrCondition(new[] { rivalBowWeapon, rivalMagicWeapon });
 
+            ICondition finalCondition = new OrCondition(new[] { unitStart, orWeaponCondition });
+
+            Effect bewitchingTome = new BewitchingTomeEffect(_unit.ActualRival, Priority.Tertiary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(finalCondition, bewitchingTome));
+
+            int bonusAmount = 5;
+            Effect bonusEffect = new BonusEffect(_unit, bonusAmount, new[]
+            {
+                StatType.Atk, StatType.Def,
+                StatType.Res, StatType.Spd
+            }, Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(finalCondition, bonusEffect));
+
+            int percentBonus = 20;
+            Effect percentSpdBaseEffect = new PercentSpdBaseBonusEffect(_unit, percentBonus,
+                new[] { StatType.Atk, StatType.Spd }, Priority.Primary);
+
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(finalCondition, percentSpdBaseEffect));
+
+            double percentOfReduction = 0.3;
+            Effect percentReducionDamage = new SpecificPercentReductionForAttackEffect(_unit, percentOfReduction,
+                AttackType.FirstAttack, Priority.Secondary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(finalCondition, percentReducionDamage));
+
+            int hpExtra = 7;
+            Effect healingAfterCombat = new HealingAfterCombatEffect(_unit, Priority.Quinary, hpExtra);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(finalCondition, healingAfterCombat));
+        }
         else
         {
             throw new InvalidSkillNameException();
