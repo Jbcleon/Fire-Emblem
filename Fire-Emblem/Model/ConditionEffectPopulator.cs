@@ -1532,6 +1532,33 @@ public class ConditionEffectPopulator
             Effect neutralizeNegationFollowUp = new NeutralizeNegationFollowUpEffect(_unit, Priority.Quaternary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(trueCondition, neutralizeNegationFollowUp));
         }
+        else if (skillName == "Brash Assault")
+        {
+            int hpPercent = 99;
+            ICondition hpBelowPercent = new HpBelowPercentCondition(_unit, hpPercent);
+            ICondition unitStart = new UnitStartCombatCondition(_unit);
+            ICondition firstAndCondition = new AndCondition(new[] { hpBelowPercent, unitStart });
+
+            ICondition hpRivalFull = new HpFullCondition(_unit.ActualRival);
+            ICondition secondAndCondition = new AndCondition(new[] { unitStart, hpRivalFull });
+
+            ICondition orCondition = new OrCondition(new[] { firstAndCondition, secondAndCondition });
+            int penaltyAmount = 4;
+            Effect penaltyForRival = new PenaltyEffect(_unit.ActualRival, penaltyAmount, new [] { StatType.Def , StatType.Res }, Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(orCondition, penaltyForRival));
+
+            double percentReduction = 0.3;
+            Effect damageReduce = new SpecificPercentReductionForAttackEffect(_unit, percentReduction,
+                AttackType.FirstAttack, Priority.Secondary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(orCondition, damageReduce));
+
+
+            Effect guaranteedFollowUp = new GuaranteedFollowUpEffect(_unit, Priority.Tertiary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(orCondition, guaranteedFollowUp));
+
+            Effect brashAssault = new BrashAssaultEffect(_unit, Priority.Tertiary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(orCondition, brashAssault));
+        }
         else
         {
             throw new InvalidSkillNameException();
