@@ -18,6 +18,7 @@ using Fire_Emblem.Model.Effects.GuaranteedfollowUp;
 using Fire_Emblem.Model.Effects.Healings;
 using Fire_Emblem.Model.Effects.NegationCounterAttack;
 using Fire_Emblem.Model.Effects.NegationFollowUp;
+using Fire_Emblem.Model.Effects.NeutralizeGuaranteedFollowUp;
 using Fire_Emblem.Model.Effects.NeutralizeNegationCounterAttack;
 using Fire_Emblem.Model.Enums;
 using Fire_Emblem.Views;
@@ -1516,6 +1517,13 @@ public class ConditionEffectPopulator
 
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(hpAbovePercent, negationFollowUpUnit));
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(hpAbovePercent, negationFollowUpRival));
+        }
+        else if (skillName == "Piercing Tribute")
+        {
+            ICondition trueCondition = new TrueCondition();
+            Effect neutralizeGuaranteddFollowUp = new NeutralizeGuaranteedFollowUpEffect(_unit.ActualRival, Priority.Quaternary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(trueCondition,
+                neutralizeGuaranteddFollowUp));
         }
         else
         {

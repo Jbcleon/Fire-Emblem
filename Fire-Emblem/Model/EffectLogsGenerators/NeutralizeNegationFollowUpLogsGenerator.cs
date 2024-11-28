@@ -11,7 +11,7 @@ public class NeutralizeNegationFollowUpLogsGenerator : EffectLogsGenerator
         bool neutralizeNegationFollowUp = EffectInfo.NeutralizeNegationFollowUp;
         if (neutralizeNegationFollowUp)
         {
-            string message = $"{UnitName} es inmune a los efectos que neutralizan su follow up activo";
+            string message = $"{UnitName} es inmune a los efectos que neutralizan su follow up";
             Unit.EffectLogsBeforeCombat.AddLog(message);
         }
     }

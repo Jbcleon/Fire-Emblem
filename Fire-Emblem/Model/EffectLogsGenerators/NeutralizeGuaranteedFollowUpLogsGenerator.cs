@@ -11,7 +11,7 @@ public class NeutralizeGuaranteedFollowUpLogsGenerator : EffectLogsGenerator
         bool neutralizeGuaranteedFollowUp = EffectInfo.NeutralizeGuaranteedFollowUp;
         if (neutralizeGuaranteedFollowUp)
         {
-            string message = $"{UnitName} es inmune a los efectos que garantizan su follow up activo";
+            string message = $"{UnitName} es inmune a los efectos que garantizan su follow up";
             Unit.EffectLogsBeforeCombat.AddLog(message);
         }
     }
