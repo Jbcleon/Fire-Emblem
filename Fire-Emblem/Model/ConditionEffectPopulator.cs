@@ -14,6 +14,7 @@ using Fire_Emblem.Model.Effects.Damage.AfterCombat;
 using Fire_Emblem.Model.Effects.Damage.BeforeCombat;
 using Fire_Emblem.Model.Effects.Damage.ExtraDamage;
 using Fire_Emblem.Model.Effects.Damage.PercentDamageReduction;
+using Fire_Emblem.Model.Effects.GuaranteedfollowUp;
 using Fire_Emblem.Model.Effects.Healings;
 using Fire_Emblem.Model.Effects.NegationCounterAttack;
 using Fire_Emblem.Model.Effects.NeutralizeNegationCounterAttack;
@@ -1488,6 +1489,16 @@ public class ConditionEffectPopulator
             int hpExtra = 7;
             Effect healingAfterCombat = new HealingAfterCombatEffect(_unit, Priority.Quinary, hpExtra);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(finalCondition, healingAfterCombat));
+        }
+        else if (skillName == "Quick Riposte")
+        {
+            int hpPercent = 60;
+            ICondition hpAbovePercent = new HpAbovePercentCondition(_unit, hpPercent);
+            ICondition rivalStart = new UnitStartCombatCondition(_unit.ActualRival);
+            ICondition andCondition = new AndCondition(new[] { hpAbovePercent, rivalStart });
+            Effect guaranteedFollowUp = new GuaranteedFollowUpEffect(_unit, Priority.Tertiary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, guaranteedFollowUp));
+
         }
         else
         {

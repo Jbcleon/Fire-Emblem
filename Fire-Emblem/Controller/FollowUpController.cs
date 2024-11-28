@@ -12,6 +12,7 @@ public class FollowUpController
     private readonly Unit _counteringUnit;
     private readonly FollowUpCondition _followUpCondition;
     private readonly Unit _startingUnit;
+    private int _amountOfFollowUp = 0;
 
     public FollowUpController(Unit startingUnit, Unit counteringUnit)
     {
@@ -24,14 +25,12 @@ public class FollowUpController
     {
         IAttackEffectProcessor followUp = new FollowUpEffectProcessor(_startingUnit, _counteringUnit);
         AttackController attackController = new AttackController(followUp);
-
         if (CanStartingUnitFollowUp())
         {
             attackController.ExecuteAttack(_startingUnit, _counteringUnit);
-            return;
+            _amountOfFollowUp++;
         }
-
-        if (IsCounterAttackDenied())
+        else if (IsCounterAttackDenied())
         {
             RoundInfoView.ShowNoFollowUpByUnit(_startingUnit);
             return;
@@ -40,10 +39,14 @@ public class FollowUpController
         if (CanCounteringUnitFollowUp())
         {
             attackController.ExecuteAttack(_counteringUnit, _startingUnit);
-            return;
+            _amountOfFollowUp++;
         }
 
-        RoundInfoView.ShowNoFollowUpMessage();
+        if (HasNoFollowUp())
+        {
+            RoundInfoView.ShowNoFollowUpMessage();
+        }
+
     }
 
     private bool CanStartingUnitFollowUp()
@@ -59,6 +62,11 @@ public class FollowUpController
     private bool CanCounteringUnitFollowUp()
     {
         return _followUpCondition.CanCounteringUnitFollowUp();
+    }
+
+    private bool HasNoFollowUp()
+    {
+        return _amountOfFollowUp == 0;
     }
 
 }
