@@ -4,12 +4,12 @@ using Fire_Emblem.Model.Enums;
 
 namespace Fire_Emblem.Model.Effects.Damage.ExtraDamage;
 
-public class PercentOfRivalStatDamageEffect : Effect
+public class ExtraDamageOfPercentRivalStatEffect : Effect
 {
     private readonly double _percent;
     private readonly StatType _statType;
 
-    public PercentOfRivalStatDamageEffect(Unit unitToApply, StatType statType, double percent, Priority priority) :
+    public ExtraDamageOfPercentRivalStatEffect(Unit unitToApply, StatType statType, double percent, Priority priority) :
         base(unitToApply, priority)
     {
         _statType = statType;

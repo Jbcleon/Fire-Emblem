@@ -1055,7 +1055,7 @@ public class ConditionEffectPopulator
             Effect penaltyEffect = new PenaltyEffect(_unit.ActualRival, spdPenalty,
                 new StatType[] { StatType.Spd },
                 priority: Priority.Primary);
-            Effect extraDamageEffect = new PercentOfRivalStatDamageEffect(_unit, StatType.Atk, extraDamagePercent,
+            Effect extraDamageEffect = new ExtraDamageOfPercentRivalStatEffect(_unit, StatType.Atk, extraDamagePercent,
                 priority: Priority.Secondary);
 
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(condition, penaltyEffect));
@@ -1278,7 +1278,7 @@ public class ConditionEffectPopulator
             double percentOfDef = 0.3;
             ICondition unitStart = new UnitStartCombatCondition(_unit);
             ICondition physicalWeapon = new PhysicalWeaponCondition(_unit);
-            Effect extraDamage = new PercentOfRivalStatDamageEffect(_unit, StatType.Def, percentOfDef, Priority.Secondary);
+            Effect extraDamage = new ExtraDamageOfPercentRivalStatEffect(_unit, StatType.Def, percentOfDef, Priority.Secondary);
             ICondition andCondition = new AndCondition(new[] { unitStart, physicalWeapon });
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, extraDamage));
 
@@ -1424,6 +1424,19 @@ public class ConditionEffectPopulator
             Effect healing = new HealingAfterCombatEffect(_unit, Priority.Quinary, extraHp);
 
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(allyWeapon, healing));
+        }
+        else if (skillName == "Scendscale")
+        {
+            ICondition trueCondition = new TrueCondition();
+            double percentOfStat = 0.25;
+            Effect extraDamage =
+                new PercentOfUnitStatDamageEffect(_unit, StatType.Atk, percentOfStat, Priority.Secondary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(trueCondition, extraDamage));
+
+            ICondition unitHasAttacked = new HasUnitAttackedCondition(_unit);
+            int damage = 7;
+            Effect damageAfterCombat = new DamageAfterCombatEffect(_unit, Priority.Quinary, damage);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitHasAttacked, damageAfterCombat));
         }
 
         else
