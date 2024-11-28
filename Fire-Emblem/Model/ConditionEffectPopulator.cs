@@ -1576,6 +1576,23 @@ public class ConditionEffectPopulator
             Effect negationFollowUp = new NegationFollowUpEffect(_unit.ActualRival, Priority.Tertiary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, negationFollowUp));
         }
+        else if (skillName == "Range Breaker")
+        {
+            int hpPercent = 50;
+            ICondition hpAbovePercent = new HpAbovePercentCondition(_unit, hpPercent);
+            ICondition rivalMagic = new UnitWeaponCondition(_unit.ActualRival, WeaponType.Magic);
+            ICondition rivalBow = new UnitWeaponCondition(_unit.ActualRival, WeaponType.Bow);
+
+            ICondition orWeaponCondition = new OrCondition(new[] { rivalMagic, rivalBow });
+
+            ICondition andCondition = new AndCondition(new[] { hpAbovePercent, orWeaponCondition });
+
+            Effect guaranteedFollowUp = new GuaranteedFollowUpEffect(_unit, Priority.Tertiary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, guaranteedFollowUp));
+
+            Effect negationFollowUp = new NegationFollowUpEffect(_unit.ActualRival, Priority.Tertiary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, negationFollowUp));
+        }
         else
         {
             throw new InvalidSkillNameException();
