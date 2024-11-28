@@ -1343,6 +1343,35 @@ public class ConditionEffectPopulator
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, damageAfterCombat));
 
         }
+        else if (skillName == "Atk/Def Push")
+        {
+            int percent = 25;
+            ICondition hpAbovePercent = new HpAbovePercentCondition(_unit, percent);
+            int bonusChange = 7;
+            Effect bonus = new BonusEffect(_unit, bonusChange, new [] { StatType.Atk, StatType.Def}, Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(hpAbovePercent, bonus));
+
+            ICondition hasUnitAttacked = new HasUnitAttackedCondition(_unit);
+            ICondition andCondition = new AndCondition(new[] { hpAbovePercent, hasUnitAttacked });
+            int damage = 5;
+            Effect damageAfterCombat = new DamageAfterCombatEffect(_unit, Priority.Quinary, damage);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, damageAfterCombat));
+        }
+        else if (skillName == "Atk/Res Push")
+        {
+            int percent = 25;
+            ICondition hpAbovePercent = new HpAbovePercentCondition(_unit, percent);
+            int bonusChange = 7;
+            Effect bonus = new BonusEffect(_unit, bonusChange, new [] { StatType.Atk, StatType.Res}, Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(hpAbovePercent, bonus));
+
+            ICondition hasUnitAttacked = new HasUnitAttackedCondition(_unit);
+            ICondition andCondition = new AndCondition(new[] { hpAbovePercent, hasUnitAttacked });
+            int damage = 5;
+            Effect damageAfterCombat = new DamageAfterCombatEffect(_unit, Priority.Quinary, damage);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, damageAfterCombat));
+        }
+
         else
         {
             throw new InvalidSkillNameException();
