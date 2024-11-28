@@ -3,7 +3,7 @@ using Fire_Emblem.Model.Enums;
 
 namespace Fire_Emblem.Model.Effects.Damage.ExtraDamage;
 
-public class LunarBraceEffect : Fire_Emblem.Effects.Damage.ExtraDamage.ExtraDamage
+public class LunarBraceEffect : ExtraDamage
 {
     private readonly double _damagePercent = 0.3;
 

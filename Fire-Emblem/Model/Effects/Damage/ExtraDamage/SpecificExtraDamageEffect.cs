@@ -3,7 +3,7 @@ using Fire_Emblem.Model.Enums;
 
 namespace Fire_Emblem.Model.Effects.Damage.ExtraDamage;
 
-public class SpecificExtraDamageEffect : Fire_Emblem.Effects.Damage.ExtraDamage.ExtraDamage
+public class SpecificExtraDamageEffect : ExtraDamage
 {
     private readonly int _damageExtra;
 

@@ -1438,6 +1438,22 @@ public class ConditionEffectPopulator
             Effect damageAfterCombat = new DamageAfterCombatEffect(_unit, Priority.Quinary, damage);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitHasAttacked, damageAfterCombat));
         }
+        else if (skillName == "Mastermind")
+        {
+            int hpAmount = 2;
+            ICondition hpCondition = new HpAboveAmountCondition(_unit, hpAmount);
+            int damageAmount = 1;
+            Effect damageBeforeCombat = new DamageBeforeCombatEffect(_unit, Priority.Primary, damageAmount);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(hpCondition, damageBeforeCombat));
+
+            ICondition unitStart = new UnitStartCombatCondition(_unit);
+            int bonus = 9;
+            Effect bonusAtkSpd = new BonusEffect(_unit, bonus, new[] { StatType.Atk, StatType.Spd }, Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitStart, bonusAtkSpd));
+
+            Effect mastermind = new MastermindEffect(_unit, Priority.Secondary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitStart, mastermind));
+        }
 
         else
         {

@@ -28,4 +28,9 @@ public class AlterEffectInfo
     {
         return _alterEffect.Keys.AsEnumerable();
     }
+
+    public int GetTotalAmount()
+    {
+        return _alterEffect.Values.Sum();
+    }
 }
