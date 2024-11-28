@@ -74,4 +74,9 @@ public static class RoundInfoView
     {
         _view.WriteLine($"{unit.UnitInfo.GetAttribute(UnitStringAtribute.Name)} no puede hacer un follow up");
     }
+
+    public static void ShowMessage(string message)
+    {
+        _view.WriteLine(message);
+    }
 }

@@ -4,6 +4,7 @@ using Fire_Emblem.Enums;
 using Fire_Emblem.Model.Enums;
 using Fire_Emblem.Model.Processors;
 using Fire_Emblem.Processors;
+using Fire_Emblem.Views;
 
 namespace Fire_Emblem.Model.Effects.Damage;
 
@@ -29,13 +30,17 @@ public class DivineRecreationEffect : Effect
 
     private int CalculateFinalDamage()
     {
+        IAttackEffectProcessor firstAttack = new FirstAttackEffectProcessor(UnitToApply.ActualRival, UnitToApply);
+        firstAttack.Apply();
         DamageCalculator damageCalculator = new DamageCalculator(UnitToApply.ActualRival, UnitToApply);
         int rivalDamage = damageCalculator.GetDamageOfUnit();
-        IAttackEffectProcessor firstAttack = new FirstAttackEffectProcessor(UnitToApply.ActualRival, UnitToApply);
+
+
         int reducedDamage = firstAttack.GetAdjustedDamageByEffects(UnitToApply.ActualRival, UnitToApply, rivalDamage);
         int rivalExtraDamageAllAttacks = UnitToApply.ActualRival.AppliedEffectInfo.ExtraDamageAllAttacks;
         int rivalExtraDamageFirstAttack = UnitToApply.ActualRival.AppliedEffectInfo.ExtraDamageFirstAttack;
         int finalDamage = rivalDamage + rivalExtraDamageAllAttacks + rivalExtraDamageFirstAttack - reducedDamage;
+        firstAttack.Revert();
         return Math.Max(0, finalDamage);
     }
 
