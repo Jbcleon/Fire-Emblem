@@ -1498,7 +1498,13 @@ public class ConditionEffectPopulator
             ICondition andCondition = new AndCondition(new[] { hpAbovePercent, rivalStart });
             Effect guaranteedFollowUp = new GuaranteedFollowUpEffect(_unit, Priority.Tertiary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, guaranteedFollowUp));
-
+        }
+        else if (skillName == "Follow-Up Ring")
+        {
+            int percent = 50;
+            ICondition hpAbovePercent = new HpAbovePercentCondition(_unit, percent);
+            Effect guaranteedFollowUp = new GuaranteedFollowUpEffect(_unit, Priority.Tertiary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(hpAbovePercent, guaranteedFollowUp));
         }
         else
         {
