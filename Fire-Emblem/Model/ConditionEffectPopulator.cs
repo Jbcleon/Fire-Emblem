@@ -17,6 +17,7 @@ using Fire_Emblem.Model.Effects.Damage.PercentDamageReduction;
 using Fire_Emblem.Model.Effects.GuaranteedfollowUp;
 using Fire_Emblem.Model.Effects.Healings;
 using Fire_Emblem.Model.Effects.NegationCounterAttack;
+using Fire_Emblem.Model.Effects.NegationFollowUp;
 using Fire_Emblem.Model.Effects.NeutralizeNegationCounterAttack;
 using Fire_Emblem.Model.Enums;
 using Fire_Emblem.Views;
@@ -1505,6 +1506,16 @@ public class ConditionEffectPopulator
             ICondition hpAbovePercent = new HpAbovePercentCondition(_unit, percent);
             Effect guaranteedFollowUp = new GuaranteedFollowUpEffect(_unit, Priority.Tertiary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(hpAbovePercent, guaranteedFollowUp));
+        }
+        else if (skillName == "Wary Fighter")
+        {
+            int percent = 50;
+            ICondition hpAbovePercent = new HpAbovePercentCondition(_unit, percent);
+            Effect negationFollowUpUnit = new NegationFollowUpEffect(_unit, Priority.Tertiary);
+            Effect negationFollowUpRival = new NegationFollowUpEffect(_unit.ActualRival, Priority.Tertiary);
+
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(hpAbovePercent, negationFollowUpUnit));
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(hpAbovePercent, negationFollowUpRival));
         }
         else
         {
