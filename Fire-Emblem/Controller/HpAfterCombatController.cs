@@ -41,7 +41,7 @@ public class HpAfterCombatController
 
     private static void EnsurePositiveHp(Unit unit)
     {
-        if (unit.CombatStats.GetValue(StatType.HP) < 0)
+        if (unit.CombatStats.GetValue(StatType.HP) <= 0)
         {
             unit.CombatStats.SetValue(StatType.HP, 1);
         }
