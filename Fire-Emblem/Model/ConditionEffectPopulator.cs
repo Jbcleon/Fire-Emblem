@@ -20,6 +20,7 @@ using Fire_Emblem.Model.Effects.NegationCounterAttack;
 using Fire_Emblem.Model.Effects.NegationFollowUp;
 using Fire_Emblem.Model.Effects.NeutralizeGuaranteedFollowUp;
 using Fire_Emblem.Model.Effects.NeutralizeNegationCounterAttack;
+using Fire_Emblem.Model.Effects.NeutralizeNegationFollowUp;
 using Fire_Emblem.Model.Enums;
 using Fire_Emblem.Views;
 
@@ -1524,6 +1525,12 @@ public class ConditionEffectPopulator
             Effect neutralizeGuaranteddFollowUp = new NeutralizeGuaranteedFollowUpEffect(_unit.ActualRival, Priority.Quaternary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(trueCondition,
                 neutralizeGuaranteddFollowUp));
+        }
+        else if (skillName == "Mjölnir")
+        {
+            ICondition trueCondition = new TrueCondition();
+            Effect neutralizeNegationFollowUp = new NeutralizeNegationFollowUpEffect(_unit, Priority.Quaternary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(trueCondition, neutralizeNegationFollowUp));
         }
         else
         {
