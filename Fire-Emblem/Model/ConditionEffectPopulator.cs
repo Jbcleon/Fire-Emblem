@@ -18,6 +18,7 @@ using Fire_Emblem.Model.Effects.Healings;
 using Fire_Emblem.Model.Effects.NegationCounterAttack;
 using Fire_Emblem.Model.Effects.NeutralizeNegationCounterAttack;
 using Fire_Emblem.Model.Enums;
+using Fire_Emblem.Views;
 
 namespace Fire_Emblem.Model;
 
@@ -32,7 +33,18 @@ public class ConditionEffectPopulator
 
     public void BuildEffectConditionPairs(string skillName, ConditionEffectPairList conditionEffectPairs)
     {
-        if (skillName == "Fair Fight")
+        if (skillName == "Mystic Boost")
+        {
+            ICondition trueCondition = new TrueCondition();
+            int penaltyAmount = 5;
+            Effect penaltyAtk = new PenaltyEffect(_unit.ActualRival, penaltyAmount, new [] { StatType.Atk }, Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(trueCondition, penaltyAtk));
+
+            int hpAmount = 10;
+            Effect healingAfterCombat = new HealingAfterCombatEffect(_unit, Priority.Quinary, hpAmount);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(trueCondition, healingAfterCombat));
+        }
+        else if (skillName == "Fair Fight")
         {
             const int atkBonus = 6;
             ICondition condition = new UnitStartCombatCondition(_unit);
@@ -1315,16 +1327,19 @@ public class ConditionEffectPopulator
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(trueCondition, damageAftercombat));
 
         }
-        else if (skillName == "")
-        {
 
-        }
-        else if (skillName == "")
+        else if (skillName == "Atk/Spd Push")
         {
+            int percent = 25;
+            ICondition hpAbovePercent = new HpAbovePercentCondition(_unit, percent);
+            int bonusChange = 7;
+            Effect bonus = new BonusEffect(_unit, bonusChange, new [] { StatType.Atk, StatType.Spd}, Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(hpAbovePercent, bonus));
 
-        }
-        else if (skillName == "")
-        {
+            ICondition hasUnitAttacked = new HasUnitAttackedCondition(_unit);
+            int damage = 5;
+            Effect damageAfterCombat = new DamageAfterCombatEffect(_unit, Priority.Quinary, damage);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(hasUnitAttacked, damageAfterCombat));
 
         }
         else

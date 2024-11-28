@@ -23,6 +23,7 @@ public class HpAfterCombatController
                 int change = unit.AppliedEffectInfo.HpChangeAfterCombat;
                 unit.CombatStats.AddAmountToValue(StatType.HP, change);
                 EnsurePositiveHp(unit);
+                EnsureMaxhp(unit);
                 RoundInfoView.ShowUpdateInHp(unit, unit.AppliedEffectInfo.HpChangeAfterCombat);
             }
         }
@@ -43,6 +44,16 @@ public class HpAfterCombatController
         if (unit.CombatStats.GetValue(StatType.HP) < 0)
         {
             unit.CombatStats.SetValue(StatType.HP, 1);
+        }
+    }
+
+    private static void EnsureMaxhp(Unit unit)
+    {
+        int hpBase = unit.BaseStats.GetValue(StatType.HP);
+        int currentHp = unit.CombatStats.GetValue(StatType.HP);
+        if (currentHp > hpBase)
+        {
+            unit.CombatStats.SetValue(StatType.HP, hpBase);
         }
     }
 
