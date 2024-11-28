@@ -11,7 +11,7 @@ public class NeutralizerEffectLogsGenerator : EffectLogsGenerator
 
     public override void GenerateLogs()
     {
-        EffectInfo.NeutralizedBonusEffectsLogs.AddLogs(Unit.EffectLogs);
-        EffectInfo.NeutralizedPenaltyEffectsLogs.AddLogs(Unit.EffectLogs);
+        EffectInfo.NeutralizedBonusEffectsLogs.AddLogs(Unit.EffectLogsBeforeCombat);
+        EffectInfo.NeutralizedPenaltyEffectsLogs.AddLogs(Unit.EffectLogsBeforeCombat);
     }
 }

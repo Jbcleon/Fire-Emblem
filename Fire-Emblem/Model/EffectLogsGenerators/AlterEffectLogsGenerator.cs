@@ -31,7 +31,7 @@ public class AlterEffectLogsGenerator : EffectLogsGenerator
             int value = effect.GetValue(statType);
             if (value != 0)
             {
-                Unit.EffectLogs.AddLog($"{UnitName} obtiene {statType}{sign}{value}{context}");
+                Unit.EffectLogsBeforeCombat.AddLog($"{UnitName} obtiene {statType}{sign}{value}{context}");
             }
         }
     }

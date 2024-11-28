@@ -17,8 +17,9 @@ public class Unit
     public int CombatAsCounteringCount = 0;
     public int CombatAsStartingCount = 0;
     public Stats CombatStats;
-    public EffectLogs EffectLogs;
+    public EffectLogs EffectLogsBeforeCombat;
 
+    public Stats InitialCombatStats;
     public bool FirstCombatCountering = false;
     public bool FirstCombatStarting = false;
     public bool IsStarterUnit;

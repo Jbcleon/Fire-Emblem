@@ -22,7 +22,7 @@ public abstract class EffectLogsGenerator
     {
         if (value != 0)
         {
-            Unit.EffectLogs.AddLog(message);
+            Unit.EffectLogsBeforeCombat.AddLog(message);
         }
     }
 }

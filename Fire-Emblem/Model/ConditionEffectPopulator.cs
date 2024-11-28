@@ -1337,9 +1337,10 @@ public class ConditionEffectPopulator
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(hpAbovePercent, bonus));
 
             ICondition hasUnitAttacked = new HasUnitAttackedCondition(_unit);
+            ICondition andCondition = new AndCondition(new[] { hpAbovePercent, hasUnitAttacked });
             int damage = 5;
             Effect damageAfterCombat = new DamageAfterCombatEffect(_unit, Priority.Quinary, damage);
-            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(hasUnitAttacked, damageAfterCombat));
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, damageAfterCombat));
 
         }
         else

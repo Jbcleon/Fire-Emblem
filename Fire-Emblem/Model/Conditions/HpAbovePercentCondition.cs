@@ -16,7 +16,7 @@ public class HpAbovePercentCondition : ICondition
 
     public bool IsMet()
     {
-        int currentHp = _unit.CombatStats.GetValue(StatType.HP);
+        int currentHp = _unit.InitialCombatStats.GetValue(StatType.HP);
         int maxHp = _unit.BaseStats.GetValue(StatType.HP);
 
         double hpPercent = Math.Round((double)currentHp / maxHp, 2);

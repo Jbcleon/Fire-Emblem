@@ -28,9 +28,11 @@ public class Round
     public void ExecuteRound()
     {
         _roundInitializer.Initialize();
-        _roundEffectController.HandleEffects();
+        _roundEffectController.HandleEffectsBeforeCombat();
+        _roundEffectController.DisplayEffectsBeforeCombat();
         _damageBeforeCombatController.HandleDamageBeforeCombat();
         _roundExecutor.Execute();
+        _roundEffectController.HandleEffectsAfterCombat();
         _hpAfterCombatController.UpdateHpAfterCombat();
         SetLastRivals();
         _roundEffectController.RevertEffects();

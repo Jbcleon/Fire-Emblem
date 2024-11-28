@@ -13,9 +13,9 @@ public static class SkillsManagerView
     }
 
 
-    public static void ShowEffectLogs(Unit unit)
+    public static void ShowEffectLogsBeforeCombat(Unit unit)
     {
-        foreach (string log in unit.EffectLogs.GetLogs())
+        foreach (string log in unit.EffectLogsBeforeCombat.GetLogs())
         {
             _view.WriteLine($"{log}");
         }

@@ -21,7 +21,7 @@ public class RoundEffectController
         _effectLogsManager = new EffectLogsManager(firstUnit, secondUnit);
     }
 
-    public void HandleEffects()
+    public void HandleEffectsBeforeCombat()
     {
         ConditionEffectPairList conditionEffectPairList = GetConditionEffectPairList();
         ApplyPrimaryEffects(conditionEffectPairList);
@@ -32,7 +32,6 @@ public class RoundEffectController
         ApplySecondaryEffects(conditionEffectPairList);
         ApplyTertiaryEffects(conditionEffectPairList);
         ApplyQuaternaryEffects(conditionEffectPairList);
-        ApplyQuinaryEffects(conditionEffectPairList);
         GenerateDamageEffectLogs();
         GenerateHealingEffectLogs();
         GenerateCounterAttackEffectLogs();
@@ -40,8 +39,20 @@ public class RoundEffectController
         GenerateNegationFollowUpEffectLogs();
         GenerateNeutralizeGuaranteedFollowUpEffectLogs();
         GenerateNeutralizeNegationFollowUpEffectLogs();
+    }
 
-        DisplayEffects();
+    public void HandleEffectsAfterCombat()
+    {
+        ConditionEffectPairList conditionEffectPairList = GetConditionEffectPairList();
+        ApplyQuinaryEffects(conditionEffectPairList);
+    }
+
+    public void DisplayEffectsBeforeCombat()
+    {
+        foreach (Unit unit in _units)
+        {
+            SkillsManagerView.ShowEffectLogsBeforeCombat(unit);
+        }
     }
 
     private ConditionEffectPairList GetConditionEffectPairList()
@@ -136,13 +147,7 @@ public class RoundEffectController
     }
 
 
-    private void DisplayEffects()
-    {
-        foreach (Unit unit in _units)
-        {
-            SkillsManagerView.ShowEffectLogs(unit);
-        }
-    }
+
 
     public void RevertEffects()
     {

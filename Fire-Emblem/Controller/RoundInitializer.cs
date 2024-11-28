@@ -32,14 +32,15 @@ public class RoundInitializer
         SetFirstCombatBoolsForUnits();
         AssignRivals();
         SetStartingUnit();
+        SetInitialCombatStats();
         RoundInfoView.ShowStartOfRound(_roundNumber, _startingUnit);
         _advantageController.HandleAdvantage();
     }
 
     private void InitializeEffectLogs()
     {
-        _startingUnit.EffectLogs = new EffectLogs();
-        _counteringUnit.EffectLogs = new EffectLogs();
+        _startingUnit.EffectLogsBeforeCombat = new EffectLogs();
+        _counteringUnit.EffectLogsBeforeCombat = new EffectLogs();
     }
 
     private void InitializeAppliedEffectInfo()
@@ -86,5 +87,11 @@ public class RoundInitializer
     {
         _startingUnit.IsStarterUnit = true;
         _counteringUnit.IsStarterUnit = false;
+    }
+
+    private void SetInitialCombatStats()
+    {
+        _startingUnit.InitialCombatStats = _startingUnit.CombatStats.Clone();
+        _counteringUnit.InitialCombatStats = _counteringUnit.CombatStats.Clone();
     }
 }
