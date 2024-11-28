@@ -81,4 +81,18 @@ public class Units
         HashSet<string> skillsSet = skillsOfUnit.GetSkillsSet();
         return skillsSet.Count != skillsOfUnit.GetCount();
     }
+
+    public Unit[] GetAllies(Unit unitMain)
+    {
+        List<Unit> allies = new List<Unit>();
+        foreach (Unit unit in _units)
+        {
+            if (unit != unitMain)
+            {
+                allies.Add(unit);
+            }
+        }
+
+        return allies.ToArray();
+    }
 }

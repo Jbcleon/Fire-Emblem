@@ -1,7 +1,7 @@
+using Fire_Emblem.Conditions;
 using Fire_Emblem.Enums;
-using Fire_Emblem.Model;
 
-namespace Fire_Emblem.Conditions;
+namespace Fire_Emblem.Model.Conditions;
 
 public class StatAdvantageCondition : ICondition
 {

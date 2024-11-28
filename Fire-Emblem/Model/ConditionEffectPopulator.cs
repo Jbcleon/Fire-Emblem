@@ -1413,6 +1413,18 @@ public class ConditionEffectPopulator
             Effect damageAfterCombat = new DamageAfterCombatEffect(_unit, Priority.Quinary, damage);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, damageAfterCombat));
         }
+        else if (skillName == "True Dragon Wall")
+        {
+            ICondition resAdvantage = new StatAdvantageCondition(_unit, _unit.ActualRival, StatType.Res, StatType.Res);
+            Effect trueDragonWallEffect = new TrueDragonWallEffect(_unit, Priority.Secondary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(resAdvantage, trueDragonWallEffect));
+
+            ICondition allyWeapon = new AllyWeaponCondition(_unit, WeaponType.Magic);
+            int extraHp = 7;
+            Effect healing = new HealingAfterCombatEffect(_unit, Priority.Quinary, extraHp);
+
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(allyWeapon, healing));
+        }
 
         else
         {

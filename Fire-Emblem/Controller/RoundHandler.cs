@@ -57,6 +57,8 @@ public class RoundHandler
     private Unit GetSelectedUnit(Team team)
     {
         int chosenUnitIndex = TeamCombatView.GetSelectedUnitForRound(team);
-        return team.Units.GetUnit(chosenUnitIndex);
+        Unit chosenUnit = team.Units.GetUnit(chosenUnitIndex);
+        chosenUnit.Allies = team.Units.GetAllies(chosenUnit);
+        return  chosenUnit;
     }
 }

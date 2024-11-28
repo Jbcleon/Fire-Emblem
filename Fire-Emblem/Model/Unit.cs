@@ -27,6 +27,8 @@ public class Unit
     public bool WeaponAdvantage;
     public bool HasAttacked;
 
+    public Unit[] Allies;
+
 
 
     public Unit(Skills skillsNames, int teamId, Stats baseStats,
