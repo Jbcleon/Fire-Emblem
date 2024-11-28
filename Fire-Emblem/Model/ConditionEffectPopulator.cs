@@ -1559,6 +1559,23 @@ public class ConditionEffectPopulator
             Effect brashAssault = new BrashAssaultEffect(_unit, Priority.Tertiary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(orCondition, brashAssault));
         }
+        else if (skillName == "Melee Breaker")
+        {
+            int hpPercent = 50;
+            ICondition hpAbovePercent = new HpAbovePercentCondition(_unit, hpPercent);
+            ICondition rivalSword = new UnitWeaponCondition(_unit.ActualRival, WeaponType.Sword);
+            ICondition rivalLance = new UnitWeaponCondition(_unit.ActualRival, WeaponType.Lance);
+            ICondition rivalAxe = new UnitWeaponCondition(_unit.ActualRival, WeaponType.Axe);
+            ICondition orWeaponCondition = new OrCondition(new[] { rivalSword, rivalLance, rivalAxe });
+
+            ICondition andCondition = new AndCondition(new[] { hpAbovePercent, orWeaponCondition });
+
+            Effect guaranteedFollowUp = new GuaranteedFollowUpEffect(_unit, Priority.Tertiary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, guaranteedFollowUp));
+
+            Effect negationFollowUp = new NegationFollowUpEffect(_unit.ActualRival, Priority.Tertiary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, negationFollowUp));
+        }
         else
         {
             throw new InvalidSkillNameException();
