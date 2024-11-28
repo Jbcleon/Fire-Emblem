@@ -10,6 +10,7 @@ using Fire_Emblem.Model.Effects;
 using Fire_Emblem.Model.Effects.Alters;
 using Fire_Emblem.Model.Effects.Damage;
 using Fire_Emblem.Model.Effects.Damage.AbsoluteDamageReduction;
+using Fire_Emblem.Model.Effects.Damage.AfterCombat;
 using Fire_Emblem.Model.Effects.Damage.BeforeCombat;
 using Fire_Emblem.Model.Effects.Damage.ExtraDamage;
 using Fire_Emblem.Model.Effects.Damage.PercentDamageReduction;
@@ -1300,8 +1301,18 @@ public class ConditionEffectPopulator
             Effect healing = new HealingEffect(_unit, Priority.Primary, percentOfHealing);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitWeapon, healing));
         }
-        else if (skillName == "")
+        else if (skillName == "Fury")
         {
+            int bonus = 4;
+            ICondition trueCondition = new TrueCondition();
+            Effect bonusEffect = new BonusEffect(_unit, bonus, new StatType[] {StatType.Atk, StatType.Spd,
+                StatType.Def, StatType.Res }, priority: Priority.Primary);
+
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(trueCondition, bonusEffect));
+            int damage = 8;
+            Effect damageAftercombat = new DamageAfterCombatEffect(_unit, Priority.Quinary, damage);
+
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(trueCondition, damageAftercombat));
 
         }
         else if (skillName == "")

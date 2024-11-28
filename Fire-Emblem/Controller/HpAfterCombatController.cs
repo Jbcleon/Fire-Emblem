@@ -20,7 +20,9 @@ public class HpAfterCombatController
         {
             if (IsUnitAlive(unit) && ShouldUpdateHp(unit))
             {
-                UnitCombatStatsManager.HandleHpChange(unit, unit.AppliedEffectInfo.HpChangeAfterCombat);
+                int change = unit.AppliedEffectInfo.HpChangeAfterCombat;
+                unit.CombatStats.AddAmountToValue(StatType.HP, change);
+                EnsurePositiveHp(unit);
                 RoundInfoView.ShowUpdateInHp(unit, unit.AppliedEffectInfo.HpChangeAfterCombat);
             }
         }
@@ -34,6 +36,14 @@ public class HpAfterCombatController
     private bool ShouldUpdateHp(Unit unit)
     {
         return unit.AppliedEffectInfo.HpChangeAfterCombat != 0;
+    }
+
+    private static void EnsurePositiveHp(Unit unit)
+    {
+        if (unit.CombatStats.GetValue(StatType.HP) < 0)
+        {
+            unit.CombatStats.SetValue(StatType.HP, 1);
+        }
     }
 
 }
