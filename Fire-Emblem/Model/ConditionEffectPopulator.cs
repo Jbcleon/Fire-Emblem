@@ -1641,15 +1641,28 @@ public class ConditionEffectPopulator
         {
             ICondition trueCondition = new TrueCondition();
             Effect neutralizeNegationFollowUp = new NeutralizeNegationFollowUpEffect(_unit, Priority.Quaternary);
-            Effect neutralizeGuaranteedFollowUpRival = new NeutralizeGuaranteedFollowUpEffect(_unit.ActualRival, Priority.Quaternary);
+            Effect neutralizeGuaranteedFollowUpRival =
+                new NeutralizeGuaranteedFollowUpEffect(_unit.ActualRival, Priority.Quaternary);
 
-            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(trueCondition, neutralizeNegationFollowUp));
-            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(trueCondition, neutralizeGuaranteedFollowUpRival));
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(trueCondition,
+                neutralizeNegationFollowUp));
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(trueCondition,
+                neutralizeGuaranteedFollowUpRival));
 
         }
-        else if (skillName == "")
+        else if (skillName == "Sturdy Impact")
         {
+            ICondition unitStart = new UnitStartCombatCondition(_unit);
+            int bonusAtk = 6;
+            Effect bonusAtkEffect = new BonusEffect(_unit, bonusAtk, new[] { StatType.Atk }, Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitStart, bonusAtkEffect));
 
+            int bonusDef = 10;
+            Effect bonusDefEffect = new BonusEffect(_unit, bonusDef, new[] { StatType.Def }, Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitStart, bonusDefEffect));
+
+            Effect negationFollowUpRival = new NegationFollowUpEffect(_unit.ActualRival, Priority.Tertiary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitStart, negationFollowUpRival));
         }
         else if (skillName == "")
         {
