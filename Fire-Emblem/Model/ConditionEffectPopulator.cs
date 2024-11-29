@@ -1664,6 +1664,48 @@ public class ConditionEffectPopulator
             Effect negationFollowUpRival = new NegationFollowUpEffect(_unit.ActualRival, Priority.Tertiary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitStart, negationFollowUpRival));
         }
+        else if (skillName == "Mirror Impact")
+        {
+            ICondition unitStart = new UnitStartCombatCondition(_unit);
+            int bonusAtk = 6;
+            Effect bonusAtkEffect = new BonusEffect(_unit, bonusAtk, new[] { StatType.Atk }, Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitStart, bonusAtkEffect));
+
+            int bonusRes = 10;
+            Effect bonusDefEffect = new BonusEffect(_unit, bonusRes, new[] { StatType.Res }, Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitStart, bonusDefEffect));
+
+            Effect negationFollowUpRival = new NegationFollowUpEffect(_unit.ActualRival, Priority.Tertiary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitStart, negationFollowUpRival));
+        }
+        else if (skillName == "Swift Impact")
+        {
+            ICondition unitStart = new UnitStartCombatCondition(_unit);
+            int bonusSpd = 6;
+            Effect bonusAtkEffect = new BonusEffect(_unit, bonusSpd, new[] { StatType.Spd }, Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitStart, bonusAtkEffect));
+
+            int bonusRes = 10;
+            Effect bonusDefEffect = new BonusEffect(_unit, bonusRes, new[] { StatType.Res }, Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitStart, bonusDefEffect));
+
+            Effect negationFollowUpRival = new NegationFollowUpEffect(_unit.ActualRival, Priority.Tertiary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitStart, negationFollowUpRival));
+        }
+        else if (skillName == "Steady Impact")
+        {
+            ICondition unitStart = new UnitStartCombatCondition(_unit);
+            int bonusSpd = 6;
+            Effect bonusAtkEffect = new BonusEffect(_unit, bonusSpd, new[] { StatType.Spd }, Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitStart, bonusAtkEffect));
+
+            int bonusDef = 10;
+            Effect bonusDefEffect = new BonusEffect(_unit, bonusDef, new[] { StatType.Def }, Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitStart, bonusDefEffect));
+
+            Effect negationFollowUpRival = new NegationFollowUpEffect(_unit.ActualRival, Priority.Tertiary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitStart, negationFollowUpRival));
+        }
         else if (skillName == "")
         {
 
