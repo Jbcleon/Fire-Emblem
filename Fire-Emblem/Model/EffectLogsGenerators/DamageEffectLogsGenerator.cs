@@ -28,21 +28,18 @@ public class DamageEffectLogsGenerator : EffectLogsGenerator
 
     private void GeneratePercentDamageReductionLogs()
     {
-        LogIfNonZero(EffectInfo.PercentDamageReductionAllAttacks.CalculateTotalPercentDamageReduction(EffectInfo.
-                ReductionOfDamageReductionPercent),
+        EffectInfo.PercentDamageReductionAllAttacks.ApplyReductionOfReductionDamage(EffectInfo.ReductionOfDamageReductionPercent);
+        EffectInfo.PercentDamageReductionFirstAttack.ApplyReductionOfReductionDamage(EffectInfo.ReductionOfDamageReductionPercent);
+        EffectInfo.PercentDamageReductionFollowUp.ApplyReductionOfReductionDamage(EffectInfo.ReductionOfDamageReductionPercent);
+        LogIfNonZero(EffectInfo.PercentDamageReductionAllAttacks.CalculateTotalPercentDamageReduction(),
             $"{UnitName} reducirá el daño de los ataques del rival en un {Math.Round(EffectInfo.
-                PercentDamageReductionAllAttacks.CalculateTotalPercentDamageReduction(EffectInfo.
-                    ReductionOfDamageReductionPercent) * 100)}%");
-        LogIfNonZero(EffectInfo.PercentDamageReductionFirstAttack.CalculateTotalPercentDamageReduction(EffectInfo.
-                ReductionOfDamageReductionPercent),
+                PercentDamageReductionAllAttacks.CalculateTotalPercentDamageReduction() * 100)}%");
+        LogIfNonZero(EffectInfo.PercentDamageReductionFirstAttack.CalculateTotalPercentDamageReduction(),
             $"{UnitName} reducirá el daño del primer ataque del rival en un {Math.Round(EffectInfo.
-                PercentDamageReductionFirstAttack.CalculateTotalPercentDamageReduction(EffectInfo.
-                    ReductionOfDamageReductionPercent) * 100)}%");
-        LogIfNonZero(EffectInfo.PercentDamageReductionFollowUp.CalculateTotalPercentDamageReduction(EffectInfo.
-                ReductionOfDamageReductionPercent),
+                PercentDamageReductionFirstAttack.CalculateTotalPercentDamageReduction() * 100)}%");
+        LogIfNonZero(EffectInfo.PercentDamageReductionFollowUp.CalculateTotalPercentDamageReduction(),
             $"{UnitName} reducirá el daño del Follow-Up del rival en un {Math.Round(EffectInfo.
-                PercentDamageReductionFollowUp.CalculateTotalPercentDamageReduction(EffectInfo.
-                    ReductionOfDamageReductionPercent) * 100)}%");
+                PercentDamageReductionFollowUp.CalculateTotalPercentDamageReduction() * 100)}%");
     }
 
     private void GenerateAbsoluteDamageReductionLogs()

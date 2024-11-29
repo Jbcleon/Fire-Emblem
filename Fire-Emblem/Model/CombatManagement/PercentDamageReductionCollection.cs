@@ -10,16 +10,25 @@ public class PercentDamageReductionCollection
     }
 
 
-    public double CalculateTotalPercentDamageReduction(double reductionOfDamageReductionPercent)
+    public double CalculateTotalPercentDamageReduction()
     {
-        reductionOfDamageReductionPercent = reductionOfDamageReductionPercent == 0 ? 1 : reductionOfDamageReductionPercent;
+
         double totalPercentDamageReduction = 0;
         foreach (double percentDamageReduction in _percentDamageReductions)
         {
-            double adjustedPercentDamageReduction = percentDamageReduction * reductionOfDamageReductionPercent;
-            totalPercentDamageReduction += adjustedPercentDamageReduction * (1 - totalPercentDamageReduction);
+            totalPercentDamageReduction += percentDamageReduction * (1 - totalPercentDamageReduction);
         }
         return totalPercentDamageReduction;
     }
+
+    public void ApplyReductionOfReductionDamage(double percentReduction)
+    {
+
+        for (int i = 0; i < _percentDamageReductions.Count; i++)
+        {
+            _percentDamageReductions[i] = _percentDamageReductions[i] * percentReduction;
+        }
+    }
+
 
 }

@@ -1,6 +1,8 @@
+using Fire_Emblem.Controller;
 using Fire_Emblem.Effects;
 using Fire_Emblem.Enums;
 using Fire_Emblem.Model.Enums;
+using Fire_Emblem.Views;
 
 namespace Fire_Emblem.Model.Effects.Damage.PercentDamageReduction;
 
