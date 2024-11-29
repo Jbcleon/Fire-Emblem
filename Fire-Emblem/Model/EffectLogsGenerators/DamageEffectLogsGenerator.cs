@@ -28,9 +28,7 @@ public class DamageEffectLogsGenerator : EffectLogsGenerator
 
     private void GeneratePercentDamageReductionLogs()
     {
-        EffectInfo.PercentDamageReductionAllAttacks.ApplyReductionOfReductionDamage(EffectInfo.ReductionOfDamageReductionPercent);
-        EffectInfo.PercentDamageReductionFirstAttack.ApplyReductionOfReductionDamage(EffectInfo.ReductionOfDamageReductionPercent);
-        EffectInfo.PercentDamageReductionFollowUp.ApplyReductionOfReductionDamage(EffectInfo.ReductionOfDamageReductionPercent);
+        ApplyReductionOfReduction();
         LogIfNonZero(EffectInfo.PercentDamageReductionAllAttacks.CalculateTotalPercentDamageReduction(),
             $"{UnitName} reducirá el daño de los ataques del rival en un {Math.Round(EffectInfo.
                 PercentDamageReductionAllAttacks.CalculateTotalPercentDamageReduction() * 100)}%");
@@ -40,6 +38,13 @@ public class DamageEffectLogsGenerator : EffectLogsGenerator
         LogIfNonZero(EffectInfo.PercentDamageReductionFollowUp.CalculateTotalPercentDamageReduction(),
             $"{UnitName} reducirá el daño del Follow-Up del rival en un {Math.Round(EffectInfo.
                 PercentDamageReductionFollowUp.CalculateTotalPercentDamageReduction() * 100)}%");
+    }
+
+    private void ApplyReductionOfReduction()
+    {
+        EffectInfo.PercentDamageReductionAllAttacks.ApplyReductionOfReductionDamage(EffectInfo.ReductionOfDamageReductionPercent);
+        EffectInfo.PercentDamageReductionFirstAttack.ApplyReductionOfReductionDamage(EffectInfo.ReductionOfDamageReductionPercent);
+        EffectInfo.PercentDamageReductionFollowUp.ApplyReductionOfReductionDamage(EffectInfo.ReductionOfDamageReductionPercent);
     }
 
     private void GenerateAbsoluteDamageReductionLogs()
