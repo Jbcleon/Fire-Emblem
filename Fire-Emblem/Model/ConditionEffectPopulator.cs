@@ -1706,49 +1706,159 @@ public class ConditionEffectPopulator
             Effect negationFollowUpRival = new NegationFollowUpEffect(_unit.ActualRival, Priority.Tertiary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitStart, negationFollowUpRival));
         }
-        else if (skillName == "")
+        else if (skillName == "Slick Fighter")
         {
+            int percent = 25;
+            ICondition hpAbovePercent= new HpAbovePercentCondition(_unit, percent);
+            ICondition rivalStart = new UnitStartCombatCondition(_unit.ActualRival);
+            ICondition andCondition = new AndCondition(new[] { hpAbovePercent, rivalStart });
+
+            Effect neutralizePenalty = new NeutralizePenaltyEffect(_unit, new [] { StatType.Atk ,
+                StatType.Def, StatType.Res, StatType.Spd},Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, neutralizePenalty));
+
+            Effect guaranteedFollowUp = new GuaranteedFollowUpEffect(_unit, Priority.Tertiary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, guaranteedFollowUp));
 
         }
-        else if (skillName == "")
+        else if (skillName == "Wily Fighter")
         {
+            int percent = 25;
+            ICondition hpAbovePercent= new HpAbovePercentCondition(_unit, percent);
+            ICondition rivalStart = new UnitStartCombatCondition(_unit.ActualRival);
+            ICondition andCondition = new AndCondition(new[] { hpAbovePercent, rivalStart });
+            Effect neutralizeBonus = new NeutralizeBonusEffect(_unit.ActualRival, new [] { StatType.Atk ,
+                StatType.Def, StatType.Res, StatType.Spd},Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, neutralizeBonus));
+            Effect guaranteedFollowUp = new GuaranteedFollowUpEffect(_unit, Priority.Tertiary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, guaranteedFollowUp));
+        }
+        else if (skillName == "Savvy Fighter")
+        {
+            ICondition rivalStart = new UnitStartCombatCondition(_unit.ActualRival);
+
+            Effect neutralizeGuaranteedFollowUp = new NeutralizeGuaranteedFollowUpEffect(_unit.ActualRival, Priority.Quaternary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, neutralizeGuaranteedFollowUp));
+
+            Effect neutralizeNegationFollowUp = new NeutralizeNegationFollowUpEffect(_unit, Priority.Quaternary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(rivalStart, neutralizeNegationFollowUp));
+
+            int tolerance = 4;
+            ICondition statTolerance = new CombatStatToleranceCondition(_unit, _unit.ActualRival, StatType.Spd, tolerance);
+            ICondition andCondition = new AndCondition(new[] { rivalStart, statTolerance });
+            double percentReduction = 0.3;
+            Effect reduceDamage = new SpecificPercentReductionForAttackEffect(_unit, percentReduction,
+                AttackType.FirstAttack, Priority.Secondary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, reduceDamage));
+        }
+        else if (skillName == "Flow Force")
+        {
+            ICondition unitStart = new UnitStartCombatCondition(_unit);
+            Effect neutralizeNegationFollowUp = new NeutralizeNegationFollowUpEffect(_unit, Priority.Quaternary);
+
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitStart, neutralizeNegationFollowUp));
+
+            Effect neutralizePenalty = new NeutralizePenaltyEffect(_unit, new [] { StatType.Atk, StatType.Spd},Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitStart, neutralizePenalty));
+        }
+        else if (skillName == "Flow Refresh")
+        {
+            ICondition unitStart = new UnitStartCombatCondition(_unit);
+            Effect neutralizeNegationFollowUp = new NeutralizeNegationFollowUpEffect(_unit, Priority.Quaternary);
+
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitStart, neutralizeNegationFollowUp));
+
+            int hpExtra = 10;
+            Effect hpAfterCombat = new HealingAfterCombatEffect(_unit, Priority.Quinary, hpExtra);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitStart, hpAfterCombat));
+        }
+        else if (skillName == "Flow Feather")
+        {
+            ICondition unitStart = new UnitStartCombatCondition(_unit);
+            Effect neutralizeNegationFollowUp = new NeutralizeNegationFollowUpEffect(_unit, Priority.Quaternary);
+
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitStart, neutralizeNegationFollowUp));
+
+            int tolerance = 10;
+            ICondition statTolerance = new CombatStatToleranceCondition(_unit, _unit.ActualRival, StatType.Spd, tolerance);
+            ICondition andCondition = new AndCondition(new[] { unitStart, statTolerance });
+            double percent = 0.7;
+            Effect damageFromPercentDifference = new DamageFromPercentDifferenceOfStatEffect(_unit, Priority.Secondary, percent, StatType.Res);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, damageFromPercentDifference));
+        }
+        else if (skillName == "Flow Flight")
+        {
+            ICondition unitStart = new UnitStartCombatCondition(_unit);
+            Effect neutralizeNegationFollowUp = new NeutralizeNegationFollowUpEffect(_unit, Priority.Quaternary);
+
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(unitStart, neutralizeNegationFollowUp));
+
+            int tolerance = 10;
+            ICondition statTolerance = new CombatStatToleranceCondition(_unit, _unit.ActualRival, StatType.Spd, tolerance);
+            ICondition andCondition = new AndCondition(new[] { unitStart, statTolerance });
+            double percent = 0.7;
+            Effect damageFromPercentDifference = new DamageFromPercentDifferenceOfStatEffect(_unit, Priority.Secondary, percent, StatType.Def);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, damageFromPercentDifference));
+        }
+        else if (skillName == "Binding Shield")
+        {
+            ICondition spdAdvantage = new CombatSpeedAdvantageCondition(_unit, _unit.ActualRival);
+            Effect guaranteedFollowUp = new GuaranteedFollowUpEffect(_unit, Priority.Tertiary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(spdAdvantage, guaranteedFollowUp));
+
+            Effect negationFollowUpRival = new NegationFollowUpEffect(_unit.ActualRival, Priority.Tertiary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(spdAdvantage, negationFollowUpRival));
+
+
+            ICondition unitStart = new UnitStartCombatCondition(_unit);
+            ICondition andCondition = new AndCondition(new[] { spdAdvantage, unitStart });
+            Effect negationCounterAttack = new NegationCounterAttackEffect(_unit.ActualRival, Priority.Tertiary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, negationCounterAttack));
 
         }
-        else if (skillName == "")
+        else if (skillName == "Sun-Twin Wing")
         {
+            int percent = 25;
+            ICondition hpAbovePercent = new HpAbovePercentCondition(_unit, percent);
+            int penaltyAmount = 5;
+            Effect penaltyForRival = new PenaltyEffect(_unit.ActualRival, penaltyAmount, new [] { StatType.Spd, StatType.Def }, Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(hpAbovePercent, penaltyForRival));
 
+            Effect neutralizeGuaranteedFollowUpRival = new NeutralizeGuaranteedFollowUpEffect(_unit.ActualRival, Priority.Quaternary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(hpAbovePercent, neutralizeGuaranteedFollowUpRival));
+
+            Effect neutralizeNegationFollowUp = new NeutralizeNegationFollowUpEffect(_unit, Priority.Quaternary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(hpAbovePercent, neutralizeNegationFollowUp));
         }
-        else if (skillName == "")
+        else if (skillName == "Dragon's Ire")
         {
+            int percent = 25;
+            ICondition hpAbovePercent = new HpAbovePercentCondition(_unit, percent);
+            int penaltyAmount = 4;
+            Effect penaltyForRival = new PenaltyEffect(_unit.ActualRival, penaltyAmount, new [] { StatType.Atk, StatType.Res }, Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(hpAbovePercent, penaltyForRival));
 
+            Effect guaranteedFollowUp = new GuaranteedFollowUpEffect(_unit, Priority.Tertiary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(hpAbovePercent, guaranteedFollowUp));
+
+            ICondition rivalStart = new UnitStartCombatCondition(_unit.ActualRival);
+            ICondition andCondition = new AndCondition(new[] { hpAbovePercent, rivalStart });
+
+            Effect neutralizeNegationFollowUp = new NeutralizeNegationFollowUpEffect(_unit, Priority.Quaternary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, neutralizeNegationFollowUp));
         }
-        else if (skillName == "")
+        else if (skillName == "Black Eagle Rule")
         {
+            int percent = 25;
+            ICondition hpAbovePercent = new HpAbovePercentCondition(_unit, percent);
+            Effect guaranteedFollowUp = new GuaranteedFollowUpEffect(_unit, Priority.Tertiary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(hpAbovePercent, guaranteedFollowUp));
+            ICondition rivalStart = new UnitStartCombatCondition(_unit.ActualRival);
+            ICondition andCondition = new AndCondition(new[] { hpAbovePercent, rivalStart });
 
-        }
-        else if (skillName == "")
-        {
-
-        }
-        else if (skillName == "")
-        {
-
-        }
-        else if (skillName == "")
-        {
-
-        }
-        else if (skillName == "")
-        {
-
-        }
-        else if (skillName == "")
-        {
-
-        }
-        else if (skillName == "")
-        {
-
+            double percentReduction = 0.8;
+            Effect reduceDamageFollowUp = new SpecificPercentReductionForAttackEffect(_unit, percentReduction, AttackType.FollowUp, Priority.Secondary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, reduceDamageFollowUp));
         }
         else if (skillName == "")
         {

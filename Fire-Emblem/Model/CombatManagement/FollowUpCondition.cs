@@ -26,6 +26,10 @@ public class FollowUpCondition
 
     private bool CanUnitFollowUp(Unit unit, Unit opponent)
     {
+        if (!IsUnitAlive(unit))
+        {
+            return false;
+        }
         int countFollowUp = 0;
         if (unit.CombatStats.GetValue(StatType.Spd) >=
             opponent.CombatStats.GetValue(StatType.Spd) + FollowUpSpeedRequirement)
@@ -50,5 +54,10 @@ public class FollowUpCondition
         countFollowUp -= negationFollowUpCount;
 
         return countFollowUp > 0;
+    }
+
+    private bool IsUnitAlive(Unit unit)
+    {
+        return unit.CombatStats.GetValue(StatType.HP) > 0;
     }
 }

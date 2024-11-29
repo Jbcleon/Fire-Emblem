@@ -61,7 +61,7 @@ public class FollowUpController
 
     private bool CanCounteringUnitFollowUp()
     {
-        return _followUpCondition.CanCounteringUnitFollowUp();
+        return _followUpCondition.CanCounteringUnitFollowUp() ;
     }
 
     private bool HasNoFollowUp()
