@@ -3,12 +3,12 @@ using Fire_Emblem.Enums;
 
 namespace Fire_Emblem.Model.Conditions;
 
-public class SpdAdvantageCondition : ICondition
+public class CombatSpeedAdvantageCondition : ICondition
 {
 
     private readonly Unit _unit;
     private readonly Unit _rival;
-    public SpdAdvantageCondition(Unit unit, Unit rival)
+    public CombatSpeedAdvantageCondition(Unit unit, Unit rival)
     {
         _unit = unit;
         _rival = rival;

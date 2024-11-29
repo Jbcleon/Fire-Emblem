@@ -1269,7 +1269,7 @@ public class ConditionEffectPopulator
             ICondition rivalUseLance = new UnitWeaponCondition(_unit.ActualRival, WeaponType.Lance);
             ICondition rivalUseAxe= new UnitWeaponCondition(_unit.ActualRival, WeaponType.Axe);
             ICondition rivalWeapon = new OrCondition(new ICondition[]{rivalUseSword, rivalUseLance, rivalUseAxe});
-            ICondition spdAdvantage = new SpdAdvantageCondition(_unit, _unit.ActualRival);
+            ICondition spdAdvantage = new CombatSpeedAdvantageCondition(_unit, _unit.ActualRival);
 
             ICondition andCondition = new AndCondition(new[] { rivalWeapon, spdAdvantage });
             Effect negationCounterAttack = new NegationCounterAttackEffect(_unit.ActualRival, Priority.Tertiary);
@@ -1593,6 +1593,30 @@ public class ConditionEffectPopulator
             Effect negationFollowUp = new NegationFollowUpEffect(_unit.ActualRival, Priority.Tertiary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, negationFollowUp));
         }
+        else if (skillName == "Pegasus Flight")
+        {
+            ICondition trueCondition = new TrueCondition();
+            int penaltyAmount = 4;
+            Effect penaltyForRival = new PenaltyEffect(_unit.ActualRival, penaltyAmount, new [] { StatType.Atk,
+                StatType.Def }, Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(trueCondition, penaltyForRival));
+
+            ICondition baseSpd = new BaseSpeedToleranceCondition(_unit, _unit.ActualRival);
+            Effect percentDifferenceRes = new PercentDifferencefResPenaltyEffect(_unit.ActualRival, 0,
+                new[] { StatType.Atk, StatType.Def }, Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(baseSpd, percentDifferenceRes));
+
+
+            ICondition sumStat = new SumStatsAdvantageCondition(_unit, _unit.ActualRival);
+
+            ICondition andCondition = new AndCondition(new[] { baseSpd, sumStat });
+
+            Effect negationFollowUp = new NegationFollowUpEffect(_unit.ActualRival, Priority.Tertiary);
+
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, negationFollowUp));
+
+        }
+
         else
         {
             throw new InvalidSkillNameException();
