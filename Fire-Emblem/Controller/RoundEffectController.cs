@@ -37,8 +37,9 @@ public class RoundEffectController
         GenerateCounterAttackEffectLogs();
         GenerateGuaranteedFollowUpEffectLogs();
         GenerateNegationFollowUpEffectLogs();
-        GenerateNeutralizeGuaranteedFollowUpEffectLogs();
         GenerateNeutralizeNegationFollowUpEffectLogs();
+        GenerateNeutralizeGuaranteedFollowUpEffectLogs();
+
     }
 
     public void HandleEffectsAfterCombat()

@@ -1637,7 +1637,68 @@ public class ConditionEffectPopulator
             Effect negationFollowUp = new NegationFollowUpEffect(_unit.ActualRival, Priority.Tertiary);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, negationFollowUp));
         }
+        else if (skillName == "Null Follow-Up")
+        {
+            ICondition trueCondition = new TrueCondition();
+            Effect neutralizeNegationFollowUp = new NeutralizeNegationFollowUpEffect(_unit, Priority.Quaternary);
+            Effect neutralizeGuaranteedFollowUpRival = new NeutralizeGuaranteedFollowUpEffect(_unit.ActualRival, Priority.Quaternary);
 
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(trueCondition, neutralizeNegationFollowUp));
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(trueCondition, neutralizeGuaranteedFollowUpRival));
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
+        else if (skillName == "")
+        {
+
+        }
         else
         {
             throw new InvalidSkillNameException();
