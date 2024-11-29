@@ -5,10 +5,12 @@ using Fire_Emblem.Views;
 
 namespace Fire_Emblem.Model.Effects.Alters;
 
-public class PercentDifferencefResPenaltyEffect : AlterEffect
+public class PercentDifferencefStatPenaltyEffect : AlterEffect
 {
-    public PercentDifferencefResPenaltyEffect(Unit unitToApply, int change, StatType[] stats, Priority priority) : base(unitToApply, change, stats, priority)
+    private StatType _statDifference;
+    public PercentDifferencefStatPenaltyEffect(Unit unitToApply, int change, StatType[] stats, Priority priority, StatType statDifference) : base(unitToApply, change, stats, priority)
     {
+        _statDifference = statDifference;
     }
 
     public override void Apply()
@@ -25,9 +27,9 @@ public class PercentDifferencefResPenaltyEffect : AlterEffect
 
     private int CalculatePenalty(double percent, int maxPenalty)
     {
-        int rivalResBase = UnitToApply.BaseStats.GetValue(StatType.Res);
-        int unitResBase = UnitToApply.ActualRival.BaseStats.GetValue(StatType.Res);
-        int difference = unitResBase - rivalResBase;
+        int rivalStatBase = UnitToApply.BaseStats.GetValue(_statDifference);
+        int unitStatBase = UnitToApply.ActualRival.BaseStats.GetValue(_statDifference);
+        int difference = unitStatBase - rivalStatBase;
 
         if (difference < 0)
         {

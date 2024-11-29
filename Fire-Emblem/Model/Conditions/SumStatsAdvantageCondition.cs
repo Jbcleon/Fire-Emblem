@@ -7,22 +7,26 @@ public class SumStatsAdvantageCondition : ICondition
 {
     private readonly Unit _unit;
     private readonly Unit _rival;
+    private StatType _firstStat;
+    private StatType _secondStat;
 
-    public SumStatsAdvantageCondition(Unit unit, Unit rival)
+    public SumStatsAdvantageCondition(Unit unit, Unit rival, StatType firstStat, StatType secondStat)
     {
         _unit = unit;
         _rival = rival;
+        _firstStat = firstStat;
+        _secondStat = secondStat;
     }
 
     public bool IsMet()
     {
 
-        int spdUnit = _unit.CombatStats.GetValue(StatType.Spd);
-        int resUnit = _unit.CombatStats.GetValue(StatType.Res);
+        int firstStatUnit = _unit.CombatStats.GetValue(_firstStat);
+        int secondStatUnit = _unit.CombatStats.GetValue(_secondStat);
 
-        int spdRival = _rival.CombatStats.GetValue(StatType.Spd);
-        int resRival = _rival.CombatStats.GetValue(StatType.Res);
+        int firstStatRival = _rival.CombatStats.GetValue(_firstStat);
+        int secondStatRival = _rival.CombatStats.GetValue(_secondStat);
 
-       return spdUnit + resUnit > spdRival + resRival;
+       return firstStatUnit + secondStatUnit > firstStatRival + secondStatRival;
     }
 }

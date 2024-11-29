@@ -1602,12 +1602,12 @@ public class ConditionEffectPopulator
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(trueCondition, penaltyForRival));
 
             ICondition baseSpd = new BaseSpeedToleranceCondition(_unit, _unit.ActualRival);
-            Effect percentDifferenceRes = new PercentDifferencefResPenaltyEffect(_unit.ActualRival, 0,
-                new[] { StatType.Atk, StatType.Def }, Priority.Primary);
+            Effect percentDifferenceRes = new PercentDifferencefStatPenaltyEffect(_unit.ActualRival, 0,
+                new[] { StatType.Atk, StatType.Def }, Priority.Primary, StatType.Res);
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(baseSpd, percentDifferenceRes));
 
 
-            ICondition sumStat = new SumStatsAdvantageCondition(_unit, _unit.ActualRival);
+            ICondition sumStat = new SumStatsAdvantageCondition(_unit, _unit.ActualRival, StatType.Spd, StatType.Res);
 
             ICondition andCondition = new AndCondition(new[] { baseSpd, sumStat });
 
@@ -1615,6 +1615,27 @@ public class ConditionEffectPopulator
 
             conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, negationFollowUp));
 
+        }
+
+        else if (skillName == "Wyvern Flight")
+        {
+            ICondition trueCondition = new TrueCondition();
+            int penaltyAmount = 4;
+            Effect penaltyForRival = new PenaltyEffect(_unit.ActualRival, penaltyAmount, new [] { StatType.Atk,
+                StatType.Def }, Priority.Primary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(trueCondition, penaltyForRival));
+
+            ICondition baseSpd = new BaseSpeedToleranceCondition(_unit, _unit.ActualRival);
+            Effect percentDifferenceDef = new PercentDifferencefStatPenaltyEffect(_unit.ActualRival, 0,
+                new[] { StatType.Atk, StatType.Def }, Priority.Primary, StatType.Def);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(baseSpd, percentDifferenceDef));
+
+            ICondition sumStat = new SumStatsAdvantageCondition(_unit, _unit.ActualRival, StatType.Spd, StatType.Def);
+
+            ICondition andCondition = new AndCondition(new[] { baseSpd, sumStat });
+
+            Effect negationFollowUp = new NegationFollowUpEffect(_unit.ActualRival, Priority.Tertiary);
+            conditionEffectPairs.AddConditionEffectPair(new ConditionEffectPair(andCondition, negationFollowUp));
         }
 
         else
