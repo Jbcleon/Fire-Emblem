@@ -14,7 +14,8 @@ public class MastermindEffect : ExtraDamage
         int extraDamageByBonus =
             Convert.ToInt32(Math.Floor(UnitToApply.AppliedEffectInfo.Bonus.GetTotalAmount() * percentOfValue));
         int extraDamageByRivalPenalty =
-            Convert.ToInt32(Math.Floor(UnitToApply.ActualRival.AppliedEffectInfo.Penalty.GetTotalAmount() * percentOfValue));
+            Convert.ToInt32(Math.Floor(UnitToApply.ActualRival.AppliedEffectInfo.Penalty.GetTotalAmount() *
+                                       percentOfValue));
 
         int extraDamage = extraDamageByRivalPenalty + extraDamageByBonus;
         EffectInfoManager.AddExtraDamage(extraDamage);

@@ -6,8 +6,8 @@ namespace Fire_Emblem.Model.Effects.Healings;
 
 public class HealingEffect : Effect
 {
-
     private readonly double _percentOfHealing;
+
     public HealingEffect(Unit unitToApply, Priority priority, double percentOfHealing) : base(unitToApply, priority)
     {
         _percentOfHealing = percentOfHealing;

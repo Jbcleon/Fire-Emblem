@@ -8,7 +8,9 @@ namespace Fire_Emblem.Model.Effects.Alters;
 public class PercentDifferencefStatPenaltyEffect : AlterEffect
 {
     private StatType _statDifference;
-    public PercentDifferencefStatPenaltyEffect(Unit unitToApply, int change, StatType[] stats, Priority priority, StatType statDifference) : base(unitToApply, change, stats, priority)
+
+    public PercentDifferencefStatPenaltyEffect(Unit unitToApply, int change, StatType[] stats, Priority priority,
+        StatType statDifference) : base(unitToApply, change, stats, priority)
     {
         _statDifference = statDifference;
     }

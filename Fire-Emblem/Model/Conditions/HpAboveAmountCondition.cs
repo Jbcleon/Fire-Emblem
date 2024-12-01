@@ -13,6 +13,7 @@ public class HpAboveAmountCondition : ICondition
         _unit = unit;
         _amount = amount;
     }
+
     public bool IsMet()
     {
         return _unit.InitialCombatStats.GetValue(StatType.HP) >= _amount;

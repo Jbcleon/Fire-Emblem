@@ -39,7 +39,6 @@ public class RoundEffectController
         GenerateNegationFollowUpEffectLogs();
         GenerateNeutralizeNegationFollowUpEffectLogs();
         GenerateNeutralizeGuaranteedFollowUpEffectLogs();
-
     }
 
     public void HandleEffectsAfterCombat()
@@ -67,6 +66,7 @@ public class RoundEffectController
 
         return conditionEffectPairList;
     }
+
     private void ApplyPrimaryEffects(ConditionEffectPairList conditionEffectPairList)
     {
         conditionEffectPairList.ApplyEffectsByPriority(Priority.Primary);
@@ -146,8 +146,6 @@ public class RoundEffectController
             neutralizerEffectProcessor.ProcessNeutralizedEffects();
         }
     }
-
-
 
 
     public void RevertEffects()

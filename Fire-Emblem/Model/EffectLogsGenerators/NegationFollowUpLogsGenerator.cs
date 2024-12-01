@@ -9,6 +9,7 @@ public class NegationFollowUpLogsGenerator : EffectLogsGenerator
     public override void GenerateLogs()
     {
         int negationFollowUpCount = EffectInfo.NegationFollowUpCount;
-        LogIfNonZero(negationFollowUpCount, $"{UnitName} tiene {negationFollowUpCount} efecto(s) que neutraliza(n) su follow up activo(s)");
+        LogIfNonZero(negationFollowUpCount,
+            $"{UnitName} tiene {negationFollowUpCount} efecto(s) que neutraliza(n) su follow up activo(s)");
     }
 }

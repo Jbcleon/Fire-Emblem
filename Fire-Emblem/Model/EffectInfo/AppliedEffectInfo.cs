@@ -28,8 +28,10 @@ public class AppliedEffectInfo
 
     public readonly PercentDamageReductionCollection PercentDamageReductionAllAttacks =
         new PercentDamageReductionCollection();
+
     public readonly PercentDamageReductionCollection PercentDamageReductionFirstAttack =
         new PercentDamageReductionCollection();
+
     public readonly PercentDamageReductionCollection PercentDamageReductionFollowUp =
         new PercentDamageReductionCollection();
 

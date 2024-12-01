@@ -5,8 +5,8 @@ namespace Fire_Emblem.Model.Effects.Healings;
 
 public class HealingAfterCombatEffect : Effect
 {
-
     private int _hpExtra;
+
     public HealingAfterCombatEffect(Unit unitToApply, Priority priority, int hpExtra) : base(unitToApply, priority)
     {
         _hpExtra = hpExtra;

@@ -4,7 +4,6 @@ namespace Fire_Emblem.Model.Conditions;
 
 public class HasUnitAttackedCondition : ICondition
 {
-
     private Unit _unit;
 
     public HasUnitAttackedCondition(Unit unit)

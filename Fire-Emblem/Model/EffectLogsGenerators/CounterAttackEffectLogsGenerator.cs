@@ -16,7 +16,8 @@ public class CounterAttackEffectLogsGenerator : EffectLogsGenerator
             Unit.EffectLogsBeforeCombat.AddLog(message);
             return;
         }
-        if (EffectInfo is {DeniedCounterAttack: true, NeutralizeDeniedCounterAttack: true})
+
+        if (EffectInfo is { DeniedCounterAttack: true, NeutralizeDeniedCounterAttack: true })
         {
             string message = $"{UnitName} neutraliza los efectos que previenen sus contraataques";
             Unit.EffectLogsBeforeCombat.AddLog(message);

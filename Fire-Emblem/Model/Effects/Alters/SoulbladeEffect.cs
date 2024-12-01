@@ -33,6 +33,7 @@ public class SoulbladeEffect : Effect
         ApplyStatChange(StatType.Def, defChange);
         ApplyStatChange(StatType.Res, resChange);
     }
+
     private void ApplyStatChange(StatType stat, int change)
     {
         StatModification statModification = new StatModification(stat, change);

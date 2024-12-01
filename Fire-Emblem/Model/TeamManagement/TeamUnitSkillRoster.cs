@@ -16,7 +16,7 @@ public class TeamUnitSkillRoster
     public Units CreateUnits(int teamId)
     {
         Units units = new Units();
-       Characters characters = CharacterDictionaryBuilder.GetCharacterDictionary();
+        Characters characters = CharacterDictionaryBuilder.GetCharacterDictionary();
         foreach (UnitSkillBundle unitNameAndSkills in _teamUnitSKillRoster)
         {
             string unitName = unitNameAndSkills.Name;

@@ -46,7 +46,6 @@ public class FollowUpController
         {
             RoundInfoView.ShowNoFollowUpMessage();
         }
-
     }
 
     private bool CanStartingUnitFollowUp()
@@ -61,12 +60,11 @@ public class FollowUpController
 
     private bool CanCounteringUnitFollowUp()
     {
-        return _followUpCondition.CanCounteringUnitFollowUp() ;
+        return _followUpCondition.CanCounteringUnitFollowUp();
     }
 
     private bool HasNoFollowUp()
     {
         return _amountOfFollowUp == 0;
     }
-
 }

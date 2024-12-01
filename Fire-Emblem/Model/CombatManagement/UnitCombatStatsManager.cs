@@ -23,5 +23,4 @@ public static class UnitCombatStatsManager
             unit.CombatStats.SetValue(StatType.HP, 0);
         }
     }
-
 }

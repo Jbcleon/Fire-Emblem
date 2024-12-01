@@ -42,9 +42,12 @@ public class DamageEffectLogsGenerator : EffectLogsGenerator
 
     private void ApplyReductionOfReduction()
     {
-        EffectInfo.PercentDamageReductionAllAttacks.ApplyReductionOfReductionDamage(EffectInfo.ReductionOfDamageReductionPercent);
-        EffectInfo.PercentDamageReductionFirstAttack.ApplyReductionOfReductionDamage(EffectInfo.ReductionOfDamageReductionPercent);
-        EffectInfo.PercentDamageReductionFollowUp.ApplyReductionOfReductionDamage(EffectInfo.ReductionOfDamageReductionPercent);
+        EffectInfo.PercentDamageReductionAllAttacks.ApplyReductionOfReductionDamage(EffectInfo
+            .ReductionOfDamageReductionPercent);
+        EffectInfo.PercentDamageReductionFirstAttack.ApplyReductionOfReductionDamage(EffectInfo
+            .ReductionOfDamageReductionPercent);
+        EffectInfo.PercentDamageReductionFollowUp.ApplyReductionOfReductionDamage(EffectInfo
+            .ReductionOfDamageReductionPercent);
     }
 
     private void GenerateAbsoluteDamageReductionLogs()
@@ -52,5 +55,4 @@ public class DamageEffectLogsGenerator : EffectLogsGenerator
         LogIfNonZero(EffectInfo.AbsoluteDamageReduction,
             $"{UnitName} recibirá -{EffectInfo.AbsoluteDamageReduction} daño en cada ataque");
     }
-
 }

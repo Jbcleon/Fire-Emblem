@@ -9,8 +9,8 @@ public class GuaranteedFollowUpLogsGenerator : EffectLogsGenerator
     public override void GenerateLogs()
     {
         int guaranteedFollowUp = EffectInfo.GuaranteedFollowUpCount;
-        LogIfNonZero(guaranteedFollowUp, $"{UnitName} tiene {guaranteedFollowUp} efecto(s) que garantiza(n) su follow up activo(s)");;
+        LogIfNonZero(guaranteedFollowUp,
+            $"{UnitName} tiene {guaranteedFollowUp} efecto(s) que garantiza(n) su follow up activo(s)");
+        ;
     }
-
-
 }

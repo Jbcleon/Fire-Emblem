@@ -23,6 +23,5 @@ public class BrashAssaultEffect : Effect
         int extraDamageFollowUp = Convert.ToInt32(Math.Floor(rivalDamage * 0.3));
         firstAttack.Revert();
         EffectInfoManager.AddAttackExtraDamage(extraDamageFollowUp, AttackType.FollowUp);
-
     }
 }

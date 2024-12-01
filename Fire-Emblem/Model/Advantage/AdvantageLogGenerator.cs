@@ -15,8 +15,10 @@ public class AdvantageLogGenerator
         string advantageMessage = wtb switch
         {
             1.0 => "Ninguna unidad tiene ventaja con respecto a la otra",
-            1.2 => $"{nameFirstUnit} ({weaponFirstUnit}) tiene ventaja con respecto a {nameSecondUnit} ({weaponSecondUnit})",
-            0.8 => $"{nameSecondUnit} ({weaponSecondUnit}) tiene ventaja con respecto a {nameFirstUnit} ({weaponFirstUnit})",
+            1.2 =>
+                $"{nameFirstUnit} ({weaponFirstUnit}) tiene ventaja con respecto a {nameSecondUnit} ({weaponSecondUnit})",
+            0.8 =>
+                $"{nameSecondUnit} ({weaponSecondUnit}) tiene ventaja con respecto a {nameFirstUnit} ({weaponFirstUnit})",
             _ => throw new ArgumentOutOfRangeException(nameof(wtb), "Valor de ventaja no soportado")
         };
 

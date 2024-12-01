@@ -30,6 +30,7 @@ public class FollowUpCondition
         {
             return false;
         }
+
         int countFollowUp = 0;
         if (unit.CombatStats.GetValue(StatType.Spd) >=
             opponent.CombatStats.GetValue(StatType.Spd) + FollowUpSpeedRequirement)

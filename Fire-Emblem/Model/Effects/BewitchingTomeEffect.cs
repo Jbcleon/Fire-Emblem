@@ -6,7 +6,7 @@ using Fire_Emblem.Model.Processors;
 
 namespace Fire_Emblem.Model.Effects;
 
-public class BewitchingTomeEffect: Effect
+public class BewitchingTomeEffect : Effect
 {
     public BewitchingTomeEffect(Unit unitToApply, Priority priority) : base(unitToApply, priority)
     {
@@ -44,6 +44,7 @@ public class BewitchingTomeEffect: Effect
 
     private bool HasUnitSpdAdvantage()
     {
-        return UnitToApply.ActualRival.CombatStats.GetValue(StatType.Spd) > UnitToApply.CombatStats.GetValue(StatType.Spd);
+        return UnitToApply.ActualRival.CombatStats.GetValue(StatType.Spd) >
+               UnitToApply.CombatStats.GetValue(StatType.Spd);
     }
 }

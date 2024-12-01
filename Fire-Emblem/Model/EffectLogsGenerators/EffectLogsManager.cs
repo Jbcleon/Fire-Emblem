@@ -53,10 +53,11 @@ public class EffectLogsManager
     {
         int indexCounteringUnit = 1;
         Unit counteringUnit = _units[indexCounteringUnit];
-        CounterAttackEffectLogsGenerator counterAttackEffectLogsGenerator = new CounterAttackEffectLogsGenerator(counteringUnit);
+        CounterAttackEffectLogsGenerator counterAttackEffectLogsGenerator =
+            new CounterAttackEffectLogsGenerator(counteringUnit);
         counterAttackEffectLogsGenerator.GenerateLogs();
-
     }
+
     public void GenerateGuaranteedFollowUpEffectLogs()
     {
         foreach (Unit unit in _units)
@@ -65,6 +66,7 @@ public class EffectLogsManager
             guaranteedFollowUpLogsGenerator.GenerateLogs();
         }
     }
+
     public void GenerateNegationFollowUpEffectLogs()
     {
         foreach (Unit unit in _units)
@@ -73,6 +75,7 @@ public class EffectLogsManager
             negationFollowUpLogsGenerator.GenerateLogs();
         }
     }
+
     public void GenerateNeutralizeGuaranteedFollowUpEffectLogs()
     {
         foreach (Unit unit in _units)

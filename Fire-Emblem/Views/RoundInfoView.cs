@@ -50,7 +50,8 @@ public static class RoundInfoView
 
     public static void ShowDamageBeforeCombat(Unit unit, int damage)
     {
-        _view.WriteLine($"{unit.UnitInfo.GetAttribute(UnitStringAtribute.Name)} recibe {damage} de daño antes de iniciar el combate y queda con {unit.CombatStats.GetValue(StatType.HP)} HP");
+        _view.WriteLine(
+            $"{unit.UnitInfo.GetAttribute(UnitStringAtribute.Name)} recibe {damage} de daño antes de iniciar el combate y queda con {unit.CombatStats.GetValue(StatType.HP)} HP");
     }
 
     public static void ShowUpdateInHp(Unit unit, int hpChange)

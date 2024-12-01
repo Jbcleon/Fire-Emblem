@@ -20,13 +20,12 @@ public class SumStatsAdvantageCondition : ICondition
 
     public bool IsMet()
     {
-
         int firstStatUnit = _unit.CombatStats.GetValue(_firstStat);
         int secondStatUnit = _unit.CombatStats.GetValue(_secondStat);
 
         int firstStatRival = _rival.CombatStats.GetValue(_firstStat);
         int secondStatRival = _rival.CombatStats.GetValue(_secondStat);
 
-       return firstStatUnit + secondStatUnit > firstStatRival + secondStatRival;
+        return firstStatUnit + secondStatUnit > firstStatRival + secondStatRival;
     }
 }

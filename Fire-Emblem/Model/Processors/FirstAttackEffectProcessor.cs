@@ -55,10 +55,10 @@ public class FirstAttackEffectProcessor : IAttackEffectProcessor
 
     private double CalculateDamageAfterReductions(int damage, Unit counteringUnit)
     {
-        double percentReductionAllAttacks = counteringUnit.AppliedEffectInfo.PercentDamageReductionAllAttacks.
-            CalculateTotalPercentDamageReduction();
-        double percentReductionFirstAttack = counteringUnit.AppliedEffectInfo.PercentDamageReductionFirstAttack.
-            CalculateTotalPercentDamageReduction();
+        double percentReductionAllAttacks = counteringUnit.AppliedEffectInfo.PercentDamageReductionAllAttacks
+            .CalculateTotalPercentDamageReduction();
+        double percentReductionFirstAttack = counteringUnit.AppliedEffectInfo.PercentDamageReductionFirstAttack
+            .CalculateTotalPercentDamageReduction();
         double newDamage = damage * (1 - percentReductionAllAttacks) * (1 - percentReductionFirstAttack);
         return Math.Round(newDamage, 9);
     }

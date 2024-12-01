@@ -22,8 +22,8 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\Fire-Emblem-Views\Fire-Emblem-Views.csproj" />
-      <ProjectReference Include="..\Fire-Emblem\Fire-Emblem.csproj" />
+        <ProjectReference Include="..\Fire-Emblem-Views\Fire-Emblem-Views.csproj"/>
+        <ProjectReference Include="..\Fire-Emblem\Fire-Emblem.csproj"/>
     </ItemGroup>
 
 </Project>

@@ -11,6 +11,7 @@ public class RoundExecutor
     private readonly FollowUpController _followUpController;
 
     private readonly Unit _startingUnit;
+
     public RoundExecutor(Unit firstUnit, Unit secondUnit, FollowUpController followUpController)
     {
         _startingUnit = firstUnit;
@@ -26,14 +27,15 @@ public class RoundExecutor
         attackController.ExecuteAttack(_startingUnit, _counteringUnit);
         if (IsUnitDefeated(_counteringUnit)) return;
 
-        if (!_counteringUnit.AppliedEffectInfo.DeniedCounterAttack || _counteringUnit.AppliedEffectInfo.NeutralizeDeniedCounterAttack)
+        if (!_counteringUnit.AppliedEffectInfo.DeniedCounterAttack ||
+            _counteringUnit.AppliedEffectInfo.NeutralizeDeniedCounterAttack)
         {
             attackController.ExecuteAttack(_counteringUnit, _startingUnit);
         }
+
         if (IsUnitDefeated(_startingUnit)) return;
 
         _followUpController.ExecuteFollowUp();
-
     }
 
     private bool IsUnitDefeated(Unit unit)

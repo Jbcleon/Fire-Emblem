@@ -30,7 +30,6 @@ public class Unit
     public Unit[] Allies;
 
 
-
     public Unit(Skills skillsNames, int teamId, Stats baseStats,
         UnitAttributes unitInfo)
     {

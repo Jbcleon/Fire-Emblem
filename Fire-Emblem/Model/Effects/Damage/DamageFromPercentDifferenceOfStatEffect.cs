@@ -8,7 +8,8 @@ public class DamageFromPercentDifferenceOfStatEffect : Effect
     private double _percent;
     private StatType _statType;
 
-    public DamageFromPercentDifferenceOfStatEffect(Unit unitToApply, Priority priority, double percent, StatType statType) : base(unitToApply, priority)
+    public DamageFromPercentDifferenceOfStatEffect(Unit unitToApply, Priority priority, double percent,
+        StatType statType) : base(unitToApply, priority)
     {
         _percent = percent;
         _statType = statType;

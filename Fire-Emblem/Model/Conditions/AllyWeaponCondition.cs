@@ -8,7 +8,7 @@ public class AllyWeaponCondition : ICondition
     private Unit _unit;
     private WeaponType _weaponType;
 
-    public AllyWeaponCondition(Unit unit, WeaponType weaponType )
+    public AllyWeaponCondition(Unit unit, WeaponType weaponType)
     {
         _weaponType = weaponType;
         _unit = unit;

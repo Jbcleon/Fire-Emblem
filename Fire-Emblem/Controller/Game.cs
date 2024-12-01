@@ -29,6 +29,7 @@ public class Game
         {
             return;
         }
+
         StartCombat(teams);
     }
 

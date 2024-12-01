@@ -7,7 +7,6 @@ namespace Fire_Emblem.Controller;
 
 public class DamageBeforeCombatController
 {
-
     private readonly Unit[] _units;
 
     public DamageBeforeCombatController(Unit startingUnit, Unit counteringUnit)

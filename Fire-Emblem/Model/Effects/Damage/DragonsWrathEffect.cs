@@ -38,6 +38,7 @@ public class DragonsWrathEffect : Effect
         {
             return (int)(difference * _percentage);
         }
+
         return 0;
     }
 }

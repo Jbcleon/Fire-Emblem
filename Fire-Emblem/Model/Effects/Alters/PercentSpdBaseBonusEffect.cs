@@ -6,7 +6,8 @@ namespace Fire_Emblem.Model.Effects.Alters;
 
 public class PercentSpdBaseBonusEffect : AlterEffect
 {
-    public PercentSpdBaseBonusEffect(Unit unitToApply, int percent, StatType[] stats, Priority priority) : base(unitToApply, percent, stats, priority)
+    public PercentSpdBaseBonusEffect(Unit unitToApply, int percent, StatType[] stats, Priority priority) : base(
+        unitToApply, percent, stats, priority)
     {
     }
 
@@ -15,7 +16,8 @@ public class PercentSpdBaseBonusEffect : AlterEffect
         double percent = Change / 100.0;
         foreach (StatType stat in Stats)
         {
-            StatModification statModification = new StatModification(stat, Convert.ToInt32(Math.Floor(UnitToApply.BaseStats.GetValue(StatType.Spd) * percent)));
+            StatModification statModification = new StatModification(stat,
+                Convert.ToInt32(Math.Floor(UnitToApply.BaseStats.GetValue(StatType.Spd) * percent)));
             EffectInfoManager.AddBonus(statModification);
         }
     }

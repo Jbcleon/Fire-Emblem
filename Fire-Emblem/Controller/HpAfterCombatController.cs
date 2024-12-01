@@ -56,5 +56,4 @@ public class HpAfterCombatController
             unit.CombatStats.SetValue(StatType.HP, hpBase);
         }
     }
-
 }
